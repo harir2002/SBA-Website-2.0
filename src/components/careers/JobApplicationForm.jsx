@@ -155,13 +155,19 @@ export default function JobApplicationForm({ job }) {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = 'Enter a valid email address'
     }
-    if (!form.mobile.trim()) next.mobile = 'Mobile number is required'
+    if (!form.mobile.trim()) {
+      next.mobile = 'Mobile number is required'
+    } else if (!/^\d+$/.test(form.mobile.trim())) {
+      next.mobile = 'Enter a valid mobile number'
+    } else if (!/^\d{10}$/.test(form.mobile.trim())) {
+      next.mobile = 'Enter a valid 10-digit mobile number'
+    }
     if (!form.currentLocation.trim()) next.currentLocation = 'Current location is required'
     if (!form.yearsOfExperience) next.yearsOfExperience = 'Years of experience is required'
     if (!form.linkedinUrl.trim()) {
       next.linkedinUrl = 'LinkedIn profile URL is required'
-    } else if (!/^https?:\/\/.+/i.test(form.linkedinUrl.trim())) {
-      next.linkedinUrl = 'Enter a valid URL starting with https://'
+    } else if (!/^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[a-z0-9_-]+\/?(?:\?[^\s]*)?$/i.test(form.linkedinUrl.trim())) {
+      next.linkedinUrl = 'Enter a valid LinkedIn profile URL'
     }
     if (!resumeFile) {
       next.resume = 'Please select a resume file'
@@ -428,7 +434,7 @@ export default function JobApplicationForm({ job }) {
           type="file"
           accept={ACCEPT_ATTR}
           onChange={onResumeChange}
-          className="mt-2 block w-full font-body text-sm text-white file:mr-3 file:rounded-md file:border-0 file:bg-primary-red file:px-3 file:py-2 file:font-heading file:text-xs file:font-bold file:tracking-wide file:text-white file:uppercase file:hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+          className="mt-2 block w-full font-body text-sm text-white file:mr-3 file:rounded-md file:border-0 file:bg-primary-red file:px-3 file:py-2.5 file:font-heading file:text-sm file:font-bold file:tracking-wide file:text-white file:uppercase file:transition-all file:hover:brightness-110 file:active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           aria-invalid={Boolean(errors.resume)}
           aria-describedby={
             errors.resume ? `${ids.resume}-hint ${ids.resume}-error` : `${ids.resume}-hint`
@@ -509,7 +515,7 @@ export default function JobApplicationForm({ job }) {
       <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Submit Application
         </button>
@@ -517,7 +523,7 @@ export default function JobApplicationForm({ job }) {
           Or email{' '}
           <a
             href={mailtoHref}
-            className="font-semibold text-primary-red underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+            className="relative inline-block font-semibold text-primary-red transition-colors duration-200 hover:text-primary-red active:text-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
           >
             hr@sbainfo.in
           </a>

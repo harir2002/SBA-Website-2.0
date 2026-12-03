@@ -67,31 +67,32 @@ export default function SolutionsOverviewPage() {
               stagger={0.08}
               y={24}
             >
+
               {ALL_SOLUTION_OFFERINGS.map((item) => (
-                <article
+                <Link
                   key={item.slug}
-                  className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[rgba(231,0,11,0.35)] hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)]"
+                  to={item.href}
+                  className="group block h-full cursor-pointer text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
                 >
-                  <h2 className="font-heading text-xl font-extrabold tracking-tight text-white">
-                    <Link
-                      to={item.href}
-                      className="outline-none hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
-                    >
+                <article className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[background-color,box-shadow,border-color,transform] duration-300 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[rgba(231,0,11,0.35)] [@media(hover:hover)]:hover:bg-[rgba(231,0,11,0.06)] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] active:border-[rgba(231,0,11,0.7)] active:bg-[rgba(231,0,11,0.12)] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)]">
+                    <h2 className="font-heading text-xl font-extrabold tracking-tight text-white">
                       {item.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-white/55">
-                    {item.body}
-                  </p>
-                  <Link
-                    to={item.href}
-                    className="mt-6 inline-flex w-fit font-heading text-sm font-bold tracking-wide uppercase"
-                    style={{ color: SOLUTION_ACCENT }}
-                  >
-                    Explore →
-                  </Link>
-                </article>
+                    </h2>
+
+                    <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-white/55">
+                      {item.body}
+                    </p>
+
+                    <span
+                      className="mt-6 inline-flex w-fit font-heading text-sm font-bold tracking-wide uppercase"
+                      style={{ color: SOLUTION_ACCENT }}
+                    >
+                      Explore →
+                    </span>
+                  </article>
+                </Link>
               ))}
+
             </ScrollStagger>
           </div>
         </section>
@@ -107,7 +108,7 @@ export default function SolutionsOverviewPage() {
             </p>
             <Link
               to="/contact#enquiry"
-              className="mt-8 inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="mt-8 inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Let&apos;s Connect
             </Link>

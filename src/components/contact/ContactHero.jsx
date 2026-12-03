@@ -31,8 +31,16 @@ export default function ContactHero({ onStart }) {
         .contact-hero__visual {
           width: min(100%, 480px);
           justify-self: center;
-          aspect-ratio: 1 / 1;
+          min-height: 480px;
         }
+
+        @media (max-width: 768px) {
+          .contact-hero__visual {
+          width: min(100%, 480px);
+          min-height: 480px;
+          aspect-ratio: auto;
+        }
+      }
         .contact-hero__content {
           max-width: 700px;
         }
@@ -68,26 +76,28 @@ export default function ContactHero({ onStart }) {
           <ScrollReveal y={24} delay={0.12} amount={0.2}>
             <p className="mt-5 max-w-xl font-body text-sm leading-relaxed text-white/55 sm:text-base">
               The strongest technology initiatives begin with the right conversation.
-              Tell us where your enterprise needs to move forwardâ€”and we will bring the
+              Tell us where your enterprise needs to move forward-and we will bring the
               right engineering, security, data, AI, and delivery expertise to the table.
             </p>
           </ScrollReveal>
 
           <ScrollReveal y={20} delay={0.18} amount={0.2}>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onStart()}
-                className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-75 active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Let's Connect
               </button>
+
               <Link
                 to="/solutions"
-                className="inline-flex items-center justify-center rounded-md border border-white/30 px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 font-heading text-sm font-semibold text-white transition-all duration-200 hover:border-primary-red hover:bg-[#180f13] hover:text-primary-red active:border-primary-red active:bg-[#180f13] active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 Explore our Solutions
               </Link>
+
             </div>
           </ScrollReveal>
 

@@ -6,8 +6,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDown, Menu, Search, X } from 'lucide-react'
-import { INDUSTRY_NAV } from '../../data/industriesContent'
+import { INDUSTRY_NAV } from '../../data/industryNav'
 import { scrollToContactForm } from '../../utils/scrollToContactForm'
+import sbaLogo from '../../assets/sba-logo.webp'
 
 const INDUSTRIES = INDUSTRY_NAV
 
@@ -47,6 +48,13 @@ function NavDropdown({
       ref={menuRef}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          e.preventDefault()
+          setOpen(false)
+          menuRef.current?.querySelector('button')?.focus()
+        }
+      }}
     >
       <button
         type="button"
@@ -209,14 +217,14 @@ export default function Header() {
       <div className="site-header__inner mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <a href="/" className="flex shrink-0 items-center" aria-label="SBA Info Solutions home">
           <img
-            src="/src/assets/sba-logo.png"
+            src={sbaLogo}
             alt="SBA Info Solutions"
             className="h-14 w-auto sm:h-16 lg:h-[4.5rem]"
             onError={(e) => { e.currentTarget.style.display = 'none' }}
           />
         </a>
 
-        <nav className="hidden items-center gap-4 lg:gap-6 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-4 lg:flex lg:gap-6 " aria-label="Main navigation">
           <button
             type="button"
             onClick={() => {
@@ -336,7 +344,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center p-2 text-white md:hidden"
+          className="inline-flex items-center justify-center p-2 text-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -347,7 +355,7 @@ export default function Header() {
 
       {open && (
         <nav
-          className="site-header__mobile px-4 pb-6 pt-4 md:hidden"
+          className="site-header__mobile px-4 pb-6 pt-4 lg:hidden"
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-4">
@@ -358,7 +366,7 @@ export default function Header() {
                   closeMenus()
                   navigate('/about')
                 }}
-                className="font-heading text-base font-semibold text-white/80 hover:text-primary-red"
+                className="font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 About SBA
               </button>
@@ -369,7 +377,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileCapabilitiesOpen((v) => !v)}
                 aria-expanded={mobileCapabilitiesOpen}
-                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 hover:text-primary-red"
+                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Solutions
                 <ChevronDown
@@ -384,7 +392,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="w-full py-2 text-left font-body text-sm text-white/70 hover:text-primary-red"
+                        className="w-full py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -399,14 +407,12 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileIndustriesOpen((v) => !v)}
                 aria-expanded={mobileIndustriesOpen}
-                className={`flex w-full items-center justify-between font-heading text-base font-semibold hover:text-primary-red ${
-                  industriesActive ? 'text-primary-red' : 'text-white/80'
-                }`}
+                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Industries
                 <ChevronDown
                   className={`h-4 w-4 transition-transform ${mobileIndustriesOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
+                   aria-hidden="true"
                 />
               </button>
               {mobileIndustriesOpen && (
@@ -416,7 +422,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="w-full py-2 text-left font-body text-sm text-white/70 hover:text-primary-red"
+                        className="w-full py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -431,7 +437,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileInsightsOpen((v) => !v)}
                 aria-expanded={mobileInsightsOpen}
-                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 hover:text-primary-red"
+                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Insights
                 <ChevronDown
@@ -446,7 +452,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="w-full py-2 text-left font-body text-sm text-white/70 hover:text-primary-red"
+                        className="w-full py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -460,9 +466,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => goTo({ id: 'careers', label: 'Careers', path: '/careers' })}
-                className={`font-heading text-base font-semibold hover:text-primary-red ${
-                  location.pathname === '/careers' ? 'text-primary-red' : 'text-white/80'
-                }`}
+                className="font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Careers
               </button>
@@ -475,7 +479,7 @@ export default function Header() {
                   closeMenus()
                   navigate('/contact')
                 }}
-                className="font-heading text-base font-semibold text-white/80 hover:text-primary-red"
+                className="font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Contact
               </button>

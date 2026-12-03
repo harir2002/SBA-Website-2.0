@@ -17,6 +17,7 @@ export default function LifeAtSbaCarousel() {
   const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [pressedArrow, setPressedArrow] = useState(null)
   const timerRef = useRef(null)
   const rootRef = useRef(null)
 
@@ -124,13 +125,21 @@ export default function LifeAtSbaCarousel() {
 
       <div className="absolute inset-x-0 bottom-0 z-[3] flex items-center justify-between gap-2 p-3 sm:p-4">
         <button
-          type="button"
-          onClick={goPrev}
-          aria-label="Show previous Life at SBA photo"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/25 bg-black/55 text-white transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
+  type="button"
+  onClick={goPrev}
+  onPointerDown={() => setPressedArrow('prev')}
+  onPointerUp={() => setPressedArrow(null)}
+  onPointerLeave={() => setPressedArrow(null)}
+  onPointerCancel={() => setPressedArrow(null)}
+  aria-label="Show previous Life at SBA photo"
+  className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red ${
+    pressedArrow === 'prev'
+      ? 'border-primary-red bg-[#180f13] text-primary-red'
+      : 'border-white/25 bg-black/55 text-white'
+  }`}
+>
+  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+</button>
 
         <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
           <p className="font-heading text-[11px] font-bold tracking-[0.18em] text-white tabular-nums">
@@ -169,13 +178,21 @@ export default function LifeAtSbaCarousel() {
         </div>
 
         <button
-          type="button"
-          onClick={goNext}
-          aria-label="Show next Life at SBA photo"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/25 bg-black/55 text-white transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
+  type="button"
+  onClick={goNext}
+  onPointerDown={() => setPressedArrow('next')}
+  onPointerUp={() => setPressedArrow(null)}
+  onPointerLeave={() => setPressedArrow(null)}
+  onPointerCancel={() => setPressedArrow(null)}
+  aria-label="Show next Life at SBA photo"
+  className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red ${
+    pressedArrow === 'next'
+      ? 'border-primary-red bg-[#180f13] text-primary-red'
+      : 'border-white/25 bg-black/55 text-white'
+  }`}
+>
+  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+</button>
       </div>
     </div>
   )

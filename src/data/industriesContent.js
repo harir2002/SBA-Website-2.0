@@ -4,20 +4,21 @@
  */
 
 export const INDUSTRY_NAV = [
-  { label: 'Industries Overview', path: '/industries' },
+  { label: 'Overview', path: '/industries' },
   { label: 'BFSI', path: '/industries/bfsi' },
   { label: 'IT/ITES', path: '/industries/it-ites' },
   { label: 'Manufacturing', path: '/industries/manufacturing' },
   { label: 'Diversified Enterprises', path: '/industries/diversified-enterprises' },
+
 ]
 
 /** Same four sectors, same order as the header dropdown (excluding Overview). */
 export const INDUSTRY_SECTORS = INDUSTRY_NAV.filter((item) => item.path !== '/industries')
 
-/** Detail-page PNG hero (public/images/industries/*-hero.png). */
+/** Detail-page PNG hero (public/images/industries/*-hero.webp). */
 function industryHeroPng(stem, heroImageAlt) {
   return {
-    heroImage: `/images/industries/${stem}.png`,
+    heroImage: `/images/industries/${stem}.webp`,
     heroImageAlt,
     heroImageWidth: 1920,
     heroImageHeight: 1080,
@@ -557,7 +558,7 @@ export const INDUSTRY_PAGES = {
       eyebrow: 'DIVERSIFIED ENTERPRISES',
       headline: 'Technology engineered around the way your organisation operates',
       subheadline: 'Modern infrastructure. Practical AI. Secure operations.',
-      body: 'SBA brings infrastructure, practical AI, security, digital engineering, and managed operations together for complex environments that need to stay secure, resilient, and ready to evolve.',
+      body:'SBA brings infrastructure, practical AI, security, digital engineering, and managed operations together for diverse industries including media and entertainment, construction and infrastructure, real estate, research institutions, and medico-legal services—helping complex organisations stay secure, resilient, and ready to evolve.',
       primaryCta: { label: "Let's Connect", href: '#contact' },
       visualKey: 'diversified',
       fullHeight: true,

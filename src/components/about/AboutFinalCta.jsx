@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import BrandMotto from '../shared/BrandMotto'
 
+
 const EASE = [0.16, 1, 0.3, 1]
 
 export default function AboutFinalCta() {
@@ -81,16 +82,20 @@ export default function AboutFinalCta() {
         >
           <Link
             to="/contact#enquiry"
-            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Let's Connect
           </Link>
+
           <Link
             to="/solutions"
-            className="inline-flex items-center justify-center rounded-md border border-white/25 px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md border-2 border-white/40 bg-black px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red active:scale-[0.98] active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           >
-            Explore our Solutions
+            EXPLORE OUR SOLUTIONS
           </Link>
+
+
+
         </motion.div>
 
         <BrandMotto className="mt-16" />

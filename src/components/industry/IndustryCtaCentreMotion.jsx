@@ -90,7 +90,7 @@ export default function IndustryCtaCentreMotion({ idPrefix = 'cta-centre' }) {
         {!reduceMotion && (
           <>
             {rings.map((ring, i) => (
-              <circle key={`orbit-${i}`} r="2.3" fill="#FFFFFF" opacity="0.9">
+              <circle key={`orbit-${i}`} cx="0" cy="0" r="2.3" fill="#FFFFFF" opacity="0.9">
                 <animateMotion
                   dur={`${8 + i * 2}s`}
                   repeatCount="indefinite"
@@ -98,7 +98,7 @@ export default function IndustryCtaCentreMotion({ idPrefix = 'cta-centre' }) {
                 />
               </circle>
             ))}
-            <circle r="2.6" fill={RED}>
+            <circle cx="0" cy="0" r="2.6" fill={RED}>
               <animateMotion dur="7s" repeatCount="indefinite" path="M120 210 L600 210" />
             </circle>
           </>

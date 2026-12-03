@@ -4,7 +4,7 @@
  * Hero/CTA follow shared solution-page pattern (compact hero + footer form).
  */
 
-import heroImage from '../../assets/images/solutions/make-data-actionable-hero.png'
+import heroImage from '../../assets/images/solutions/make-data-actionable-hero.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const MAKE_DATA_ACCENT = SOLUTION_ACCENT
@@ -22,7 +22,7 @@ export const MAKE_DATA_ACTIONABLE = {
   anchors: [
     { id: 'overview', label: 'Overview' },
     { id: 'pillars', label: 'Pillars' },
-    { id: 'capabilities', label: 'Capabilities' },
+    { id: 'capabilities', label: 'Proven Capabilities' },
     { id: 'data-to-ai-blueprint', label: 'Data-to-AI Blueprint' },
     { id: 'why-sba', label: 'Why SBA' },
     { id: 'talk-to-a-data-architect', label: 'Talk to a Data Architect' },
@@ -33,7 +33,7 @@ export const MAKE_DATA_ACTIONABLE = {
       'Enterprise data topology transforming fragmented data into governed decision intelligence',
     eyebrow: 'Make Data Actionable',
     title:
-      'Turn fragmented enterprise data into trusted insight, intelligent automation, and governed AI embedded in everyday business workflows',
+      'Turn fragmented enterprise data into trusted insight',
     primaryCta: {
       label: "Let's Connect",
       href: '#contact',
@@ -130,12 +130,12 @@ export const MAKE_DATA_ACTIONABLE = {
     headline: 'Data and AI built for real operational outcomes.',
     scenarios: [
       {
-        title: 'AI-Powered Medico-Legal Summarization (Pravaah)',
+        title: 'AI-Powered Medico-Legal Summarization ',
         body: 'Engineered cognitive processing pipelines that extract, structure, and summarize thousands of pages of complex medical and legal case files into verifiable reports in minutes.',
       },
       {
-        title: 'Omnichannel Customer Intelligence (Conversax)',
-        body: 'Deployed AI-driven contact-center analytics processing millions of voice calls, emails, and WhatsApp chats for automated sentiment scoring and campaign optimization.',
+        title: 'Omnichannel Customer Intelligence ',
+        body: 'Deployed AI-driven contact-center analytics processing thousands of  minutes of voice calls for automated sentiment scoring and campaign optimization.',
       },
       {
         title: 'Enterprise Data Lake Migration for IT/ITES',
@@ -214,7 +214,7 @@ export const MAKE_DATA_ACTIONABLE = {
       },
       {
         title: 'Accelerate Business AI',
-        body: 'Leverage ready-made AI platforms like Conversax, Pravaah, and Ethana for immediate time-to-value.',
+        body: 'Leverage ready-made AI platforms like Ethana for immediate time-to-value.',
         href: '/solutions/accelerate-business-ai',
       },
     ],

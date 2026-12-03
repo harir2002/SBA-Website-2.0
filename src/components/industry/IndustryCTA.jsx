@@ -119,7 +119,7 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
           <CtaControl
             href={cta.primaryCta.href}
             label={cta.primaryCta.label}
-            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-all duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[1.02] active:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
           {cta.secondaryCta ? (
             <CtaControl

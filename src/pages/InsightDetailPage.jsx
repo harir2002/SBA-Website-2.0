@@ -189,7 +189,7 @@ export default function InsightDetailPage() {
               <button
                 type="button"
                 onClick={goContact}
-                className="mt-6 inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase shadow-[0_0_0_rgba(231,0,11,0)] transition-all duration-200 hover:bg-[#ff1a24] hover:shadow-[0_0_24px_rgba(231,0,11,0.3)] active:scale-[0.98] active:bg-[#b90009] active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {item.type === 'case-study' ? 'Talk to an expert' : 'Get in touch'}
               </button>
@@ -214,7 +214,14 @@ export default function InsightDetailPage() {
             <p className="mt-12">
               <Link
                 to={listingHref}
-                className="font-heading text-sm font-bold text-primary-red underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+                className="relative inline-block pb-1 font-heading text-sm font-bold text-primary-red underline-offset-4
+                  after:absolute after:bottom-0 after:left-0
+                  after:h-[2px] after:w-0 after:bg-primary-red
+                  after:transition-all after:duration-200
+                  hover:after:w-full
+                  active:after:w-full
+                  focus-visible:after:w-full
+                  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 {listingLabel}
               </Link>

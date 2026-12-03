@@ -16,7 +16,7 @@ import Footer from '../components/layout/Footer'
 import ScrollReveal, { ScrollStagger } from '../components/home/ScrollReveal'
 import LifeAtSbaCarousel from '../components/careers/LifeAtSbaCarousel'
 import usePageMeta from '../hooks/usePageMeta'
-import careersHero from '../assets/images/careers/careers-hero.png'
+import careersHero from '../assets/images/careers/careers-hero.webp'
 import {
   DEPARTMENT_FILTERS,
   EXPERIENCE_FILTERS,
@@ -187,39 +187,45 @@ function OpenRolesSection() {
           </p>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((job) => (
-              <article
-                key={job.id}
-                className="flex h-full flex-col border border-white/15 bg-black p-6 transition-shadow hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)]"
-              >
-                <span className="inline-flex w-fit rounded-sm border border-primary-red/40 px-2 py-0.5 font-heading text-[11px] font-bold tracking-wide text-primary-red uppercase">
-                  {job.department}
-                </span>
-                <h3 className="mt-3 font-heading text-lg font-bold tracking-tight text-white">
-                  {job.title}
-                </h3>
-                <ul className="mt-3 space-y-1.5 font-body text-sm text-white/55">
-                  <li className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-primary-red" aria-hidden="true" />
-                    <span>{job.location}</span>
-                  </li>
-                  <li>{job.workMode}</li>
-                  <li>{job.experience}</li>
-                  <li>{job.employmentType}</li>
-                  <li className="text-white/80">{formatOpenings(job.openings)}</li>
-                </ul>
-                <p className="mt-4 flex-1 font-body text-sm leading-[1.55] text-white/65">
-                  {job.summary}
-                </p>
-                <Link
-                  to={`/careers/${job.slug}`}
-                  className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-primary-red transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
-                >
-                  View Role
-                  <Briefcase className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
+
+          {filtered.map((job) => (
+            <Link
+              key={job.id}
+              to={`/careers/${job.slug}`}
+              /*className="group flex h-full flex-col border border-white/15 bg-black p-6 no-underline transition-all duration-300 hover:border-primary-red hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] active:border-primary-red active:bg-[rgba(231,0,11,0.06)] active:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"*/
+              className="group flex h-full flex-col border border-white/15 bg-black p-6 no-underline transition-all duration-300 hover:border-primary-red hover:bg-[rgba(231,0,11,0.06)] hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] active:border-primary-red active:bg-[rgba(231,0,11,0.06)] active:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+            >
+            <span className="inline-flex w-fit rounded-sm border border-primary-red/40 px-2 py-0.5 font-heading text-[11px] font-bold tracking-wide text-primary-red uppercase">
+              {job.department}
+            </span>
+
+            <h3 className="mt-3 font-heading text-lg font-bold tracking-tight text-white">
+              {job.title}
+            </h3>
+
+            <ul className="mt-3 space-y-1.5 font-body text-sm text-white/55">
+              <li className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-primary-red" aria-hidden="true" />
+                <span>{job.location}</span>
+              </li>
+              <li>{job.workMode}</li>
+              <li>{job.experience}</li>
+              <li>{job.employmentType}</li>
+              <li className="text-white/80">
+                {formatOpenings(job.openings)}
+              </li>
+            </ul>
+
+            <p className="mt-4 flex-1 font-body text-sm leading-[1.55] text-white/65">
+              {job.summary}
+            </p>
+
+            <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-primary-red transition-colors group-hover:text-white group-active:text-white">
+              View Role
+              <Briefcase className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+       ))}
           </div>
         )}
       </div>
@@ -371,11 +377,12 @@ function TalentPoolSection() {
 
           <div className="flex flex-col items-center pt-2">
             <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
-            >
-              Join Talent Pool
-            </button>
+  type="submit"
+  className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+>
+  Join Talent Pool
+</button>
+
           </div>
 
           {hint ? (
@@ -393,6 +400,7 @@ function TalentPoolSection() {
 }
 
 export default function CareersPage() {
+  const [rolesClicked, setRolesClicked] = useState(false)
   usePageMeta({
     title: 'Careers at SBA Info Solutions | Build Enterprise Technology That Matters',
     description:
@@ -442,15 +450,20 @@ export default function CareersPage() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <button
                 type="button"
-                onClick={() => scrollToSection('open-roles')}
-                className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                onClick={() => {
+                  setRolesClicked(true)
+                  scrollToSection('open-roles')
+                }}
+                className={`inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] ${
+                  rolesClicked ? 'brightness-110 ring-1 ring-primary-red' : ''
+              }`}
               >
                 View Open Roles
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection('life-at-sba')}
-                className="font-heading text-sm font-semibold text-white underline-offset-4 hover:text-primary-red hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/50 bg-transparent px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:border-primary-red hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 Learn about life at SBA
               </button>

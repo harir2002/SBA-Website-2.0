@@ -3,7 +3,7 @@
  * Brand colours: red #E7000B · white #FFFFFF · black #000000
  */
 
-import heroImage from '../../assets/images/solutions/protect-and-recover-hero.png'
+import heroImage from '../../assets/images/solutions/protect-and-recover-hero.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const PROTECT_ACCENT = SOLUTION_ACCENT // #E7000B
@@ -16,12 +16,12 @@ export const PROTECT_AND_RECOVER = {
   seoTitle:
     'Protect and Recover | Cyber Resilience, Zero Trust & Clean Recovery | SBA Info Solutions',
   metaDescription:
-    'Secure every layer of the enterprise and maintain a tested, accountable path to recover critical business services when disruption occurs. Explore zero trust, threat response, and immutable clean recovery.',
+     'Secure every layer of the enterprise and maintain a tested, accountable path to recover critical business services when disruption occurs. Explore zero trust, threat response, and immutable clean recovery.',
   accent: PROTECT_ACCENT,
   anchors: [
     { id: 'overview', label: 'Overview' },
     { id: 'pillars', label: 'Pillars' },
-    { id: 'capabilities', label: 'Capabilities' },
+    { id: 'capabilities', label: 'Proven Capabilities' },
     { id: 'resilience-assurance', label: 'Resilience Assurance' },
     { id: 'why-sba', label: 'Why SBA' },
     { id: 'talk-to-a-security-expert', label: 'Talk to a Security Expert' },
@@ -32,7 +32,7 @@ export const PROTECT_AND_RECOVER = {
       'Layered enterprise cyber-resilience architecture with immutable recovery vault',
     eyebrow: 'Protect and Recover',
     title:
-      'Secure every layer of the enterprise — and maintain a tested, accountable path to recover critical business services when disruption occurs',
+      'Secure and Recover Every Layer of the Enterprise.',
     primaryCta: {
       label: "Let's Connect",
       href: '#contact',

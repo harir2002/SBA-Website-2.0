@@ -7,7 +7,7 @@
  */
 
 const imageModules = import.meta.glob(
-  '/src/assets/capabilities/*.{png,jpg,jpeg,PNG,JPG,JPEG}',
+  '/src/assets/capabilities/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG,WEBP}',
   { eager: true },
 )
 
@@ -17,9 +17,9 @@ const imageModules = import.meta.glob(
 function getImage(...candidates) {
   const keys = Object.keys(imageModules)
   for (const name of candidates) {
-    const stem = name.replace(/\.(png|jpe?g)$/i, '').toLowerCase()
+    const stem = name.replace(/\.(png|jpe?g|webp)$/i, '').toLowerCase()
     const match = keys.find((k) => {
-      const file = k.split('/').pop().replace(/\.(png|jpe?g)$/i, '').toLowerCase()
+      const file = k.split('/').pop().replace(/\.(png|jpe?g|webp)$/i, '').toLowerCase()
       return file === stem
     })
     if (match) return imageModules[match].default
@@ -38,7 +38,7 @@ export const CAPABILITIES = [
       'Engineer a high-performance, resilient technology foundation — modernized around the workloads your business cannot afford to interrupt.',
     ctaShort: 'Explore Modernization',
     link: '/solutions/modernize-the-core',
-    image: getImage('Modernize the core', 'Modernize the Core'),
+    image: getImage('Modernize the core-optimized','Modernize the core','Modernize the Core',),
     alt: 'Modernize the Core visual',
     objectPosition: '85% 25%',
     imageZoom: 1.16,
@@ -51,10 +51,10 @@ export const CAPABILITIES = [
     description:
       "Downtime isn't an option. We build resilient, secure enterprises that anticipate threats, withstand disruption, and recover without missing a beat.",
     sectionDescription:
-      'Secure every layer of the enterprise — and maintain a tested, accountable path to recover critical business services when disruption occurs.',
+      'Secure and Recover Every Layer of the Enterprise.',
     ctaShort: 'Explore Cyber Resilience',
     link: '/solutions/protect-and-recover',
-    image: getImage('Protect and Recover'),
+    image: getImage('Protect-and-Recover-optimized','Protect and Recover',),
     alt: 'Protect and Recover visual',
     objectPosition: '70% center',
     imageZoom: 1.16,
@@ -70,7 +70,7 @@ export const CAPABILITIES = [
       'Turn fragmented enterprise data into trusted insight, intelligent automation, and governed AI embedded in everyday business workflows.',
     ctaShort: 'Explore Data Solutions',
     link: '/solutions/make-data-actionable',
-    image: getImage('Make Data Actionable'),
+    image: getImage('Make-Data-Actionable-optimized','Make Data Actionable',),
     alt: 'Make Data Actionable visual',
     objectPosition: '92% 48%',
     imageZoom: 1.72,
@@ -86,7 +86,7 @@ export const CAPABILITIES = [
       'Reduce digital friction by modernizing critical applications, delivering secure digital products, and connecting workflows across the enterprise.',
     ctaShort: 'Explore Digital Engineering',
     link: '/solutions/build-and-connect',
-    image: getImage('Build and Connect'),
+    image: getImage('Build-and-Connect-optimized','Build and Connect',),
     alt: 'Build and Connect visual',
     objectPosition: '65% center',
     imageZoom: 1.16,
@@ -102,7 +102,7 @@ export const CAPABILITIES = [
       'Keep users productive, platforms available, and recovery capabilities ready through SLA-backed operations, intelligent automation, and clear accountability.',
     ctaShort: 'Explore Industry Solutions',
     link: '/solutions/operate-with-assurance',
-    image: getImage('Engineered for Your Industry'),
+    image: getImage('Engineered-for-Your-Industry-optimized','Engineered for Your Industry',),
     alt: 'Operate with Assurance visual',
     objectPosition: 'right center',
     /* Already balanced — keep near-native scale */
@@ -119,7 +119,7 @@ export const CAPABILITIES = [
       'Choose a focused use case, deploy with speed, and extend through SBA’s connected foundation of data, engineering, security, and managed operations.',
     ctaShort: 'Explore AI Solutions',
     link: '/solutions/accelerate-business-ai',
-    image: getImage('Accelerate Business AI'),
+    image: getImage('Accelerate-Business-AI-optimized','Accelerate Business AI',),
     alt: 'Accelerate Business AI visual',
     objectPosition: '68% center',
     imageZoom: 1.16,

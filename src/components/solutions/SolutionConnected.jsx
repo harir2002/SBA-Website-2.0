@@ -43,10 +43,20 @@ export default function SolutionConnected({ whySba }) {
         <ScrollStagger className={gridClass} stagger={0.1} y={28}>
           {offerings.map((card) => {
             const className =
-              'group flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[rgba(231,0,11,0.35)] hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
+              'group flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-all duration-200 ' +
+              '[@media(hover:hover)]:hover:-translate-y-0.5 ' +
+              '[@media(hover:hover)]:hover:border-[rgba(231,0,11,0.7)] ' +
+              '[@media(hover:hover)]:hover:bg-[#180f13] ' +
+              '[@media(hover:hover)]:hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] ' +
+              'active:border-[rgba(231,0,11,0.7)] ' +
+              'active:bg-[#180f13] ' +
+              'active:shadow-[0_0_28px_rgba(231,0,11,0.10)] ' +
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
             const inner = (
               <>
-                <h3 className="font-heading text-lg font-bold text-[#FFFFFF]">{card.title}</h3>
+                <h3 className="min-h-[3.5rem] font-heading text-lg font-bold leading-snug text-[#FFFFFF]">
+                {card.title}
+                </h3>
                 <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-[rgba(255,255,255,0.55)]">
                   {card.body}
                 </p>

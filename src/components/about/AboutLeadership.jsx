@@ -15,7 +15,7 @@ function initialsFor(name) {
     .toUpperCase()
 }
 
-function Portrait({ name, photo }) {
+function Portrait({ name, photo, isPressed }) {
   const [failed, setFailed] = useState(false)
   const src = photo ? encodeURI(photo) : null
 
@@ -28,7 +28,11 @@ function Portrait({ name, photo }) {
         <img
           src={src}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-[filter] duration-150 ${
+          isPressed
+            ? 'grayscale-0'
+            : 'grayscale [@media(hover:hover)]:group-hover:grayscale-0'
+        }`}
           onError={() => setFailed(true)}
         />
       ) : (
@@ -47,25 +51,48 @@ function Portrait({ name, photo }) {
         </>
       )}
       <span
-        className="absolute top-0 left-0 h-full w-[2.5px] origin-top scale-y-0 bg-primary-red transition-transform duration-300 group-hover:scale-y-100"
+        className={`pointer-events-none absolute inset-0 border border-primary-red transition-opacity duration-150 ${
+        isPressed
+          ? 'opacity-100'
+          : 'opacity-0 [@media(hover:hover)]:group-hover:opacity-100'
+      }`}
         aria-hidden="true"
       />
     </div>
   )
 }
 
-function LinkedInLink({ href, name, className = '' }) {
+function LinkedInLink({ href, name, className = '', onPressStart, onPressEnd }) {
   if (!href) return null
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={(e) => e.stopPropagation()}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/55 transition-colors hover:border-primary-red/60 hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red ${className}`}
+      onPointerDown={(e) => {
+        e.stopPropagation()
+        onPressStart?.()
+      }}
+      onPointerUp={(e) => {
+        e.stopPropagation()
+      }}
+      onPointerCancel={(e) => {
+        e.stopPropagation()
+        onPressEnd?.()
+      }}
+      onClick={(e) => {
+        e.stopPropagation()
+        onPressStart?.()
+
+        window.setTimeout(() => {
+          onPressEnd?.()
+        }, 800)
+      }}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/55 transition-colors hover:border-primary-red/60 hover:text-primary-red active:border-primary-red active:text-primary-red active:bg-primary-red/10 ${className}`}
       aria-label={`Open ${name}'s LinkedIn profile`}
     >
-      <Linkedin className="h-4 w-4" aria-hidden="true" />
+      <Linkedin className="h-4 w-4 transition-colors group-active:text-primary-red" aria-hidden="true" />
     </a>
   )
 }
@@ -126,6 +153,8 @@ function LeaderModal({ leader, onClose }) {
 export default function AboutLeadership() {
   const reduceMotion = useReducedMotion()
   const [active, setActive] = useState(null)
+  const [pressedLeaderId, setPressedLeaderId] = useState(null)
+
 
   useEffect(() => {
     if (!active) return
@@ -183,6 +212,10 @@ export default function AboutLeadership() {
               key={leader.id}
               type="button"
               className="group flex w-full cursor-pointer flex-col border-0 bg-transparent p-0 text-left"
+              onPointerDown={() => setPressedLeaderId(leader.id)}
+              onPointerUp={() => setPressedLeaderId(null)}
+              onPointerLeave={() => setPressedLeaderId(null)}
+              onPointerCancel={() => setPressedLeaderId(null)}
               onClick={() => setActive(leader)}
               initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -190,7 +223,11 @@ export default function AboutLeadership() {
               transition={{ duration: 0.5, delay: i * 0.07, ease: EASE }}
               aria-label={`View profile for ${leader.name}, ${leader.role}`}
             >
-              <Portrait name={leader.name} photo={leader.photo} />
+              <Portrait
+                name={leader.name}
+                photo={leader.photo}
+                isPressed={pressedLeaderId === leader.id}
+              />
               <div className="mt-4 flex flex-col">
                 <p className="font-heading text-[0.8125rem] font-bold leading-snug text-white sm:text-sm lg:text-[0.9375rem]">
                   <span className="inline-block whitespace-nowrap border-b-2 border-primary-red pb-0.5">
@@ -199,11 +236,22 @@ export default function AboutLeadership() {
                 </p>
                 <p className="mt-1.5 font-body text-sm text-white/50">{leader.role}</p>
                 <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1 font-heading text-[11px] font-bold tracking-[0.14em] text-white/45 uppercase transition-colors group-hover:text-primary-red">
+                  <span
+                    className={`inline-flex items-center gap-1 font-heading text-[11px] font-bold tracking-[0.14em] uppercase transition-colors ${
+                    pressedLeaderId === leader.id
+                      ? 'text-primary-red'
+                      : 'text-white/45 [@media(hover:hover)]:group-hover:text-primary-red'
+                    }`}
+                  >
                     View profile
                     <span aria-hidden="true">→</span>
                   </span>
-                  <LinkedInLink href={leader.linkedin} name={leader.name} />
+                  <LinkedInLink
+  href={leader.linkedin}
+  name={leader.name}
+  onPressStart={() => setPressedLeaderId(leader.id)}
+  onPressEnd={() => setPressedLeaderId(null)}
+/>
                 </div>
               </div>
             </motion.button>

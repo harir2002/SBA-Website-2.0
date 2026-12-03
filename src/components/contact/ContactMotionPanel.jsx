@@ -24,7 +24,7 @@ export default function ContactMotionPanel({ className = '' }) {
 
   return (
     <div
-      className={`relative overflow-hidden bg-black ${className}`}
+      className={`relative bg-black ${className}`}
       aria-hidden="true"
     >
       <div
@@ -43,7 +43,7 @@ export default function ContactMotionPanel({ className = '' }) {
         />
       )}
 
-      <div className="relative z-10 flex h-full flex-col px-3 py-4 sm:px-4 sm:py-5">
+      <div className="relative z-10 flex min-h-[480px] flex-col px-3 py-4 sm:px-4 sm:py-5">
         <p className="font-heading text-[10px] font-bold tracking-[0.22em] text-primary-red uppercase">
           A clearer first step
         </p>
@@ -51,7 +51,7 @@ export default function ContactMotionPanel({ className = '' }) {
           From first conversation to practical direction.
         </p>
 
-        <div className="mt-4 flex flex-1 flex-col justify-center gap-2.5 sm:gap-3">
+        <div className="mt-4 flex flex-col gap-2.5 sm:gap-3">
           {PROCESS_STAGES.map((s, i) => {
             const isActive = i === active
             const isPast = i < active
@@ -59,7 +59,7 @@ export default function ContactMotionPanel({ className = '' }) {
             return (
               <motion.div
                 key={s.n}
-                className={`relative overflow-hidden border bg-black px-3.5 py-3 sm:px-4 sm:py-3.5 ${
+                className={`relative overflow-hidden border bg-black px-3 py-2.5 sm:px-4 sm:py-3.5 ${
                   isActive
                     ? 'border-primary-red/70'
                     : isPast

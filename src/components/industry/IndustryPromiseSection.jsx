@@ -18,7 +18,7 @@ function PromiseLayersRail({ layers = [], accent = '#E7000B', reduceMotion }) {
 
   return (
     <motion.ol
-      className="promise-layers relative"
+      className="promise-layers relative flex flex-col gap-3"
       initial={reduceMotion ? false : { opacity: 0, x: 24 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.35 }}
@@ -31,7 +31,7 @@ function PromiseLayersRail({ layers = [], accent = '#E7000B', reduceMotion }) {
         if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false)
       }}
     >
-      <div className="flex flex-col gap-3">
+
         {layers.map((layer, i) => {
           const isActive = i === active
           return (
@@ -91,7 +91,6 @@ function PromiseLayersRail({ layers = [], accent = '#E7000B', reduceMotion }) {
             </motion.li>
           )
         })}
-      </div>
     </motion.ol>
   )
 }

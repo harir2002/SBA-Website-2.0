@@ -66,16 +66,31 @@
   font-family: inherit;
 }
 
-.home-v2 .swiper-pagination-bullet {
+.home-v2 .insights-swiper .swiper-pagination-bullet {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  opacity: 1;
+}
+
+.home-v2 .insights-swiper .swiper-pagination-bullet::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   background: var(--color-white);
   opacity: 0.35;
 }
 
-.home-v2 .swiper-pagination-bullet-active {
+.home-v2 .insights-swiper .swiper-pagination-bullet-active::before {
   background: var(--color-primary-red);
   opacity: 1;
 }
-
 .home-v2 .swiper-button-next,
 .home-v2 .swiper-button-prev {
   color: var(--color-primary-red);
@@ -156,4 +171,69 @@
 }
 .industries-page .font-body {
   font-family: var(--font-body);
+}
+
+/* ISO Certification Badges */
+
+.cert-badge-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.cert-badge-item {
+  flex: 0 1 145px;
+  min-width: 130px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 12px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-badge-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.14);
+}
+
+.cert-badge-img {
+  width: 115px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+}
+
+.cert-badge-name {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cert-badge-sub {
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-body);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .cert-badge-row {
+    gap: 12px;
+  }
+
+  .cert-badge-item {
+    flex-basis: 140px;
+  }
 }

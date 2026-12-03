@@ -68,19 +68,19 @@ export function ConnectedEngineeringModel() {
             transition={{ duration: 0.45, delay: 0.1 + i * 0.1, ease: EASE }}
           >
             <span className="relative z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center">
-              <span className="absolute inset-0 rounded-full border border-white/15 bg-black transition-colors duration-300 group-hover:border-primary-red/50 group-hover:bg-primary-red/10" />
-              <span className="relative font-heading text-[10px] font-bold tracking-wide text-white/50 transition-colors duration-300 group-hover:text-primary-red">
+              <span className="absolute inset-0 rounded-full border border-white/15 bg-black transition-colors duration-300 group-hover:border-primary-red/50 group-hover:bg-primary-red/10 group-active:border-primary-red/50 group-active:bg-primary-red/10" />
+              <span className="relative font-heading text-[10px] font-bold tracking-wide text-white/50 transition-colors duration-300 group-hover:text-primary-red group-active:text-primary-red">
                 {String(i + 1).padStart(2, '0')}
               </span>
             </span>
 
-            <div className="min-w-0 flex-1 border-b border-white/[0.08] pb-3.5 transition-colors duration-300 group-hover:border-primary-red/35 last:border-b-0 last:pb-0">
+            <div className="min-w-0 flex-1 border-b border-white/[0.08] pb-3.5 transition-colors duration-300 group-hover:border-primary-red/35 group-active:border-primary-red/35 last:border-b-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="font-heading text-base font-bold text-white transition-colors duration-300 group-hover:text-primary-red sm:text-lg">
+                <p className="font-heading text-base font-bold text-white transition-colors duration-300 group-hover:text-primary-red group-active:text-primary-red sm:text-lg">
                   {stage.label}
                 </p>
                 <span
-                  className="h-px flex-1 max-w-[4rem] bg-white/10 transition-[background-color,max-width] duration-300 group-hover:max-w-[5.5rem] group-hover:bg-primary-red/60"
+                  className="h-px flex-1 max-w-[4rem] bg-white/10 transition-[background-color,max-width] duration-300 group-hover:max-w-[5.5rem] group-hover:bg-primary-red/60 group-active:max-w-[5.5rem] group-active:bg-primary-red/60"
                   aria-hidden="true"
                 />
               </div>
@@ -90,7 +90,7 @@ export function ConnectedEngineeringModel() {
         ))}
       </ol>
 
-      <p className="relative z-10 mt-6 font-heading text-[10px] tracking-[0.2em] text-white/30 uppercase">
+      <p className="relative z-10 mt-6 font-heading text-[10px] tracking-[0.2em] text-white/65 uppercase">
         Challenge → continuity
       </p>
     </div>

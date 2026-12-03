@@ -32,13 +32,13 @@ function PillarPanel({ pillar, open, onToggle, panelId, buttonId, reduceMotion }
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex min-h-11 w-full items-start gap-3 px-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="flex min-h-11 w-full items-start gap-3 px-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:min-h-[140px]"
           style={{ outlineColor: SOLUTION_ACCENT }}
         >
           <span className="min-w-0">
             {/* Main heading — red (primary accent) */}
             <span
-              className="block font-heading text-xl font-extrabold leading-snug tracking-[-0.01em] sm:text-[1.35rem]"
+              className="block font-heading text-2xl font-extrabold leading-snug tracking-[-0.01em] sm:text-2xl"
               style={{ color: SOLUTION_ACCENT }}
             >
               {pillar.title}
@@ -62,11 +62,11 @@ function PillarPanel({ pillar, open, onToggle, panelId, buttonId, reduceMotion }
         }}
       >
         <div className="overflow-hidden">
-          <ul className="space-y-5 border-t border-white/[0.1] px-5 pt-5 pb-6">
+          <ul className="flex flex-1 flex-col space-y-5 border-t border-white/[0.1] px-5 pt-5 pb-6">
             {(pillar.capabilities || []).map((cap) => (
               <li key={cap.title}>
                 {/* Sub-heading — white (colour contrast vs red main heading) */}
-                <h4 className="m-0 font-heading text-xl font-extrabold leading-snug tracking-[-0.01em] text-white sm:text-[1.35rem]">
+                <h4 className="m-0 font-heading text-base font-bold leading-snug tracking-normal text-white sm:text-lg">
                   {cap.title}
                 </h4>
                 <p className="mt-1.5 font-body text-sm leading-relaxed text-[rgba(255,255,255,0.55)] sm:text-[0.95rem]">
@@ -131,7 +131,7 @@ export default function SolutionPillars({ pillars }) {
           </p>
           <h2
             id={headingId}
-            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-[#FFFFFF] sm:text-4xl"
+            className="mx-auto mt-3 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-[#FFFFFF] sm:text-5xl"
           >
             {pillars.headline}
           </h2>

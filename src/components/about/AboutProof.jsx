@@ -36,11 +36,21 @@ export default function AboutProof() {
           {ABOUT_CASES.map((item, i) => (
             <motion.article
               key={item.id}
-              className="w-[85%] shrink-0 snap-center rounded-2xl border border-white/[0.08] bg-[#0d0f14] p-6 sm:w-auto sm:shrink"
+              className="w-[85%] shrink-0 snap-center rounded-2xl border border-white/[0.08] bg-[#0d0f14] p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary-red/50 hover:bg-[#151014] hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] active:border-primary-red/50 active:bg-[#151014] active:shadow-[0_12px_40px_rgba(231,0,11,0.12)] sm:w-auto sm:shrink"
               initial={reduceMotion ? false : { opacity: 0, y: 22 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
+              whileTap={{
+                borderColor: 'rgba(231, 0, 11, 0.5)',
+                backgroundColor: '#151014',
+                boxShadow: '0 12px 40px rgba(231, 0, 11, 0.12)',
+                transition: {
+                  duration: 0.12,
+                  delay: 0,
+                  ease: 'easeOut',
+                },
+              }}
             >
               <span className="block h-[3px] w-10 rounded-full bg-primary-red" aria-hidden="true" />
               <h3 className="mt-5 font-heading text-xl font-bold text-white">

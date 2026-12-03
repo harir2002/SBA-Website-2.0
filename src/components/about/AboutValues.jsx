@@ -86,29 +86,115 @@ export default function AboutValues() {
         </motion.div>
 
         {/* Mobile: horizontal scroll */}
-        <div className="-mx-5 mt-12 flex gap-4 overflow-x-auto px-5 pb-2 md:hidden">
+        <div className="-mx-5 mt-12 overflow-x-auto px-5 pb-2 md:hidden">
+          <div className="relative flex w-max gap-4">
+
+          {/* Red curved line behind all five cards */}
+          <svg
+            className="pointer-events-none absolute left-0 top-[42%] z-0 h-24 w-full"
+            viewBox="0 0 1000 80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M40 60 C 200 10, 350 10, 500 40 S 800 90, 960 30"
+              fill="none"
+              stroke="#E7000B"
+              strokeWidth="2"
+              style={{
+                filter: 'drop-shadow(0 0 6px rgba(231,0,11,0.5))',
+              }}
+            />
+          </svg>
+
           {ABOUT_VALUES.map((value, i) => (
-            <article
-              key={value.id}
-              className="w-[78%] shrink-0 rounded-xl border border-white/10 bg-[#12141a] p-6"
-            >
-              <ValueIcon id={value.id} />
-              <h3 className="mt-5 font-heading text-lg font-bold text-white">
+          <motion.article
+            key={value.id}
+            className="group relative z-10 w-[calc(78vw-31.2px)] shrink-0 rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-6 transition-all duration-300 active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
+            whileTap={{
+              borderColor: 'rgba(231, 0, 11, 0.7)',
+              backgroundColor: '#180f13',
+              boxShadow: '0 0 28px rgba(231,0,11,0.10)',
+              transition: {
+                duration: 0.12,
+                delay: 0,
+                ease: 'easeOut',
+              },
+            }}
+          >
+            <ValueIcon id={value.id} />
+
+            <h3 className="mt-5 font-heading text-lg font-bold text-white">
+              {value.title}
+            </h3>
+
+            <span
+              className="mt-3 block h-px w-0 bg-primary-red transition-[width] duration-300 group-active:w-10"
+              aria-hidden="true"
+            />
+
+            <p className="mt-4 font-body text-sm leading-relaxed text-white/55">
+              {value.description}
+            </p>
+
+            <p className="mt-4 font-heading text-[10px] tracking-[0.18em] text-white/30 uppercase">
+              {String(i + 1).padStart(2, '0')}
+            </p>
+          </motion.article>
+        ))}
+      </div>
+    </div>
+
+        {/* Tablet: balanced two-column grid */}
+        <div className="relative mt-10 hidden md:block lg:hidden">
+          <svg
+            className="pointer-events-none absolute inset-x-[8%] top-[42%] z-0 h-24 w-[84%]"
+            viewBox="0 0 1000 80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M40 60 C 200 10, 350 10, 500 40 S 800 90, 960 30"
+              fill="none"
+              stroke="#E7000B"
+              strokeWidth="2"
+              style={{ filter: 'drop-shadow(0 0 6px rgba(231,0,11,0.5))' }}
+            />
+          </svg>
+          <div className="grid grid-cols-2 gap-5">
+            {ABOUT_VALUES.map((value, i) => (
+              <motion.article
+                key={value.id}
+                className="group relative min-w-0 rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-5 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
+                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.5,
+                  delay: i * 0.08,
+                  ease: EASE,
+                }}
+              >
+                <ValueIcon id={value.id} />
+
+              <h3 className="mt-4 font-heading text-base font-bold leading-snug text-white">
                 {value.title}
               </h3>
-              <span className="mt-3 block h-px w-10 bg-primary-red" aria-hidden="true" />
-              <p className="mt-4 font-body text-sm leading-relaxed text-white/55">
+
+              <span
+                className="mt-3 block h-px w-0 bg-primary-red transition-[width] duration-300 group-hover:w-10 group-active:w-10"
+                aria-hidden="true"
+              />
+
+              <p className="mt-3 font-body text-sm leading-relaxed text-white/50">
                 {value.description}
               </p>
-              <p className="mt-4 font-heading text-[10px] tracking-[0.18em] text-white/30 uppercase">
-                {String(i + 1).padStart(2, '0')}
-              </p>
-            </article>
-          ))}
+              </motion.article>
+            ))}
+          </div>
         </div>
-
         {/* Desktop: editorial pentagon-like arc */}
-        <div className="relative mt-10 hidden md:block">
+        <div className="relative mt-10 hidden lg:block">
           <svg
             className="pointer-events-none absolute inset-x-[8%] top-[42%] h-24 w-[84%]"
             viewBox="0 0 1000 80"
@@ -132,7 +218,7 @@ export default function AboutValues() {
             {ABOUT_VALUES.map((value, i) => (
               <motion.article
                 key={value.id}
-                className="group relative rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-5 pt-6 transition-[border-color,transform] duration-300 hover:border-primary-red/45"
+                className="group relative rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-5 pt-6 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
                 style={{ marginTop: i % 2 === 0 ? 0 : 40 }}
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}

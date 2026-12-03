@@ -21,27 +21,27 @@ const RAIL_W = 'w-[3.75rem] sm:w-[4.25rem]'
 
 const BADGE_ICONS = {
   'modernize-the-core': {
-    src: '/images/icons/modernize-core.png',
+    src: '/images/icons/modernize-core.webp',
     alt: 'Modernize the Core icon',
   },
   'protect-and-recover': {
-    src: '/images/icons/protect-and-recover.png',
+    src: '/images/icons/protect-and-recover.webp',
     alt: 'Protect and Recover icon',
   },
   'make-data-actionable': {
-    src: '/images/icons/make-data-actionable.png',
+    src: '/images/icons/make-data-actionable.webp',
     alt: 'Make Data Actionable icon',
   },
   'build-and-connect': {
-    src: '/images/icons/build-and-connect.png',
+    src: '/images/icons/build-and-connect.webp',
     alt: 'Build and Connect icon',
   },
   'engineered-for-your-industry': {
-    src: '/images/icons/engineered-for-industry.png',
+    src: '/images/icons/engineered-for-industry.webp',
     alt: 'Operate with Assurance icon',
   },
   'accelerate-business-ai': {
-    src: '/images/icons/accelerate-business-ai.png',
+    src: '/images/icons/accelerate-business-ai.webp',
     alt: 'Accelerate Business AI icon',
   },
 }
@@ -104,7 +104,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
       </div>
 
       <motion.div
-        className="group/cap relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.06] transition-[border-color,box-shadow] duration-300 ease-out hover:border-primary-red/35 hover:shadow-[0_24px_56px_rgba(0,0,0,0.5),0_0_40px_rgba(231,0,11,0.08)]"
+        className="group/cap relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.06] transition-[border-color,box-shadow] duration-300 ease-out hover:border-primary-red/35 active:border-primary-red/35 hover:shadow-[0_24px_56px_rgba(0,0,0,0.5),0_0_40px_rgba(231,0,11,0.08)] active:shadow-[0_24px_56px_rgba(0,0,0,0.5),0_0_40px_rgba(231,0,11,0.08)]"
         style={{
           background:
             'radial-gradient(ellipse 80% 60% at 0% 0%, rgba(231,0,11,0.07) 0%, transparent 55%), linear-gradient(145deg, #0d0f14 0%, #16181f 100%)',
@@ -117,7 +117,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
         transition={{ duration: 0.55, ease: EASE, delay: 0.05 }}
       >
         <div
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/cap:opacity-100"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/cap:opacity-100 group-active/cap:opacity-100"
           aria-hidden="true"
           style={{
             background:
@@ -125,7 +125,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
           }}
         />
 
-        <div className="relative px-6 pt-7 sm:px-8 sm:pt-9 lg:px-10 lg:pt-10">
+        <div className="relative w-full px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
           <h3 className="font-heading text-xl font-extrabold leading-tight sm:text-2xl lg:text-3xl">
             <span className="tracking-[0.14em] text-primary-red uppercase">
               {accent}
@@ -144,7 +144,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
           />
 
           {(cap.sectionDescription || cap.description) ? (
-            <p className="mt-4 max-w-2xl font-body text-sm leading-relaxed text-white/60 sm:text-base">
+            <p className="mt-4 w-full max-w-4xl font-body text-sm leading-7 text-white/60 sm:text-base">
               {cap.sectionDescription || cap.description}
             </p>
           ) : null}
@@ -166,9 +166,7 @@ function TimelineSpine({ containerRef, reduceMotion }) {
 
   return (
     <div
-      className="pointer-events-none absolute top-7 bottom-7 left-0 z-[1] flex w-14 justify-center sm:top-8 sm:bottom-8 sm:w-16"
-      aria-hidden="true"
-    >
+       className="pointer-events-none absolute top-7 bottom-7 left-0 z-[1] flex w-[3.75rem] justify-center sm:top-8 sm:bottom-8 sm:w-[4.25rem]" >
       <div
         className="absolute top-0 bottom-0 w-[2px] rounded-full"
         style={{
@@ -215,7 +213,8 @@ export default function CapabilitiesShowcase() {
     >
       <VideoCapabilitiesBridge />
 
-      <div className="mx-auto box-border max-w-[1200px] px-6 pt-0 pb-16 sm:pb-20 lg:pb-24">
+
+      <div className="mx-auto box-border w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 pt-0 pb-16 sm:pb-20 lg:pb-24">
         <div ref={timelineRef} className="relative">
           <TimelineSpine containerRef={timelineRef} reduceMotion={reduceMotion} />
 

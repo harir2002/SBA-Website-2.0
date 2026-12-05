@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Linkedin } from 'lucide-react'
 import ContactSection from '../home/ContactSection'
+import { useState } from 'react'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -20,7 +21,7 @@ const SOLUTIONS = [
 ]
 
 const EXPLORE = [
-  { label: 'Industries', to: '/industries' },
+  { label: 'Overview', to: '/industries' },
   { label: 'Our Solutions', to: '/solutions' },
   { label: 'About SBA', to: '/about' },
   { label: 'Careers', to: '/careers' },
@@ -36,34 +37,45 @@ const SOCIAL = [
 ]
 
 const certificationBadges = [
-  { name: 'ISO 9001:2015', sub: 'Quality Management', src: '/badges/iso-9001.jpg' },
+  { name: 'ISO 9001:2015', sub: 'Quality Management', src: '/badges/iso-9001.png' },
   { name: 'ISO/IEC 27001:2022', sub: 'Information Security', src: '/badges/iso-27001.png' },
-  { name: 'ISO/IEC 20000-1:2018', sub: 'IT Service Management', src: '/badges/iso-20000.jpg' },
+  { name: 'ISO/IEC 20000-1:2018', sub: 'IT Service Management', src: '/badges/iso-20000.png' },
   { name: 'Gartner', sub: 'Research & Advisory', src: '/badges/Gartner.png' },
   { name: 'Stanford Seed', sub: 'Innovation Partnership', src: '/badges/stanford-seed.png' },
 ]
 
+
 function FooterNavLink({ to, children }) {
+  const [isPressed, setIsPressed] = useState(false)
   const isHashOnHome = to.startsWith('/#')
+
+  const className = [
+    'font-body text-sm transition-colors duration-200',
+    isPressed
+      ? 'text-primary-red'
+      : 'text-white/55 [@media(hover:hover)]:hover:text-primary-red',
+    'active:text-primary-red',
+  ].join(' ')
+
+  const handleClick = () => {
+    setIsPressed(true)
+  }
+
   if (isHashOnHome) {
     return (
-      <a
-        href={to}
-        className="font-body text-sm text-white/55 transition-colors duration-200 hover:text-primary-red"
-      >
+      <a href={to} onClick={handleClick} className={className}>
         {children}
       </a>
     )
   }
+
   return (
-    <Link
-      to={to}
-      className="font-body text-sm text-white/55 transition-colors duration-200 hover:text-primary-red"
-    >
+    <Link to={to} onClick={handleClick} className={className}>
       {children}
     </Link>
   )
 }
+
 
 export default function Footer({ hideContactForm = false }) {
   const reduceMotion = useReducedMotion()
@@ -133,7 +145,7 @@ export default function Footer({ hideContactForm = false }) {
                   href="https://maps.app.goo.gl/7CezVRheio8reNnPA"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-white"
+                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-white active:text-white focus:text-white"
                   aria-label="Get directions to SBA Info Solutions Chennai Office on Google Maps"
                 >
                   Get Directions
@@ -176,7 +188,7 @@ export default function Footer({ hideContactForm = false }) {
                       href="https://maps.app.goo.gl/7CezVRheio8reNnPA"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-white"
+                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-white active:text-white focus:text-white"
                       aria-label="Get directions to SBA Info Solutions Chennai Office on Google Maps"
                     >
                       Get Directions
@@ -207,7 +219,8 @@ export default function Footer({ hideContactForm = false }) {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-8 py-8 sm:flex-row sm:items-center">
-          <div className="cert-badge-row" aria-label="Certifications">
+
+           <div className="cert-badge-row" aria-label="Certifications">
             {certificationBadges.map((badge) => (
               <div className="cert-badge-item" key={badge.name}>
                 <img src={badge.src} alt={badge.name} className="cert-badge-img" />
@@ -217,6 +230,9 @@ export default function Footer({ hideContactForm = false }) {
             ))}
           </div>
 
+
+
+
           <ul className="flex items-center gap-3" aria-label="Social media">
             {SOCIAL.map(({ label, href, Icon }) => (
               <li key={label}>
@@ -225,7 +241,7 @@ export default function Footer({ hideContactForm = false }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white/45 transition-colors duration-200 hover:border-primary-red/50 hover:text-primary-red"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white/45 transition-colors duration-200 [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>

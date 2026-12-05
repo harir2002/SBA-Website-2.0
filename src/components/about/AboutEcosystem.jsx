@@ -61,8 +61,8 @@ export default function AboutEcosystem() {
                 onClick={() => setActive(cat.id)}
                 className={`rounded-t-md px-3 py-2.5 font-heading text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
                   isActive
-                    ? 'border-b-2 border-primary-red text-primary-red'
-                    : 'text-white/40 hover:text-white/70'
+                    ? 'border-b-2 border-primary-red text-white'
+                    : 'text-white/65 hover:text-white'
                 }`}
               >
                 {cat.label}

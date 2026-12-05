@@ -23,6 +23,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
   const title = slide.title || slide.heading
   const description = slide.description || slide.subtext
   const HeadingTag = headingLevel
+  const MotionHeadingTag = headingLevel === 'h1' ? motion.h1 : motion.h2
   const content = (
     <>
       {slide.eyebrow && (
@@ -76,7 +77,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
           {slide.eyebrow}
         </motion.p>
       )}
-      <motion.h2
+      <MotionHeadingTag
         className="font-heading font-extrabold leading-[1.12] text-white"
         style={{ fontSize: 'clamp(1.5rem, 3.2vw, 3rem)' }}
         initial={{ opacity: 0, y: 16 }}
@@ -84,7 +85,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
         transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
       >
         {title}
-      </motion.h2>
+      </MotionHeadingTag>
       {description && (
         <motion.p
           className="mt-4 font-body leading-relaxed text-white/75"
@@ -112,12 +113,18 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
     </motion.div>
   )
 }
-
 function FullBleedCTA({ label, href }) {
   return (
-    <Link
+    <MotionLink
       to={href}
-      className="hero-fullbleed-cta group inline-flex items-center gap-2 rounded-lg bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white no-underline transition-[transform,filter] duration-200 ease-out hover:scale-[1.03] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      whileTap={{
+        scale: 0.9,
+        backgroundColor: '#ffffff',
+        color: '#E7000B',
+        boxShadow: '0 0 35px rgba(231, 0, 11, 0.9)',
+      }}
+      transition={{ duration: 0.15 }}
+      className="hero-fullbleed-cta group inline-flex items-center gap-2 rounded-lg bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       {label}
       <span
@@ -126,10 +133,9 @@ function FullBleedCTA({ label, href }) {
       >
         ▶
       </span>
-    </Link>
+    </MotionLink>
   )
 }
-
 export default function HeroCarousel({
   slides = [],
   sectionId,
@@ -210,6 +216,27 @@ export default function HeroCarousel({
             object-position: center top;
           }
         }
+        @media (max-width: 1023px) {
+          .hero-fullbleed-img {
+            animation: hero-fullbleed-zoom 12s ease-in-out infinite alternate;
+            transform-origin: center center;
+          }
+
+          @keyframes hero-fullbleed-zoom {
+            from {
+              transform: scale(1);
+            }
+            to {
+              transform: scale(1.08);
+            }
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-fullbleed-img {
+            animation: none;
+          }
+        }
         .hero-fullbleed-overlay {
           position: absolute;
           inset: 0;
@@ -269,7 +296,14 @@ export default function HeroCarousel({
         .hero-fullbleed-cta-wrap {
           margin-top: 28px;
         }
-
+        .hero-fullbleed-cta:hover,
+          .hero-fullbleed-cta:active,
+          .hero-fullbleed-cta:focus {
+            background-color: #ff3340 !important;
+            transform: scale(1.04);
+            filter: brightness(1.2);
+            box-shadow: 0 0 24px rgba(231, 0, 11, 0.65);
+          }
         /* ——— Split (homepage capabilities) ——— */
         .hero-cap {
           width: 100%;
@@ -424,24 +458,32 @@ export default function HeroCarousel({
         }
         .hero-dot-fill {
           position: absolute;
-          inset: 0 auto 0 0;
-          width: 0;
+          inset: 0;
           background: #E7000B;
           border-radius: inherit;
+          transform: scaleX(0);
+          transform-origin: left center;
         }
+
         .hero-dot-track.is-active .hero-dot-fill {
           animation: hero-dot-fill ${HERO_AUTO_PLAY_INTERVAL}ms linear both;
         }
+
         @keyframes hero-dot-fill {
-          from { width: 0%; }
-          to   { width: 100%; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-dot-track.is-active .hero-dot-fill {
-            animation: none;
-            width: 100%;
+          from {
+            transform: scaleX(0);
+          }
+          to {
+            transform: scaleX(1);
           }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-dot-track.is-active .hero-dot-fill {
+          animation: none;
+          transform: scaleX(1);
+        }
+      }
       `}</style>
 
       <Swiper
@@ -542,6 +584,7 @@ export default function HeroCarousel({
                       src={slide.image}
                       alt={slide.alt || title}
                       loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'low'}
                       decoding="async"
                       className={`hero-cap-img${
                         activeIndex === index && !reduceMotion

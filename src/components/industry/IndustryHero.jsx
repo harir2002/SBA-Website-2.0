@@ -9,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1]
 function CtaLink({ cta, primary, accent, withArrow = false }) {
   if (!cta) return null
   const className = primary
-    ? 'inline-flex items-center justify-center gap-2 rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+    ? 'inline-flex items-center justify-center gap-2 rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter,box-shadow] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 [@media(hover:hover)]:hover:shadow-[0_0_25px_rgba(231,0,11,0.35)] active:scale-[0.98] active:brightness-125 active:shadow-[0_0_25px_rgba(231,0,11,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
     : 'inline-flex items-center justify-center rounded-md border border-white/30 px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
   const secondaryClass = !primary ? `${className} hover:opacity-90` : className
@@ -104,9 +104,7 @@ function HeroCopyCompact({ hero, accent, reduceMotion }) {
       <motion.h1
         id="industry-hero-heading"
         className="industry-hero__title font-heading text-[1.625rem] font-extrabold leading-[1.18] tracking-[-0.02em] text-white sm:text-[1.75rem] md:text-[2.125rem] lg:text-[2.5rem]"
-        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
+        initial={false}
       >
         {hero.headline}
       </motion.h1>
@@ -141,9 +139,7 @@ function HeroCopy({ hero, accent, reduceMotion }) {
       <motion.h1
         id="industry-hero-heading"
         className="industry-hero__title font-heading text-[2.1rem] font-black leading-[1.12] text-white sm:text-5xl lg:text-[3.2rem]"
-        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
+        initial={false}
       >
         {hero.headline}
       </motion.h1>

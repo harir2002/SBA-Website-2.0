@@ -77,7 +77,7 @@ export default function SolutionHero({ hero, accent = SOLUTION_ACCENT }) {
               <button
                 type="button"
                 onClick={() => scrollToHash(ctaHref)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter,box-shadow] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 active:shadow-[0_0_25px_rgba(231,0,11,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 style={{ backgroundColor: accent }}
               >
                 {ctaLabel}

@@ -1,3 +1,4 @@
+
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Activity, Database, Layers, Shield, Sparkles, Workflow } from 'lucide-react'
 import AnimatedBackground from './AnimatedBackground'
@@ -16,6 +17,7 @@ const CARDS = [
     href: '#capabilities',
     Icon: Shield,
   },
+
   {
     name: 'Make Data Actionable',
     description:

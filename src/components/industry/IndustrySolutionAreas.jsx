@@ -47,10 +47,22 @@ export default function IndustrySolutionAreas({
               >
                 <button
                   type="button"
+                  whileTap={
+                    reduceMotion
+                      ? undefined
+                      : {
+                        backgroundColor: '#241014',
+                        borderColor: `${accent}B3`,
+                        boxShadow: '0 12px 36px rgba(231,0,11,0.12)',
+                        scale: 0.99,
+                      }
+                  }
+
                   onClick={() => setOpen(isOpen ? null : i)}
                   onFocus={() => setOpen(i)}
                   aria-expanded={isOpen || mobileDetailsAlways}
-                  className="group w-full rounded-xl border border-white/[0.08] bg-white/[0.025] px-5 py-5 text-left transition-[border-color,transform] duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-7 sm:py-6"
+                  className="group w-full rounded-xl border border-white/[0.08] bg-white/[0.025] px-5 py-5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-primary-red/70 hover:bg-[#241014] hover:shadow-[0_12px_36px_rgba(231,0,11,0.12)] active:border-primary-red/70 active:bg-[#241014] active:shadow-[0_12px_36px_rgba(231,0,11,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-7 sm:py-6"
+
                   style={{
                     outlineColor: accent,
                   }}

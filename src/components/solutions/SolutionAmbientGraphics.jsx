@@ -96,6 +96,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
                   cy={200}
                   r="3"
                   fill="#FFFFFF"
+                  initial={{ opacity: 0.2, cy: 190 }}
                   animate={{ opacity: [0.2, 0.85, 0.2], cy: [190, 210, 190] }}
                   transition={{
                     duration: 4 + i * 0.4,

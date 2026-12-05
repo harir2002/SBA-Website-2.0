@@ -22,6 +22,7 @@ export default function JobDetailPage() {
       : 'Role | Careers | SBA Info Solutions',
     description: job?.summary || '',
     path: job ? `/careers/${job.slug}` : '/careers',
+    robots: job ? 'index, follow' : 'noindex, follow',
   })
 
   useEffect(() => {
@@ -80,15 +81,15 @@ export default function JobDetailPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#apply"
-                className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:bg-[#ff1a24] hover:shadow-[0_0_24px_rgba(231,0,11,0.3)] active:scale-[0.98] active:bg-[#b90009] active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Apply for this Role
               </a>
               <Link
                 to="/careers#open-roles"
-                className="inline-flex items-center font-heading text-sm font-semibold text-white underline-offset-4 hover:text-primary-red hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+                className="relative inline-flex items-center font-heading text-sm font-semibold text-white transition-colors duration-200 hover:text-primary-red active:text-primary-red focus-visible:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
               >
-                ← Back to open roles
+                  ← Back to open roles
               </Link>
             </div>
           </div>

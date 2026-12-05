@@ -31,7 +31,7 @@ export default function RelatedCapabilities({ capabilityIds = [] }) {
           Explore the capabilities behind the outcome.
         </motion.h2>
 
-        <ul className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
           {items.map((cap, i) => (
             <motion.li
               key={cap.id}
@@ -46,7 +46,7 @@ export default function RelatedCapabilities({ capabilityIds = [] }) {
                     ? cap.link
                     : `/#${cap.id}`
                 }
-                className="group flex h-full flex-col rounded-xl border border-white/[0.08] bg-black p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-primary-red/50 focus-visible:border-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+                className="group flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#080808] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)] focus-visible:border-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red sm:p-6"
               >
                 <span
                   className="block h-[2px] w-8 origin-left bg-primary-red transition-transform duration-500 group-hover:scale-x-[2.2] group-focus-visible:scale-x-[2.2]"

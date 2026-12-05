@@ -1,3 +1,4 @@
+
 import { motion, useReducedMotion } from 'framer-motion'
 import { ABOUT_COMPLEXITY_POINTS } from '../../data/aboutContent'
 import { ComplexityLayers } from './ArchitectureVisuals'

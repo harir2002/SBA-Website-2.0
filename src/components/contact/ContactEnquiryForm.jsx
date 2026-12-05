@@ -46,7 +46,15 @@ function validate(form) {
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
     errors.email = 'Enter a valid email address.'
   }
-  if (!form.phone.trim()) errors.phone = 'Phone number is required.'
+  if (!form.phone.trim()) {
+    errors.phone = 'Phone number is required.'
+  } else if (!/^\d+$/.test(form.phone.trim())) {
+    errors.phone = 'Enter a valid phone number.'
+  } else if (form.phoneCode === '+91' && !/^\d{10}$/.test(form.phone.trim())) {
+    errors.phone = 'Enter a valid 10-digit phone number.'
+  } else if (form.phoneCode !== '+91' && !/^\d{7,14}$/.test(form.phone.trim())) {
+    errors.phone = 'Enter a valid phone number.'
+  }
   if (!form.message.trim()) errors.message = 'Message is required.'
   return errors
 }
@@ -119,7 +127,7 @@ export default function ContactEnquiryForm() {
             email? Reach us at{' '}
             <a
               href="mailto:hr@sbainfo.in"
-              className="font-semibold text-primary-red underline-offset-2 hover:underline"
+              className="font-semibold text-primary-red underline-offset-2 transition-all duration-200 hover:underline active:underline focus-visible:underline"
             >
               hr@sbainfo.in
             </a>
@@ -128,13 +136,13 @@ export default function ContactEnquiryForm() {
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               to="/solutions"
-              className="inline-flex rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase hover:brightness-110"
+              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Explore our Solutions
             </Link>
             <Link
               to="/case-studies"
-              className="inline-flex rounded-md border border-white/25 px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase hover:border-primary-red hover:text-primary-red"
+              className="inline-flex items-center justify-center rounded-md border border-white/20 bg-transparent px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors duration-200 hover:border-primary-red hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             >
               View Case Studies
             </Link>
@@ -266,7 +274,7 @@ export default function ContactEnquiryForm() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter] hover:brightness-110 disabled:opacity-60 sm:w-auto"
+              className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60 sm:w-auto"
             >
               {status === 'submitting' ? 'Sending…' : "Let's Connect"}
             </button>

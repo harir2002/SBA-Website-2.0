@@ -98,10 +98,10 @@ export default function SolutionEngineeringBlueprint({
                 return (
                   <li
                     key={zone.id}
-                    className={`group relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0A0A0A] p-5 text-left transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[rgba(231,0,11,0.4)] hover:shadow-[0_14px_40px_rgba(231,0,11,0.12)] sm:p-6 ${fiveColSpan}`}
+                    className={`group relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0A0A0A] p-5 text-left transition-[background-color,border-color,transform,box-shadow] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_14px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)] sm:p-6 ${fiveColSpan}`}
                   >
                     <span
-                      className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-active:opacity-100"
                       style={{
                         background: `linear-gradient(90deg, transparent, ${accent}, transparent)`,
                       }}

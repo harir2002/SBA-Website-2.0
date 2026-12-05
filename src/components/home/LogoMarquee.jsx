@@ -51,7 +51,10 @@ export default function LogoMarquee({
   duration = 32,
   id = 'logo-marquee',
 }) {
-  const loop = [...logos, ...logos]
+  const safeLogos = Array.isArray(logos)
+    ? logos.filter((logo) => logo && typeof logo === 'object')
+    : DEFAULT_LOGOS
+  const loop = [...safeLogos, ...safeLogos]
   const isReverse = direction === 'reverse'
   const headingId = `${id}-heading`
 
@@ -96,7 +99,7 @@ export default function LogoMarquee({
         >
           {loop.map((logo, i) => (
             <LogoCard
-              key={`${id}-${logo.id || logo.name}-${i < logos.length ? 'a' : 'b'}`}
+              key={`${id}-${logo.id || logo.name || i}-${i < safeLogos.length ? 'a' : 'b'}`}
               logo={logo}
             />
           ))}

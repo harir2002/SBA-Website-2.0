@@ -3,7 +3,7 @@
  * Content blueprint (exact copy). Routes for connected offerings only when they exist.
  */
 
-import heroImage from '../../assets/images/solutions/modernize-the-core-hero.png'
+import heroImage from '../../assets/images/solutions/modernize-the-core-hero.webp'
 
 export const SOLUTION_ACCENT = '#E7000B'
 
@@ -19,7 +19,7 @@ export const MODERNIZE_THE_CORE = {
   anchors: [
     { id: 'overview', label: 'Overview' },
     { id: 'pillars', label: 'Pillars' },
-    { id: 'capabilities', label: 'Capabilities' },
+    { id: 'capabilities', label: 'Proven Capabilities' },
     { id: 'engagement-journey', label: 'Engagement Journey' },
     { id: 'why-sba', label: 'Why SBA' },
     { id: 'talk-to-an-architect', label: 'Talk to an Architect' },
@@ -30,7 +30,7 @@ export const MODERNIZE_THE_CORE = {
       'Abstract visualization of legacy infrastructure transforming into modular cloud-native platforms with SBA red data paths',
     eyebrow: 'Modernize the Core',
     title:
-      'Engineer a high-performance, resilient technology foundation — modernized around the workloads your business cannot afford to interrupt',
+      'Engineer a high-performance, resilient technology foundation',
     primaryCta: {
       label: "Let's Connect",
       href: '#contact',
@@ -56,7 +56,7 @@ export const MODERNIZE_THE_CORE = {
       },
       {
         painTitle: 'Hybrid Cloud Disconnection',
-        painCopy: 'Siloed on-premise infrastructure fails to integrate with public cloud.',
+        painCopy: 'Siloed on-premises infrastructure fails to integrate with public cloud.',
         resolution:
           'SBA builds unified hybrid landing zones, policy guardrails, and automated workload mobility.',
       },
@@ -143,7 +143,7 @@ export const MODERNIZE_THE_CORE = {
       },
       {
         title: 'Institutional High-Performance Computing (HPC)',
-        body: 'Deployed massive GPU/CPU compute clusters with enterprise Lustre high-speed filesystems, custom power, and liquid cooling for national research institutions.',
+        body: 'Deployed massive GPU/CPU compute clusters with enterprise Lustre high-speed file systems, custom power, and liquid cooling for national research institutions.',
       },
     ],
   },

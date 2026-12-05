@@ -4,7 +4,7 @@
  * Matches shared solution-page format (compact hero + footer form CTA).
  */
 
-import heroImage from '../../assets/images/solutions/operate-with-assurance-hero.png'
+import heroImage from '../../assets/images/solutions/operate-with-assurance-hero.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const OPERATE_ACCENT = SOLUTION_ACCENT
@@ -22,7 +22,7 @@ export const OPERATE_WITH_ASSURANCE = {
   anchors: [
     { id: 'overview', label: 'Overview' },
     { id: 'pillars', label: 'Pillars' },
-    { id: 'capabilities', label: 'Capabilities' },
+    { id: 'capabilities', label: 'Proven Capabilities' },
     { id: 'operational-framework', label: 'Operational Framework' },
     { id: 'why-sba', label: 'Why SBA' },
     { id: 'talk-to-an-operations-lead', label: 'Talk to an Operations Lead' },
@@ -33,7 +33,7 @@ export const OPERATE_WITH_ASSURANCE = {
       'Enterprise operations observability architecture with SLA health telemetry and automated remediation signals',
     eyebrow: 'Operate with Assurance',
     title:
-      'Keep users productive, platforms available, and recovery capabilities ready through SLA-backed operations, intelligent automation, and clear accountability',
+      'SLA-backed operations powered by automation and accountability',
     primaryCta: {
       label: "Let's Connect",
       href: '#contact',

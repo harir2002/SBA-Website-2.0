@@ -124,9 +124,11 @@ export default function CareersBanner() {
 
       <img
         className="join-team-image"
-        src="/images/join-sba-team-original.png"
+        src="/images/join-sba-team-original.webp"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
       />
       <div className="join-team-overlay" aria-hidden="true" />
 

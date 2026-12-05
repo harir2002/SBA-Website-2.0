@@ -110,8 +110,20 @@ export default function BfsiOperationsPillars() {
               className="bfsi-pillar-card"
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              whileHover={{
+                backgroundColor: '#180F13',
+                borderColor: '#E7000B',
+                boxShadow: '0 0 28px rgba(231, 0, 11, 0.12)',
+                y: -2,
+              }}
+              whileTap={{
+                backgroundColor: '#180F13',
+                borderColor: '#E7000B',
+                boxShadow: '0 0 28px rgba(231, 0, 11, 0.12)',
+              }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: i * 0.06, ease: EASE }}
+              transition={{ duration: 0.2, delay: i * 0.06, ease: EASE }}
+
             >
               <PillarIcon index={i} />
               <h3 className="bfsi-pillar-card__title">{pillar.title}</h3>
@@ -158,15 +170,27 @@ export default function BfsiOperationsPillars() {
           height: 100%;
           border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 16px;
-          background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.015) 100%);
+          background: #0A0A0A;
           padding: 28px 24px 30px;
-          transition: border-color 220ms ease, transform 220ms ease;
+          transition: background-color 200ms ease,
+              border-color 200ms ease,
+              box-shadow 200ms ease,
+              transform 200ms ease;
         }
 
-        .bfsi-pillar-card:hover {
-          border-color: rgba(231, 0, 11, 0.45);
-          transform: translateY(-2px);
+        @media (hover: hover) {
+         .bfsi-pillar-card:hover {
+            border-color: #E7000B;
+            background: #180F13;
+            box-shadow: 0 0 28px rgba(231, 0, 11, 0.12);
+            transform: translateY(-2px);
+          }
+        }
+
+        .bfsi-pillar-card:active {
+          border-color: #E7000B;
+          background: #180F13;
+          box-shadow: 0 0 28px rgba(231, 0, 11, 0.12);
         }
 
         .bfsi-pillar-card__icon {

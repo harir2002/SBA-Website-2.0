@@ -119,9 +119,25 @@ export default function InsightsCarousel() {
           color: #fff;
           transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
-        .insights-nav-btn:hover {
+        @media (hover: hover) and (pointer: fine) {
+          .insights-nav-btn:hover {
+            border-color: #E7000B;
+            color: #E7000B;
+          }
+        }
+        .insight-card:active {
+          transform: translateY(-8px);
+          border-color: rgba(231, 0, 11, 0.7);
+          box-shadow:
+            0 24px 48px rgba(0, 0, 0, 0.45),
+            0 0 28px rgba(231, 0, 11, 0.2);
+        }
+
+        .insights-nav-btn:active {
           border-color: #E7000B;
+          background: #180f13;
           color: #E7000B;
+          box-shadow: 0 0 18px rgba(231, 0, 11, 0.2);
         }
         .insights-nav-btn:disabled {
           opacity: 0.35;

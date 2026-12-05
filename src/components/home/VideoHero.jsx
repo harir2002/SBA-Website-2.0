@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { useReducedMotion } from 'framer-motion'
 
 const VIDEO_SRC = '/videos/hero-bg.mp4'
-const POSTER_SRC = '/images/hero-fallback.png'
+const POSTER_SRC = '/images/hero-fallback.webp'
 
 export default function VideoHero() {
   const reduceMotion = useReducedMotion()

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 const HomeV2 = lazy(() => import('./pages/HomeV2'))
 const IndustryPage = lazy(() => import('./pages/IndustryPage'))
@@ -30,7 +30,7 @@ export default function App() {
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<HomeV2 />} />
-          <Route path="/home-v2" element={<HomeV2 />} />
+          <Route path="/home-v2" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/search" element={<SearchPage />} />

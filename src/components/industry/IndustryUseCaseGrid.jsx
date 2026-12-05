@@ -26,28 +26,44 @@ export default function IndustryUseCaseGrid({ useCases }) {
           {useCases.headline}
         </motion.h2>
 
-        {isGrid ? (
-          <ul className="mt-10 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
-            {useCases.items.map((item, i) => (
-              <motion.li
-                key={item.title}
-                className="rounded-xl border border-white/[0.08] bg-[#111113] p-6"
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.04, ease: EASE }}
-              >
-                <span className="block h-[2px] w-8 bg-primary-red" aria-hidden="true" />
-                <h3 className="mt-4 font-heading text-lg font-bold text-[#F5F5F2]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 font-body text-sm leading-relaxed text-[#8E8E8E]">
-                  {item.body}
-                </p>
-              </motion.li>
-            ))}
-          </ul>
-        ) : (
+
+{isGrid ? (
+  <ul className="mt-10 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+    {useCases.items.map((item, i) => (
+      <motion.li
+        key={item.title}
+        className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 transition-all duration-200 hover:border-primary-red/50 hover:bg-[#241014] hover:shadow-[0_12px_36px_rgba(231,0,11,0.12)] active:border-primary-red/70 active:bg-[#241014] active:shadow-[0_12px_36px_rgba(231,0,11,0.12)]"
+        whileHover={reduceMotion ? undefined : { y: -4 }}
+        whileTap={
+          reduceMotion
+            ? undefined
+            : {
+                borderColor: 'rgba(231, 0, 11, 0.7)',
+                backgroundColor: '#241014',
+                boxShadow: '0 12px 36px rgba(231, 0, 11, 0.12)',
+                scale: 0.99,
+              }
+        }
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.2, delay: i * 0.04, ease: EASE }}
+      >
+        <span
+          className="block h-[2px] w-8 bg-primary-red"
+          aria-hidden="true"
+        />
+        <h3 className="mt-4 font-heading text-lg font-bold text-[#F5F5F2]">
+          {item.title}
+        </h3>
+        <p className="mt-2 font-body text-sm leading-relaxed text-[#8E8E8E]">
+          {item.body}
+        </p>
+      </motion.li>
+    ))}
+  </ul>
+) : (
+
           <ul className="mt-10 space-y-4 text-left">
             {useCases.items.map((item, i) => (
               <motion.li

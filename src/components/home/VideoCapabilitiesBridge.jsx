@@ -5,7 +5,7 @@
  * so the path can end at the circle center underneath it.
  */
 
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   motion,
   useReducedMotion,
@@ -33,6 +33,7 @@ function buildPath(startX, startY, endX, endY) {
   ].join(' ')
 }
 
+
 export default function VideoCapabilitiesBridge() {
   const wrapRef = useRef(null)
   const pathRef = useRef(null)
@@ -50,28 +51,40 @@ export default function VideoCapabilitiesBridge() {
     [0, 1],
     [pathLength || 1, 0],
   )
-  const flowOpacity = useTransform(scrollYProgress, [0, 0.08, 1], [0.35, 1, 1])
 
-  useLayoutEffect(() => {
+  const flowOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.08, 1],
+    [0.35, 1, 1],
+  )
+
+  // Measure after the browser has had an opportunity to paint.
+  // Coalesce resize notifications into one measurement per frame.
+  useEffect(() => {
     let tries = 0
     let raf = 0
     let ro = null
+    let disposed = false
 
-    const update = () => {
+    const measure = () => {
+      raf = 0
+      if (disposed) return
+
       const wrap = wrapRef.current
       const badge = document.getElementById('cap-badge-01')
+
       if (!wrap || !badge) {
         if (tries < 60) {
           tries += 1
-          raf = requestAnimationFrame(update)
+          scheduleMeasure()
         }
         return
       }
 
+      // Read geometry together before updating React state.
       const wr = wrap.getBoundingClientRect()
       const br = badge.getBoundingClientRect()
 
-      // Exact center of the 01 circle, in wrap-local coordinates
       const startX = wr.width / 2
       const startY = 6
       const endX = br.left + br.width / 2 - wr.left
@@ -80,45 +93,69 @@ export default function VideoCapabilitiesBridge() {
       if (wr.width < 40 || endY <= startY + 20) {
         if (tries < 60) {
           tries += 1
-          raf = requestAnimationFrame(update)
+          scheduleMeasure()
         }
         return
       }
 
-      // Tall enough that the final vertical segment reaches the circle center
-      const svgH = Math.max(wr.height, Math.ceil(endY + 4))
-
-      setGeom({
+      const next = {
         w: Math.max(wr.width, 1),
-        h: svgH,
+        h: Math.max(wr.height, Math.ceil(endY + 4)),
         startX,
         startY,
         endX,
         endY,
         d: buildPath(startX, startY, endX, endY),
+      }
+
+      setGeom((previous) => {
+        if (
+          previous &&
+          previous.w === next.w &&
+          previous.h === next.h &&
+          previous.startX === next.startX &&
+          previous.endX === next.endX &&
+          previous.endY === next.endY
+        ) {
+          return previous
+        }
+
+        return next
       })
 
+      // Observe size changes and schedule, rather than immediately
+      // repeating layout measurements inside the observer callback.
       if (!ro && typeof ResizeObserver !== 'undefined') {
-        ro = new ResizeObserver(update)
+        ro = new ResizeObserver(scheduleMeasure)
         ro.observe(wrap)
         ro.observe(badge)
+
         const showcase = document.getElementById('industries')
         if (showcase) ro.observe(showcase)
       }
     }
 
-    update()
-    window.addEventListener('resize', update)
+    const scheduleMeasure = () => {
+      if (!raf && !disposed) {
+        raf = requestAnimationFrame(measure)
+      }
+    }
+
+    scheduleMeasure()
+    window.addEventListener('resize', scheduleMeasure)
 
     return () => {
+      disposed = true
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('resize', scheduleMeasure)
       ro?.disconnect()
     }
   }, [])
 
-  useLayoutEffect(() => {
+  // Measure the SVG path after it has been rendered.
+  useEffect(() => {
     if (!pathRef.current) return
+
     setPathLength(pathRef.current.getTotalLength())
   }, [geom])
 

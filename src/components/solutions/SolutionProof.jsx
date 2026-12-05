@@ -34,7 +34,7 @@ export default function SolutionProof({ capabilities }) {
           {(capabilities.scenarios || []).map((scenario) => (
             <article
               key={scenario.title}
-              className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[rgba(231,0,11,0.35)] hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)]"
+              className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[background-color,box-shadow,border-color,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)]"
             >
               <h3
                 className="font-heading text-lg font-bold sm:text-xl"

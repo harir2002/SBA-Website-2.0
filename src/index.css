@@ -368,21 +368,21 @@ body {
 }
 
 /* Footer ISO certification badges */
-.cert-badge-row {
+ /* .cert-badge-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: 1.75rem; /* 28px — within 24–32px */
+  gap: 1.75rem; /* 28px — within 24–32px
 }
 
 @media (min-width: 640px) {
   .cert-badge-row {
     justify-content: flex-start;
-    gap: 2rem; /* 32px */
+    gap: 2rem; /* 32px
   }
 }
-
+/*
 .cert-badge-item {
   display: flex;
   flex-direction: column;
@@ -415,7 +415,224 @@ body {
   font-size: 9px;
   color: rgba(255, 255, 255, 0.5);
   text-align: center;
+} */
+
+
+/* Footer ISO certification badges */
+
+/*.cert-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
 }
+
+.cert-badge-item {
+  box-sizing: border-box;
+  flex: 0 1 145px;
+  min-width: 130px;
+  min-height: 185px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-badge-img {
+  display: block;
+  width: 115px;
+  height: 110px;
+  object-fit: contain;
+  object-position: center;
+  opacity: 1;
+  transition: transform 0.3s ease;
+}
+
+.cert-badge-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 24px rgba(255, 255, 255, 0.14);
+}
+
+.cert-badge-item:hover .cert-badge-img {
+  transform: scale(1.05);
+}
+
+.cert-badge-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #164b85;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+.cert-badge-sub {
+  font-size: 10px;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .cert-badge-row {
+    gap: 12px;
+  }
+
+  .cert-badge-item {
+    flex-basis: 140px;
+  }
+}*/
+
+
+/* Premium ISO Certification Section */
+
+/*.cert-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.cert-badge-item {
+  box-sizing: border-box;
+  width: 145px;
+  min-height: 170px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+
+  transition: all 0.3s ease;
+}
+
+.cert-badge-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(231, 0, 11, 0.65);
+  transform: translateY(-5px);
+}
+
+.cert-badge-img {
+  display: block;
+  width: 108px;
+  height: 92px;
+  padding: 5px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border-radius: 7px;
+}
+
+.cert-badge-name {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cert-badge-sub {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .cert-badge-row {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cert-badge-item {
+    width: 140px;
+  }
+}*/
+
+
+/* Footer Certification Logos — Natural Style */
+
+.cert-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  width: 100%;
+}
+
+.cert-badge-item {
+  flex: 0 0 112px;
+  min-height: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+transition: none;
+}
+
+.cert-badge-item:hover {
+  transform: none;
+}
+
+.cert-badge-img {
+  display: block;
+  width: 110px;
+  height: 64px;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  filter: none;
+  opacity: 1;
+}
+
+.cert-badge-name {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cert-badge-sub {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .cert-badge-row {
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
 
 /* ─── Interactive motion accents ─────────────────────────────── */
 
@@ -443,15 +660,21 @@ body {
 }
 
 @keyframes sba-badge-ring {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(231, 0, 11, 0.35);
+  0% {
+    opacity: 0.65;
+    transform: scale(0.94);
   }
-  50% {
-    box-shadow: 0 0 0 6px rgba(231, 0, 11, 0);
+
+  70%, 100% {
+    opacity: 0;
+    transform: scale(1.12);
   }
 }
 
 .capability-badge-ring {
+  border: 1px solid rgba(231, 0, 11, 0.35);
+  box-shadow: 0 0 10px rgba(231, 0, 11, 0.24);
+  transform-origin: center;
   animation: sba-badge-ring 2.8s ease-out infinite;
 }
 
@@ -1252,4 +1475,10 @@ body {
   object-position: center;
   transform: none;
   filter: none;
+}
+.insight-card-link:active .insight-card-cta {
+  text-decoration-line: underline;
+  text-decoration-color: #E7000B;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }

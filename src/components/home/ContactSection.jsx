@@ -54,7 +54,13 @@ function validate(form) {
     errors.email = 'Enter a valid email address.'
   }
   if (!form.company.trim()) errors.company = 'Company is required.'
-  if (!form.phone.trim()) errors.phone = 'Phone number is required.'
+  if (!form.phone.trim()) {
+    errors.phone = 'Phone number is required.'
+  } else if (!/^\d+$/.test(form.phone.trim())) {
+    errors.phone = 'Enter a valid phone number.'
+  } else if (form.phone.trim().length !== 10) {
+    errors.phone = 'Enter a valid 10-digit phone number.'
+  }
   if (!form.message.trim()) errors.message = 'Message is required.'
   return errors
 }
@@ -431,11 +437,11 @@ export default function ContactSection({ variant = 'page' }) {
             <div className="sba-form-actions">
               <button
                 type="submit"
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Submit
                 <span
-                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                  className="inline-block transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-1 group-active:translate-x-1"
                   aria-hidden="true"
                 >
                   →

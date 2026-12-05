@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ABOUT_PROOF } from '../../data/aboutContent'
 import SolutionsOrbitPanel from '../shared/SolutionsOrbitPanel'
@@ -9,6 +10,8 @@ const EASE = [0.16, 1, 0.3, 1]
 
 export default function AboutHero() {
   const reduceMotion = useReducedMotion()
+  const navigate = useNavigate()
+  const [solutionsPressed, setSolutionsPressed] = useState(false)
 
   return (
     <section
@@ -59,20 +62,38 @@ export default function AboutHero() {
           </motion.p>
 
           <motion.div
-            className="mt-8 flex flex-wrap gap-3"
+            className="mt-8 flex flex-wrap items-center gap-3"
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
           >
-            <Link
-              to="/solutions"
-              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Explore our Solutions
-            </Link>
+
+
+          <Link
+            to="/solutions"
+            onPointerDown={() => setSolutionsPressed(true)}
+            onPointerCancel={() => setSolutionsPressed(false)}
+            onClick={(e) => {
+              e.preventDefault()
+              setSolutionsPressed(true)
+
+              window.setTimeout(() => {
+              navigate('/solutions')
+              }, 200)
+            }}
+            className={`inline-flex items-center justify-center rounded-md border-2 bg-black px-6 py-3 font-heading text-sm font-semibold uppercase transition-colors duration-150 ${
+              solutionsPressed
+              ? 'border-primary-red text-primary-red'
+              : 'border-white/40 text-white [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red'
+            }`}
+          >
+            Explore our Solutions
+          </Link>
+
+
             <Link
               to="/contact#enquiry"
-              className="inline-flex items-center justify-center rounded-md border border-white/30 px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[1.02] active:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Let's Connect
             </Link>

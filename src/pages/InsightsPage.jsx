@@ -8,7 +8,7 @@ import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import { ScrollStagger } from '../components/home/ScrollReveal'
 import { InsightCard } from '../components/insights/InsightCard'
-import insightsHero from '../assets/images/insights/insights-hero.png'
+import insightsHero from '../assets/images/insights/insights-hero.webp'
 import FilterChip from '../components/insights/FilterChip'
 import usePageMeta from '../hooks/usePageMeta'
 import {
@@ -99,7 +99,10 @@ export default function InsightsPage() {
           </div>
         </section>
 
-        <section className="bg-black py-12 sm:py-16 lg:py-20" aria-label="Insights library">
+        <section className="bg-black py-12 sm:py-16 lg:py-20" aria-labelledby="insights-library-heading">
+          <h2 id="insights-library-heading" className="sr-only">
+            Insights Library
+          </h2>
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
             <div className="border-b border-white/15 pb-10">
               <p className="font-heading text-xs font-bold tracking-wide text-white uppercase">

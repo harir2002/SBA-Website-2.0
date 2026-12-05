@@ -3,8 +3,8 @@
  * CMS-ready records for /insights, /case-studies, /insights/:slug
  */
 
-import identityArchitectureVisual from '../../assets/images/insights/insights-hero.png'
-import architectureVisualGeneric from '../../assets/images/insights/case-studies-hero.png'
+import identityArchitectureVisual from '../../assets/images/insights/insights-hero.webp'
+import architectureVisualGeneric from '../../assets/images/insights/case-studies-hero.webp'
 
 function section(heading, body, bullets) {
   return { heading, body: body || null, bullets: bullets || null }
@@ -12,34 +12,34 @@ function section(heading, body, bullets) {
 
 const INSIGHT_VISUALS = {
   'air-gapped-openshift-for-ai': {
-    thumbnailImage: '/images/insights/accelerating-ai-data-transformation.png',
+    thumbnailImage: '/images/insights/accelerating-ai-data-transformation.webp',
     thumbnailAlt:
       'Abstract air-gapped platform architecture for GPU-powered AI inside a secure data center',
-    heroImage: '/images/insights/accelerating-ai-data-transformation.png',
+    heroImage: '/images/insights/accelerating-ai-data-transformation.webp',
     heroAlt:
       'Abstract isolated container and GPU compute architecture representing air-gapped OpenShift for AI',
   },
   'one-pane-of-glass-unified-observability': {
-    thumbnailImage: '/images/insights/cloud-infrastructure.png',
+    thumbnailImage: '/images/insights/cloud-infrastructure.webp',
     thumbnailAlt:
       'Abstract hybrid observability architecture across platforms and virtual machines',
-    heroImage: '/images/insights/cloud-infrastructure.png',
+    heroImage: '/images/insights/cloud-infrastructure.webp',
     heroAlt:
       'Abstract unified telemetry and monitoring topology across OpenShift and virtual machines',
   },
   'detect-early-recover-clean': {
-    thumbnailImage: '/images/insights/strengthening-security-resilience.png',
+    thumbnailImage: '/images/insights/strengthening-security-resilience.webp',
     thumbnailAlt:
       'Abstract multi-cloud data protection and threat-detection architecture',
-    heroImage: '/images/insights/strengthening-security-resilience.png',
+    heroImage: '/images/insights/strengthening-security-resilience.webp',
     heroAlt:
       'Abstract air-gapped recovery and multi-cloud data-protection architecture',
   },
   'one-platform-three-workloads': {
-    thumbnailImage: '/images/insights/modernizing-enterprise-infrastructure.png',
+    thumbnailImage: '/images/insights/modernizing-enterprise-infrastructure.webp',
     thumbnailAlt:
       'Abstract hyperconverged infrastructure architecture for phased modernization',
-    heroImage: '/images/insights/modernizing-enterprise-infrastructure.png',
+    heroImage: '/images/insights/modernizing-enterprise-infrastructure.webp',
     heroAlt:
       'Abstract modular HCI clusters representing consolidated enterprise workloads',
   },
@@ -52,18 +52,18 @@ const INSIGHT_VISUALS = {
       'Abstract SSO and identity-bridge architecture for a mixed on-roll and contract workforce',
   },
   'why-every-enterprise-deploying-ai-needs-a-red-team': {
-    thumbnailImage: '/images/insights/ai-automation.png',
+    thumbnailImage: '/images/insights/ai-automation.webp',
     thumbnailAlt:
       'Abstract governed AI security-testing architecture',
-    heroImage: '/images/insights/ai-automation.png',
+    heroImage: '/images/insights/ai-automation.webp',
     heroAlt:
       'Abstract enterprise AI red-team architecture showing controlled attack-path analysis',
   },
   'shadow-ai-invisible-risk': {
-    thumbnailImage: '/images/insights/data-analytics.png',
+    thumbnailImage: '/images/insights/data-analytics.webp',
     thumbnailAlt:
       'Abstract architecture separating sanctioned and ungoverned AI data pathways',
-    heroImage: '/images/insights/data-analytics.png',
+    heroImage: '/images/insights/data-analytics.webp',
     heroAlt:
       'Abstract enterprise data-boundary architecture representing Shadow AI governance',
   },
@@ -90,6 +90,8 @@ const INSIGHT_RECORDS = [
     dek: 'A governed DC-and-DR OpenShift pattern enabling GPU-powered AI workloads entirely inside a regulated bank’s own network.',
     type: 'case-study',
     topics: ['Modernization', 'Data & AI'],
+    technologies: ['Red Hat OpenShift','GPU Computing','AI Workloads',],
+    solutions: ['Air-Gapped AI Deployment','Secure AI Platform','DC/DR Resilience',],
     industry: 'BFSI',
     client: 'Leading Indian Bank',
     capability: 'Cloud & Infrastructure Engineering, AI Platform Enablement',
@@ -129,6 +131,8 @@ const INSIGHT_RECORDS = [
     dek: 'A centralized ELK monitoring platform gave a leading bank a single audit-friendly view across OpenShift and more than 500 virtual machines.',
     type: 'case-study',
     topics: ['Modernization', 'Security'],
+    technologies: ['Elasticsearch','Kibana','Metricbeat','OpenShift',],
+    solutions: ['Unified Observability','Infrastructure Monitoring','Proactive Alerting',],
     industry: 'BFSI',
     client: 'Leading Bank',
     capability: 'Platform Engineering & Observability',
@@ -168,6 +172,8 @@ const INSIGHT_RECORDS = [
     dek: 'An air-gapped Commvault Metallic architecture and ThreatWise sensors unified backup and early threat detection across on-prem, AWS, Azure, and GCP.',
     type: 'case-study',
     topics: ['Security'],
+    technologies: ['Commvault Metallic','ThreatWise','AWS','Microsoft Azure','Google Cloud',],
+    solutions: ['Multi-Cloud Data Protection','Air-Gapped Backup','Threat Detection','Cyber Resilience',],
     industry: 'IT/ITES',
     client: 'Leading IT/ITES Company',
     capability: 'Cyber Resilience & Multi-Cloud Data Protection',
@@ -207,6 +213,8 @@ const INSIGHT_RECORDS = [
     dek: 'A phased all-flash Nutanix HCI roadmap modernized applications, Citrix VDI, and critical databases while reducing operational complexity.',
     type: 'case-study',
     topics: ['Modernization'],
+    technologies: ['Nutanix HCI','Nutanix AHV','Nutanix Move','VMware','Citrix VDI',],
+    solutions: ['Hyperconverged Infrastructure','Workload Consolidation','VDI Modernization','Database Migration',],
     industry: 'Diversified Enterprises',
     client: 'Leading Insurance Company',
     capability: 'Cloud & Datacenter Modernization (Nutanix HCI)',
@@ -221,7 +229,7 @@ const INSIGHT_RECORDS = [
     sections: [
       section(
         'The Challenge',
-        'The insurer was running core applications, databases, and Citrix VDI on ageing blade infrastructure and separate storage systems, with compute and memory utilization already high and approximately 20% annual growth projected.',
+        'The insurer was running core applications, databases, and Citrix VDI on aging blade infrastructure and separate storage systems, with compute and memory utilization already high and approximately 20% annual growth projected.',
       ),
       section('The Approach — Phased Modernization', null, [
         'Phase 1: Deployed an all-flash Nutanix HCI cluster with N+1 redundancy for enterprise workloads; migrated VMware VMs using Nutanix Move; trained the internal team on Prism-based operations.',
@@ -264,7 +272,7 @@ const INSIGHT_RECORDS = [
       ),
       section(
         'The Hidden Cost of Split Identity',
-        "In one recent enterprise environment, on-roll employees lived in Active Directory, while contract staff — who ran the same business-critical enrolment and renewal applications — lived in Red Hat Directory Server (RHDS). AD was well understood internally. RHDS wasn't. Patching, upgrades, OTP integration, and password-policy management for RHDS became a persistent operational gap, while both user groups still had to log into multiple applications separately.",
+        "In one recent enterprise environment, on-roll employees lived in Active Directory, while contract staff — who ran the same business-critical enrollment and renewal applications — lived in Red Hat Directory Server (RHDS). AD was well understood internally. RHDS wasn't. Patching, upgrades, OTP integration, and password-policy management for RHDS became a persistent operational gap, while both user groups still had to log into multiple applications separately.",
       ),
       section('What a Real Fix Looks Like', null, [
         'Keep ownership where it\'s strongest. Let the internal team keep managing AD — the identity store they already understand well.',

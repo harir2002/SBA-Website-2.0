@@ -34,6 +34,7 @@ function useCountUp(target, duration, active) {
 }
 
 function StatCard({ stat, inView, reduceMotion }) {
+  const [pressed, setPressed] = useState(false)
   const count = useCountUp(
     typeof stat.value === 'number' ? stat.value : 0,
     1800,
@@ -45,11 +46,14 @@ function StatCard({ stat, inView, reduceMotion }) {
 
   return (
     <motion.article
-      className="group/stat"
+      className={`group/stat ${pressed ? 'stat-touched' : ''}`}
       whileHover={reduceMotion ? undefined : { y: -3 }}
       transition={{ duration: 0.25, ease: EASE }}
+      onTouchStart={() => setPressed(true)}
+      onTouchEnd={() => setPressed(false)}
+      onTouchCancel={() => setPressed(false)}
     >
-      <p className="font-heading text-3xl font-extrabold text-white transition-colors duration-300 group-hover/stat:text-primary-red sm:text-4xl">
+      <p className="font-heading text-3xl font-extrabold text-white transition-colors duration-300 group-hover/stat:text-primary-red group-[.stat-touched]/stat:text-primary-red sm:text-4xl">
         {display}
       </p>
       <p className="mt-2 font-body text-sm text-white/70">{stat.label}</p>

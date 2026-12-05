@@ -5,7 +5,7 @@
  * Brand: red #E7000B · white #FFFFFF · black #000000
  */
 
-import heroImage from '../../assets/images/solutions/accelerate-business-ai-hero.png'
+import heroImage from '../../assets/images/solutions/accelerate-business-ai-hero.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const ACCELERATE_ACCENT = SOLUTION_ACCENT
@@ -23,7 +23,7 @@ export const ACCELERATE_BUSINESS_AI = {
   anchors: [
     { id: 'overview', label: 'Overview' },
     { id: 'pillars', label: 'Pillars' },
-    { id: 'capabilities', label: 'Capabilities' },
+    { id: 'capabilities', label: 'Proven Capabilities' },
     { id: 'engagement-journey', label: 'Engagement Journey' },
     { id: 'why-sba', label: 'Why SBA' },
     { id: 'talk-to-an-ai-specialist', label: 'Talk to an AI Specialist' },

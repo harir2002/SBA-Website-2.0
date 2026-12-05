@@ -88,11 +88,37 @@ function PosterAmbient({ reduceMotion }) {
 
 export default function IntelligenceVideoPlaceholder() {
   const videoRef = useRef(null)
+  const sectionRef = useRef(null)
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [loadError, setLoadError] = useState(false)
   const [durationLabel, setDurationLabel] = useState(null)
   const [posterReady, setPosterReady] = useState(false)
   const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    if (!('IntersectionObserver' in window)) {
+      setShouldLoadVideo(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '400px' }
+    )
+
+    observer.observe(section)
+
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const video = videoRef.current
@@ -125,18 +151,24 @@ export default function IntelligenceVideoPlaceholder() {
   }, [])
 
   const handlePlayClick = async () => {
-    const video = videoRef.current
-    if (!video) return
-    try {
-      await video.play()
-      setPlaying(true)
-    } catch {
-      setPlaying(true)
-    }
+  const video = videoRef.current
+  if (!video) return
+
+  if (!shouldLoadVideo) {
+    video.src = VIDEO_SRC
+    setShouldLoadVideo(true)
   }
 
+  try {
+    await video.play()
+    setPlaying(true)
+  } catch {
+    setPlaying(false)
+  }
+}
+
   return (
-    <section className="relative bg-black" aria-labelledby="intelligence-video-heading">
+    <section ref={sectionRef} className="relative bg-black" aria-labelledby="intelligence-video-heading">
       <div className="mx-auto max-w-[1440px] px-5 pt-12 pb-2 sm:px-6 sm:pt-16 sm:pb-4 lg:px-10 lg:pt-20">
         <ScrollReveal y={24}>
           <h2
@@ -150,7 +182,11 @@ export default function IntelligenceVideoPlaceholder() {
 
         <ScrollReveal delay={0.12} y={28}>
           <motion.div
-            className="group relative z-20 mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-white/15 bg-[#0a0a0a] transition-[border-color,box-shadow] duration-300 hover:border-primary-red/45 hover:shadow-[0_0_48px_rgba(231,0,11,0.18)]"
+            className={`group relative z-20 mx-auto w-full max-w-3xl overflow-hidden rounded-xl border bg-[#0a0a0a] transition-[border-color,box-shadow] duration-300 ${
+              playing
+                ? 'border-primary-red/45 shadow-[0_0_48px_rgba(231,0,11,0.18)]'
+                : 'border-white/15 hover:border-primary-red/45 hover:shadow-[0_0_48px_rgba(231,0,11,0.18)] active:border-primary-red/45 active:shadow-[0_0_48px_rgba(231,0,11,0.18)]'
+            }`}
             style={{ aspectRatio: '16 / 9' }}
             data-placeholder="hero-video"
             whileHover={reduceMotion ? undefined : { scale: 1.01 }}
@@ -161,10 +197,10 @@ export default function IntelligenceVideoPlaceholder() {
               className={`absolute inset-0 h-full w-full object-cover transition-[filter,opacity] duration-500 ${
                 playing ? 'opacity-100' : posterReady ? 'opacity-70 blur-[1.5px] saturate-[0.85]' : 'opacity-0'
               }`}
-              src={VIDEO_SRC}
+              src={shouldLoadVideo ? VIDEO_SRC : undefined}
               controls={playing}
               playsInline
-              preload="metadata"
+              preload={shouldLoadVideo ? 'metadata' : 'none'}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               onEnded={() => setPlaying(false)}

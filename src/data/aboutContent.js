@@ -54,7 +54,7 @@ export const ABOUT_CAPABILITIES = [
     description:
       'Secure every layer, strengthen cyber resilience, and maintain a tested path to recover critical services.',
     cta: 'Explore Cyber Resilience',
-    href: '/#protect-and-recover',
+    href: '/solutions/protect-and-recover',
   },
   {
     id: 'make-data-actionable',
@@ -62,7 +62,7 @@ export const ABOUT_CAPABILITIES = [
     description:
       'Turn fragmented enterprise data into trusted intelligence, automation, and governed AI.',
     cta: 'Explore Data Solutions',
-    href: '/#make-data-actionable',
+    href: '/solutions/make-data-actionable',
   },
   {
     id: 'build-and-connect',
@@ -70,15 +70,15 @@ export const ABOUT_CAPABILITIES = [
     description:
       'Modernise applications, engineer digital products, and connect systems, workflows, and customer experiences.',
     cta: 'Explore Digital Engineering',
-    href: '/#build-and-connect',
+    href: '/solutions/build-and-connect',
   },
   {
-    id: 'engineered-for-your-industry',
+    id: 'operate with Assurance',
     title: 'Operate with Assurance',
     description:
       'Keep users productive, platforms available, and critical environments protected through SLA-backed operations.',
     cta: 'Explore Managed Services',
-    href: '/#engineered-for-your-industry',
+    href: '/solutions/operate-with-assurance',
   },
   {
     id: 'accelerate-business-ai',
@@ -86,7 +86,7 @@ export const ABOUT_CAPABILITIES = [
     description:
       'Deploy focused, governed AI platforms and use cases that deliver measurable business value faster.',
     cta: 'Explore AI Solutions',
-    href: '/#accelerate-business-ai',
+    href: '/solutions/accelerate-business-ai',
   },
 ]
 
@@ -146,7 +146,7 @@ export const ABOUT_VALUES = [
   },
   {
     id: 'teamwork',
-    title: 'Team Work',
+    title: 'TeamWork',
     description:
       'Complex outcomes require diverse expertise working as one. We collaborate across teams, partners, and client stakeholders to solve the whole problem—not just our part of it.',
   },
@@ -196,7 +196,7 @@ export const ABOUT_ECOSYSTEM = [
   {
     id: 'infra',
     label: 'Modern Infrastructure & Hybrid Cloud',
-    logos: [ 
+    logos: [
       'AWS.png',
       'Azure.png',
       'google.png',

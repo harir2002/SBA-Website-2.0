@@ -11,6 +11,7 @@ export default function SolutionOverview({ overview }) {
       className="solution-section relative overflow-x-hidden bg-[#000000]"
       aria-labelledby="solution-overview-heading"
       style={{ scrollMarginTop: '140px' }}
+
     >
       <SolutionAmbientGraphics variant="network" id="overview-net" />
 
@@ -37,10 +38,10 @@ export default function SolutionOverview({ overview }) {
           {(overview.cards || []).map((card) => (
             <article
               key={card.painTitle}
-              className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[rgba(231,0,11,0.35)] hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] focus-within:border-[rgba(231,0,11,0.45)]"
+              className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[background-color,box-shadow,border-color,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)]"
             >
               <h3 className="font-heading text-lg font-bold text-[#FFFFFF]">{card.painTitle}</h3>
-              <p className="mt-3 font-body text-sm leading-relaxed text-[rgba(255,255,255,0.55)]">
+              <p className="mt-3 min-h-[3rem] font-body text-sm leading-relaxed text-[rgba(255,255,255,0.55)]">
                 {card.painCopy}
               </p>
               <div className="mt-5 border-t border-white/[0.08] pt-5">

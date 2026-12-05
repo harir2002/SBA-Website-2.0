@@ -33,7 +33,7 @@ const INDUSTRY_NODES = [
     slug: 'diversified-enterprises',
     label: 'Diversified Enterprises',
     title: 'Diversified Enterprises',
-    blurb: 'Multi-business group complexity',
+    blurb: 'Complex, multi-business operations',
     spot: 'bl',
   },
   {
@@ -156,7 +156,7 @@ function OverviewHeroLandscape() {
           >
             <Link
               to={`/industries/${node.slug}`}
-              className="group relative flex h-[168px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0A0A0A]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur-sm transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#E7000B]/55 hover:bg-[#111] hover:shadow-[0_12px_40px_rgba(231,0,11,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7000B] sm:h-[180px] sm:p-5"
+              className="group relative flex h-[168px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0A0A0A]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur-sm transition-[border-color,background-color,box-shadow,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.14)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_12px_40px_rgba(231,0,11,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7000B] sm:h-[180px] sm:p-5"
               aria-label={node.label}
             >
               {/* Corner accent */}
@@ -226,7 +226,7 @@ function OverviewHeroLandscape() {
             />
           )}
           <div
-            className="relative flex h-[72px] w-[72px] flex-col items-center justify-center rounded-[18px] text-center sm:h-[80px] sm:w-[80px]"
+            className="pointer-events-auto relative flex h-[72px] w-[72px] flex-col items-center justify-center rounded-[18px] text-center transition-[filter,transform] duration-200 [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 sm:h-[80px] sm:w-[80px]"
             style={{
               background:
                 'linear-gradient(145deg, #FF2A33 0%, #E7000B 48%, #9A0008 100%)',
@@ -234,11 +234,8 @@ function OverviewHeroLandscape() {
                 '0 0 0 1px rgba(255,255,255,0.12) inset, 0 10px 36px rgba(231,0,11,0.45)',
             }}
           >
-            <span className="font-heading text-[9px] font-extrabold tracking-[0.16em] text-white uppercase sm:text-[10px]">
-              Industries
-            </span>
-            <span className="mt-0.5 font-heading text-[9px] font-bold tracking-[0.18em] text-white/90 uppercase sm:text-[10px]">
-              Overview
+            <span className="font-heading text-[10px] font-extrabold tracking-[0.16em] text-white uppercase sm:text-[11px]">
+             Overview
             </span>
           </div>
         </div>
@@ -275,15 +272,7 @@ export function OverviewHero() {
         }}
       />
 
-      {/* Page progress motif — starts in hero */}
-      <motion.div
-        className="pointer-events-none absolute top-[calc(var(--header-height)+24px)] bottom-0 left-4 w-px origin-top sm:left-6 lg:left-10"
-        style={{ background: `linear-gradient(180deg, ${RED} 0%, transparent 100%)` }}
-        aria-hidden="true"
-        initial={reduceMotion ? false : { scaleY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 1.2, ease: EASE }}
-      />
+
 
       <div className="industry-hero__content-shell">
         <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-10">
@@ -314,39 +303,27 @@ export function OverviewHero() {
             >
               {hero.subheadline}
             </motion.p>
-            <motion.span
-              className="industry-hero__rule block h-[2px] w-14 origin-left rounded-full"
-              style={{ backgroundColor: RED }}
-              aria-hidden="true"
-              initial={reduceMotion ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.55, delay: 0.15, ease: EASE }}
-            />
-            <motion.p
-              className="industry-hero__body text-[#8E8E8E]"
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
-            >
-              {hero.body}
-            </motion.p>
+
             <motion.div
               className="industry-hero__actions"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
             >
+              {/* Explore Our Industries — neutral button */}
               <a
                 href={hero.primaryCta.href}
-                className="inline-flex items-center justify-center rounded-md px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                style={{ backgroundColor: RED }}
-              >
+                className="inline-flex min-h-14 items-center justify-center rounded-lg border-2 border-[#777777] bg-transparent px-8 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase no-underline transition-colors duration-200 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:text-[#E7000B] active:border-[#E7000B] active:text-[#E7000B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7000B]"
+                >
                 {hero.primaryCta.label}
               </a>
+
+                {/* Let's Connect — red button */}
               <button
                 type="button"
                 onClick={() => scrollToContactForm()}
-                className="inline-flex items-center justify-center rounded-md border border-white/30 px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors hover:border-[#E7000B] hover:text-[#E7000B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center justify-center rounded-md px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                style={{ backgroundColor: RED }}
               >
                 {hero.secondaryCta.label}
               </button>
@@ -441,7 +418,7 @@ export function IndustryCardsSection() {
             >
               <Link
                 to={`/industries/${card.slug}`}
-                className="industry-card group grid min-h-[200px] grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113] transition-[border-color] duration-300 hover:border-[#E7000B]/45 focus-visible:border-[#E7000B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7000B] md:min-h-[220px] md:grid-cols-[0.85fr_1.15fr]"
+                className="industry-card group grid min-h-[200px] grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113] transition-[background-color,border-color,box-shadow] duration-200 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_0_28px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_0_28px_rgba(231,0,11,0.12)] focus-visible:border-[#E7000B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7000B] md:min-h-[220px] md:grid-cols-[0.85fr_1.15fr]"
               >
                 <div className="industry-card__image-wrap relative border-b border-white/[0.06] md:min-h-[200px] md:border-r md:border-b-0">
                   <img
@@ -635,7 +612,7 @@ export function OverviewFinalCta() {
           <button
             type="button"
             onClick={() => scrollToContactForm()}
-            className="inline-flex items-center justify-center rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter,box-shadow] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 [@media(hover:hover)]:hover:shadow-[0_0_25px_rgba(231,0,11,0.35)] active:scale-[0.98] active:brightness-125 active:shadow-[0_0_25px_rgba(231,0,11,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             style={{ backgroundColor: RED }}
           >
             {cta.primaryCta.label}

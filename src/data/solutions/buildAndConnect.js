@@ -4,7 +4,7 @@
  * Matches shared solution-page format (compact hero + footer form CTA).
  */
 
-import heroImage from '../../assets/images/solutions/build-and-connect-hero.png'
+import heroImage from '../../assets/images/solutions/build-and-connect-hero.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const BUILD_CONNECT_ACCENT = SOLUTION_ACCENT
@@ -22,18 +22,17 @@ export const BUILD_AND_CONNECT = {
   anchors: [
     { id: 'overview', label: 'Overview' },
     { id: 'pillars', label: 'Pillars' },
-    { id: 'capabilities', label: 'Capabilities' },
+    { id: 'capabilities', label: 'Proven Capabilities' },
     { id: 'engineering-blueprint', label: 'Engineering Blueprint' },
     { id: 'why-sba', label: 'Why SBA' },
     { id: 'talk-to-an-engineering-lead', label: 'Talk to an Engineering Lead' },
   ],
-  hero: {
+     hero: {
     image: heroImage,
     imageAlt:
       'Digital engineering architecture connecting legacy applications, APIs, microservices, and DevSecOps delivery',
     eyebrow: 'Build and Connect',
-    title:
-      'Reduce digital friction by modernizing critical applications, delivering secure digital products, and connecting workflows across the enterprise',
+    title: 'Secure digital products for fast-moving enterprise teams.',
     primaryCta: {
       label: "Let's Connect",
       href: '#contact',

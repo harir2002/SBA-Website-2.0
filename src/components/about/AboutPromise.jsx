@@ -9,8 +9,7 @@ export default function AboutPromise() {
   return (
     <section
       className="relative overflow-hidden bg-black"
-      aria-labelledby="about-promise-heading"
-    >
+      aria-labelledby="about-promise-heading">
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 py-12 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <motion.h2
@@ -52,12 +51,17 @@ export default function AboutPromise() {
           {ABOUT_PILLARS.map((pillar, i) => (
             <motion.article
               key={pillar.id}
-              className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-b from-[#12151c] to-[#0d0f14] p-6 sm:p-7"
+              className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0f14] p-6 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] sm:p-7 active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
               initial={reduceMotion ? false : { opacity: 0, y: 28 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: EASE }}
               whileHover={reduceMotion ? undefined : { y: -4 }}
+              whileTap={{
+                borderColor: 'rgba(231, 0, 11, 0.7)',
+                backgroundColor: '#180f13',
+                boxShadow: '0 0 28px rgba(231, 0, 11, 0.10)',
+              }}
             >
               <motion.span
                 className="mb-5 block h-[3px] w-10 origin-left rounded-full bg-primary-red"
@@ -72,14 +76,6 @@ export default function AboutPromise() {
               <p className="mt-3 font-body text-sm leading-relaxed text-white/55">
                 {pillar.description}
               </p>
-              <div
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{
-                  background:
-                    'radial-gradient(ellipse 80% 60% at 0% 0%, rgba(231,0,11,0.12) 0%, transparent 55%)',
-                }}
-                aria-hidden="true"
-              />
             </motion.article>
           ))}
         </div>

@@ -41,7 +41,7 @@ function ProofStat({ stat, inView, reduceMotion, delay }) {
       whileHover={reduceMotion ? undefined : { y: -3 }}
     >
       <p
-        className={`font-heading font-extrabold leading-none whitespace-nowrap text-white transition-colors duration-300 group-hover/stat:text-primary-red ${
+        className={`font-heading font-extrabold leading-none whitespace-nowrap text-white transition-colors duration-300 group-hover/stat:text-primary-red group-active/stat:text-primary-red ${
           numeric
             ? 'text-2xl sm:text-3xl lg:text-[2.15rem]'
             : 'text-lg sm:text-xl lg:text-2xl'

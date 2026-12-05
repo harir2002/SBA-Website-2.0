@@ -5,10 +5,10 @@
  * life-at-sba-02.jpg (680×304) is excluded from the active set.
  */
 
-import lifeAtSba01 from '../../assets/images/careers/life-at-sba-01.png'
-import lifeAtSba03 from '../../assets/images/careers/life-at-sba-03.png'
-import lifeAtSba04 from '../../assets/images/careers/life-at-sba-04.png'
-import lifeAtSba05 from '../../assets/images/careers/life-at-sba-05.png'
+import lifeAtSba01 from '../../assets/images/careers/life-at-sba-01.webp'
+import lifeAtSba03 from '../../assets/images/careers/life-at-sba-03.webp'
+import lifeAtSba04 from '../../assets/images/careers/life-at-sba-04.webp'
+import lifeAtSba05 from '../../assets/images/careers/life-at-sba-05.webp'
 
 export const lifeAtSbaPhotos = [
   {

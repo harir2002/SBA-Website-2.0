@@ -58,6 +58,7 @@ export default function InsightDetailPage() {
     title: item?.metaTitle || 'Insight | SBA Info Solutions',
     description: item?.metaDescription || '',
     path: item ? `/insights/${item.slug}` : '/insights',
+    robots: item ? 'index, follow' : 'noindex, follow',
     ogType: 'article',
     ogImage,
     jsonLd: item
@@ -70,12 +71,15 @@ export default function InsightDetailPage() {
           image: ogImage || undefined,
           author: {
             '@type': 'Organization',
+            '@id': `${window.location.origin}/#organization`,
             name: 'SBA Info Solutions',
           },
           publisher: {
             '@type': 'Organization',
+            '@id': `${window.location.origin}/#organization`,
             name: 'SBA Info Solutions',
           },
+          inLanguage: 'en',
           articleSection: typeLabel(item.type),
           keywords: [...(item.topics || []), item.industry, item.capability]
             .filter(Boolean)

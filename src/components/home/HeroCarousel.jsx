@@ -23,6 +23,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
   const title = slide.title || slide.heading
   const description = slide.description || slide.subtext
   const HeadingTag = headingLevel
+  const MotionHeadingTag = headingLevel === 'h1' ? motion.h1 : motion.h2
   const content = (
     <>
       {slide.eyebrow && (
@@ -76,7 +77,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
           {slide.eyebrow}
         </motion.p>
       )}
-      <motion.h2
+      <MotionHeadingTag
         className="font-heading font-extrabold leading-[1.12] text-white"
         style={{ fontSize: 'clamp(1.5rem, 3.2vw, 3rem)' }}
         initial={{ opacity: 0, y: 16 }}
@@ -84,7 +85,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
         transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
       >
         {title}
-      </motion.h2>
+      </MotionHeadingTag>
       {description && (
         <motion.p
           className="mt-4 font-body leading-relaxed text-white/75"

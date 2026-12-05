@@ -45,6 +45,7 @@ export default function IndustryPage() {
     title: industry?.seoTitle || 'Industries | SBA Info Solutions',
     description: industry?.metaDescription || '',
     path: industry ? `/industries/${industry.slug}` : '/industries',
+    robots: industry ? 'index, follow' : 'noindex, follow',
     breadcrumbs,
   })
 

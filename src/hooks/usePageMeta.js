@@ -6,13 +6,19 @@
 import { useEffect } from 'react'
 
 function upsertMeta(attr, key, content) {
-  if (!content) return
   let el = document.head.querySelector(`meta[${attr}="${key}"]`)
+
+  if (!content) {
+    el?.remove()
+    return
+  }
+
   if (!el) {
     el = document.createElement('meta')
     el.setAttribute(attr, key)
     document.head.appendChild(el)
   }
+
   el.setAttribute('content', content)
 }
 
@@ -45,6 +51,7 @@ export default function usePageMeta({
   breadcrumbs,
   ogType = 'website',
   ogImage,
+  robots = 'index, follow',
   jsonLd,
   jsonLdId = 'page-content-ld',
 }) {
@@ -55,6 +62,7 @@ export default function usePageMeta({
     const prevTitle = document.title
     if (title) document.title = title
     upsertMeta('name', 'description', description)
+    upsertMeta('name', 'robots', robots)
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:url', url)
@@ -62,8 +70,17 @@ export default function usePageMeta({
     upsertMeta(
       'property',
       'og:image',
-      ogImage || `${origin}/src/assets/sba-logo.png`,
+      ogImage || `${origin}/images/sba-logo.png`,
     )
+    upsertMeta('name', 'twitter:card', 'summary')
+      upsertMeta('name', 'twitter:title', title)
+      upsertMeta('name', 'twitter:description', description)
+      upsertMeta(
+        'name',
+        'twitter:image',
+        ogImage || `${origin}/images/sba-logo.png`,
+      )
+
     upsertLink('canonical', url)
 
     if (breadcrumbs?.length) {
@@ -82,10 +99,33 @@ export default function usePageMeta({
     upsertJsonLd('industry-org-ld', {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': `${origin}/#organization`,
       name: 'SBA Info Solutions',
       url: origin,
+      logo: `${origin}/images/sba-logo.png`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'SBA House #19, (Old No. 17), 46th Street, Manthope Colony, Ashok Nagar',
+        addressLocality: 'Chennai',
+        addressRegion: 'Tamil Nadu',
+        postalCode: '600083',
+        addressCountry: 'IN',
+      },
+      sameAs: [
+        'https://in.linkedin.com/company/sba-info-solutions',
+      ],
     })
-
+    upsertJsonLd('website-ld', {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: 'SBA Info Solutions',
+      url: origin,
+      inLanguage: 'en',
+      publisher: {
+      '@id': `${origin}/#organization`,
+    },
+  })
     if (jsonLd) {
       upsertJsonLd(jsonLdId, {
         ...jsonLd,
@@ -96,6 +136,9 @@ export default function usePageMeta({
 
     return () => {
       document.title = prevTitle || 'SBA Info Solutions'
+
+      document.getElementById('industry-breadcrumb-ld')?.remove()
+
       if (jsonLd) {
         document.getElementById(jsonLdId)?.remove()
       }
@@ -107,6 +150,7 @@ export default function usePageMeta({
     breadcrumbs,
     ogType,
     ogImage,
+    robots,
     jsonLdId,
     // Serialize so inline jsonLd objects don't retrigger every render
     JSON.stringify(jsonLd),

@@ -12,6 +12,7 @@ export default function NotFoundPage() {
     title: 'Page Not Found | SBA Info Solutions',
     description: 'The page you requested was not found on the SBA Info Solutions website.',
     path: typeof window !== 'undefined' ? window.location.pathname : '/404',
+    robots: 'noindex, follow',
   })
 
   return (

@@ -37,6 +37,12 @@ npm run dev   →   http://localhost:5173
 ```
 SBA Website 2.0/
 ├── public/                              # Static images, videos and badges
+│   ├── images/
+│   │   └── sba-logo.png                 # Default social sharing image
+│   ├── robots.txt                       # Crawler configuration
+│   └── sitemap.xml                      # Production XML sitemap
+├── scripts/
+│   └── generate-sitemap.js              # XML sitemap generation script
 ├── src/
 │   ├── assets/
 │   │   ├── capabilities/                # Capability images and optimized assets
@@ -126,7 +132,7 @@ SBA Website 2.0/
 │   │   └── solutions/                   # Solution-specific content
 │   │
 │   ├── hooks/
-│   │   └── usePageMeta.js               # Page metadata management
+│   │   └── usePageMeta.js               # SEO metadata and JSON-LD structured data
 │   │
 │   ├── pages/
 │   │   ├── HomeV2.jsx                   # Homepage composition
@@ -342,6 +348,75 @@ Mobile loading performance remains an area for further optimization.
 
 ---
 
+## ✦ SEO, AEO and GEO Optimization
+
+The website includes Search Engine Optimization (SEO), Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) improvements to support search visibility, content discovery, and machine-readable website information.
+
+### Search Engine Optimization (SEO)
+
+- Page-specific titles and meta descriptions.
+- Dynamic canonical URL configuration.
+- Open Graph and Twitter Card metadata.
+- Default social sharing image.
+- Robots meta directives for search and invalid pages.
+- Semantic heading structure.
+- XML sitemap containing 30 URLs.
+- robots.txt configuration with the official sitemap reference.
+
+### Answer Engine Optimization (AEO)
+
+- Semantic content structure.
+- Organization and WebSite structured data.
+- Service structured data for solution detail pages.
+- Article structured data for insight detail pages.
+- BreadcrumbList structured data.
+- Consistent structured data entity relationships.
+
+### Generative Engine Optimization (GEO)
+
+- Consistent organization identity and identifiers.
+- Organization logo, postal address, and official LinkedIn reference.
+- Website publisher and service provider relationships.
+- Article author and publisher information.
+- Website and article language declarations.
+- Crawler configuration reviewed in accordance with company guidance.
+
+### Production Domain
+
+**Official Domain:** https://www.sbainfo.in/
+
+**Sitemap:** https://www.sbainfo.in/sitemap.xml
+
+**Robots Configuration:** https://www.sbainfo.in/robots.txt
+
+### Sitemap Generation
+
+```bash
+npm run sitemap -- https://www.sbainfo.in
+```
+
+The sitemap is generated in `public/sitemap.xml` and included in the production build.
+
+### Optimization Testing Results
+
+| Testing Category | Result |
+|---|---|
+| Initial Lighthouse SEO Testing | 20/20 Passed |
+| Final Lighthouse SEO Regression Testing | 10/10 Passed |
+| Lighthouse SEO Scores | 100/100 on all tested page-device combinations |
+| Structured Data Types Validated | 5/5 |
+| External Structured Data Validation | 3/3 representative pages passed |
+| Structured Data Errors | 0 |
+| Structured Data Warnings | 0 |
+| Production Domain and Sitemap Verification | 10/10 Passed |
+| Automated Regression Tests | 23/23 Passed |
+| Production Build | Successful |
+
+The local SEO, AEO and GEO implementation has been completed and validated. Live metadata verification, crawler accessibility, sitemap submission, search engine indexing, and AI search visibility verification remain subject to production deployment.
+
+---
+
+
 ## ✦ Getting Started
 
 ### Prerequisites
@@ -392,6 +467,7 @@ http://localhost:4173
 | `npm run preview` | Preview production build locally |
 | `npm run test` | Start automated test runner |
 | `npm run test -- --run` | Execute automated tests once |
+| `npm run sitemap -- https://www.sbainfo.in` | Generate the production XML sitemap |
 
 Vite automatically selects another available port if the default port is occupied.
 
@@ -425,8 +501,10 @@ npm run test -- --run
 | Passed | 23 |
 | Failed | 0 |
 | Pass Percentage | 100% |
-| Test Execution Time | 23.68 seconds |
+| Test Execution Time | 22.09 seconds |
 | Production Build | Successful |
+| Production Build Duration | 4.31 seconds |
+| Modules Transformed | 2,208 |
 | Final Smoke Tests | 7/7 Passed |
 
 All automated tests passed successfully after consolidating the test files into a common directory, updating relative import paths, and removing duplicate files and old backups.

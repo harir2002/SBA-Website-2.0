@@ -56,7 +56,21 @@ export default function SolutionDetailPage() {
     title: solution?.seoTitle || 'Solutions | SBA Info Solutions',
     description: solution?.metaDescription || '',
     path: solution?.path || '/solutions',
+    robots: solution ? 'index, follow' : 'noindex, follow',
     breadcrumbs,
+    jsonLd: solution
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: solution.label,
+          description: solution.metaDescription,
+          provider: {
+            '@type': 'Organization',
+            '@id': `${window.location.origin}/#organization`,
+            name: 'SBA Info Solutions',
+          },
+        }
+      : undefined,
   })
 
   if (!solution) {

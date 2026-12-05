@@ -14,11 +14,12 @@ export default function SearchPage() {
   const q = params.get('q') || ''
   const results = useMemo(() => searchSite(q), [q])
 
-  usePageMeta({
-    title: q ? `Search: ${q} | SBA Info Solutions` : 'Search | SBA Info Solutions',
-    description: 'Search SBA Info Solutions solutions, industries, careers, and insights.',
-    path: q ? `/search?q=${encodeURIComponent(q)}` : '/search',
-  })
+usePageMeta({
+  title: q ? `Search: ${q} | SBA Info Solutions` : 'Search | SBA Info Solutions',
+  description: 'Search SBA Info Solutions solutions, industries, careers, and insights.',
+  path: q ? `/search?q=${encodeURIComponent(q)}` : '/search',
+  robots: 'noindex, follow',
+})
 
   return (
     <div className="relative min-h-screen bg-black text-white">

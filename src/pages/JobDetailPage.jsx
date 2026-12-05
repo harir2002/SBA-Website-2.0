@@ -22,6 +22,7 @@ export default function JobDetailPage() {
       : 'Role | Careers | SBA Info Solutions',
     description: job?.summary || '',
     path: job ? `/careers/${job.slug}` : '/careers',
+    robots: job ? 'index, follow' : 'noindex, follow',
   })
 
   useEffect(() => {

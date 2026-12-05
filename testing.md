@@ -275,14 +275,14 @@ npm run preview
 | About SBA | 99 | 0.4 | 1.0 | 10 | 0 | 0.7 |
 | Industries Overview | 98 | 0.5 | 1.1 | 0 | 0 | 0.7 |
 | BFSI | 97 | 0.4 | 1.2 | 10 | 0 | 0.8 |
-| Manufacturing | 97 | — | — | — | — | — |
-| IT/ITES | 98 | — | — | — | — | — |
-| Diversified Enterprises | 97 | — | — | — | — | — |
-| Solutions Overview | 99 | — | — | — | — | — |
+| Manufacturing | 97 | 0.4 | 1.3 | 10 | 0 | 0.8 |
+| IT/ITES | 98 | 0.4 | 1.1 | 10 | 0 | 0.8 |
+| Diversified Enterprises | 97 | 0.5 | 1.2 | 10 | 0 | 0.8 |
+| Solutions Overview | 99 | 0.5 | 1.0 | 0 | 0 | 0.6 |
 | Modernize the Core | 98 | 0.5 | 1.1 | 10 | 0 | 0.9 |
-| Protect and Recover | 97 | — | — | — | — | — |
-| Make Data Actionable | 96 | — | — | — | — | — |
-| Build and Connect | 97 | — | — | — | — | — |
+| Protect and Recover | 97 | 0.5 | 1.3 | 20 | 0.001 | 0.9 |
+| Make Data Actionable | 96 | 0.5 | 1.3 | 10 | 0.002 | 0.8 |
+| Build and Connect | 97 | 0.4 | 1.3 | 10 | 0 | 0.8 |
 | Operate with Assurance | 98 | 0.4 | 1.1 | 10 | 0 | 0.7 |
 | Accelerate Business AI | 97 | 0.4 | 1.2 | 20 | 0.002 | 0.8 |
 | Careers | 95 | 0.5 | 1.5 | 0 | 0 | 0.8 |
@@ -303,18 +303,18 @@ npm run preview
 | Home | 74 | 2.0 | 4.8 | 300 | 0 | 2.9 |
 | About SBA | 81 | 1.9 | 4.3 | 210 | 0 | 2.5 |
 | Industries Overview | 77 | 1.9 | 5.3 | 120 | 0 | 3.1 |
-| BFSI | 73 | — | — | — | — | — |
-| Manufacturing | 72 | — | — | — | — | — |
-| IT/ITES | 75 | — | — | — | — | — |
-| Diversified Enterprises | 73 | — | — | — | — | — |
-| Solutions Overview | 82 | — | — | — | — | — |
+| BFSI | 73 | 1.7 | 6.4 | 210 | 0 | 2.6 |
+| Manufacturing | 72 | 1.9 | 7.1 | 160 | 0 | 2.7 |
+| IT/ITES | 75 | 1.8 | 6.1 | 140 | 0 | 2.5 |
+| Diversified Enterprises | 73 | 2.0 | 6.7 | 170 | 0 | 2.6 |
+| Solutions Overview | 82 | 1.9 | 4.5 | 100 | 0 | 2.0 |
 | Modernize the Core | 74 | 1.6 | 6.2 | 190 | 0 | 2.8 |
-| Protect and Recover | 73 | — | — | — | — | — |
-| Make Data Actionable | 73 | — | — | — | — | — |
-| Build and Connect | 72 | — | — | — | — | — |
+| Protect and Recover | 73 | 1.9 | 6.3 | 180 | 0 | 2.9 |
+| Make Data Actionable | 73 | 2.0 | 7.1 | 140 | 0 | 2.8 |
+| Build and Connect | 72 | 2.0 | 6.9 | 190 | 0 | 2.5 |
 | Operate with Assurance | 73 | 1.9 | 6.4 | 200 | 0 | 2.7 |
 | Accelerate Business AI | 72 | 1.8 | 6.8 | 220 | 0 | 2.7 |
-| Careers | 73 | — | — | — | — | — |
+| Careers | 73 | 1.9 | 8.3 | 120 | 0 | 2.4 |
 | Job Details | 84 | 1.8 | 4.2 | 100 | 0 | 1.8 |
 | Insights | 77 | 1.9 | 5.8 | 90 | 0 | 2.4 |
 | Insight Details | 76 | 1.8 | 6.1 | 90 | 0 | 1.9 |
@@ -323,7 +323,6 @@ npm run preview
 | Contact | 81 | 1.9 | 4.6 | 110 | 0.002 | 2.3 |
 | Search | 81 | 1.7 | 4.8 | 130 | 0 | 1.8 |
 
-A dash indicates a metric that was not transcribed into the detailed testing report. Refer to the original Lighthouse screenshot evidence for those measurements.
 
 ---
 
@@ -523,7 +522,6 @@ Report date: 2 December 2026.
 - Lighthouse measurements are laboratory estimates.
 - Performance measurements precede the final minor About page CSS fix.
 - Representative detail pages were selected for testing.
-- Some individual Lighthouse metrics require transcription from the original screenshot evidence.
 
 ---
 
@@ -569,9 +567,8 @@ Report date: 2 December 2026.
 - [ ] Database Testing
 - [ ] End-to-End Form Submission Testing
 
----
 
-## ✦ Conclusion
+## ✦ Frontend Testing Conclusion
 
 The SBA Info Solutions Website 2.0 was evaluated through automated unit testing, component testing, functional testing, responsive testing, performance testing, regression testing, and smoke testing.
 
@@ -582,6 +579,327 @@ Identified frontend issues related to navigation, alignment, responsiveness, ima
 The final production build completed successfully, and all seven smoke testing scenarios passed.
 
 The tested frontend functionality is operational. Backend-dependent functionality and further mobile performance improvements require additional testing and optimization.
+
+---
+
+## ✦ SEO, AEO and GEO Implementation and Testing
+
+**Project:** SBA Info Solutions — Website 2.0
+**Testing Environment:** Local Development and Production Preview
+**Production Domain:** [https://www.sbainfo.in/](https://www.sbainfo.in/)
+**Last Updated:** 05 December 2026
+
+### 1. Testing Objectives
+
+- Improve Search Engine Optimization (SEO).
+- Support Answer Engine Optimization (AEO).
+- Support Generative Engine Optimization (GEO).
+- Improve machine-readable website content and structured data.
+- Verify metadata, canonical URLs and crawler configuration.
+- Ensure that optimization changes do not affect existing website functionality, responsiveness or design.
+
+### 2. SEO Implementation
+
+| Implementation         | Description                                 | Status    |
+| ---------------------- | ------------------------------------------- | --------- |
+| Page Titles            | Page-specific title configuration           | Completed |
+| Meta Descriptions      | Page-specific descriptions                  | Completed |
+| Canonical URLs         | Dynamic origin-based canonical URLs         | Completed |
+| Open Graph Metadata    | Title, description, URL, type and image     | Completed |
+| Twitter Card Metadata  | Title, description and image                | Completed |
+| Social Sharing Image   | Default SBA logo configured                 | Completed |
+| Robots Meta Tags       | Indexing directives configured              | Completed |
+| Search Page Indexing   | Noindex directive implemented               | Completed |
+| Invalid Page Indexing  | Noindex directive implemented               | Completed |
+| Home Page Routing      | Duplicate home route redirected             | Completed |
+| Heading Structure      | Home page H1 hierarchy corrected            | Completed |
+| Image Alternative Text | Representative page audit completed         | Completed |
+| XML Sitemap            | Production sitemap generated                | Completed |
+| robots.txt             | Crawler configuration and sitemap reference | Completed |
+
+### 3. AEO Implementation
+
+Answer Engine Optimization improvements were implemented to support the interpretation of website content by search engines and answer engines.
+
+| Implementation                       | Status    |
+| ------------------------------------ | --------- |
+| Semantic Heading Structure           | Completed |
+| Organization Structured Data         | Completed |
+| WebSite Structured Data              | Completed |
+| Service Structured Data              | Completed |
+| Article Structured Data              | Completed |
+| Breadcrumb Structured Data           | Completed |
+| Structured Data Entity Relationships | Completed |
+| FAQ Content Availability Audit       | Completed |
+
+FAQ structured data was not added because existing website content did not contain a dedicated FAQ section. New FAQ content requires company approval.
+
+### 4. GEO Implementation
+
+Generative Engine Optimization improvements focused on providing consistent, machine-readable information about the organization, its services and published content.
+
+| Implementation                             | Status    |
+| ------------------------------------------ | --------- |
+| Organization Name and Identity             | Completed |
+| Unique Organization Identifier             | Completed |
+| Organization Logo Reference                | Completed |
+| Organization Postal Address                | Completed |
+| Official LinkedIn Reference                | Completed |
+| Website Publisher Relationship             | Completed |
+| Service Provider Relationship              | Completed |
+| Article Author and Publisher Relationships | Completed |
+| Website and Article Language Declaration   | Completed |
+| Crawler Configuration Review               | Completed |
+| AI Crawler Policy Review | No additional configuration required as per company guidance |
+
+These implementations support content interpretation by automated systems. Actual inclusion in AI-generated responses cannot be guaranteed.
+
+### 5. Lighthouse SEO Testing
+
+**Testing Tool:** Google Chrome Lighthouse
+**Device Perspectives:** Desktop and Mobile
+
+#### Initial SEO Testing Results
+
+| Page                | Desktop SEO Score | Mobile SEO Score | Status |
+| ------------------- | ----------------: | ---------------: | ------ |
+| Home                |               100 |              100 | Passed |
+| About SBA           |               100 |              100 | Passed |
+| Solutions Overview  |               100 |              100 | Passed |
+| Industries Overview |               100 |              100 | Passed |
+| Modernize the Core  |               100 |              100 | Passed |
+| BFSI                |               100 |              100 | Passed |
+| Careers             |               100 |              100 | Passed |
+| Insights            |               100 |              100 | Passed |
+| Case Studies        |               100 |              100 | Passed |
+| Contact             |               100 |              100 | Passed |
+
+**Overall Result:** 20/20 desktop and mobile SEO tests passed.
+
+#### Final SEO Regression Testing
+
+Final targeted SEO testing was performed after implementing the AEO and GEO improvements.
+
+| Page                       | Desktop SEO Score | Mobile SEO Score | Status |
+| -------------------------- | ----------------: | ---------------: | ------ |
+| Home                       |               100 |              100 | Passed |
+| Modernize the Core         |               100 |              100 | Passed |
+| Protect and Recover        |               100 |              100 | Passed |
+| Shadow AI — Insight Detail |               100 |              100 | Passed |
+| Contact                    |               100 |              100 | Passed |
+
+**Overall Result:** 10/10 targeted SEO regression tests passed.
+
+These scores represent Lighthouse SEO audit results and are separate from Lighthouse performance scores.
+
+### 6. Structured Data Verification
+
+Structured data was inspected using the browser developer console.
+
+| Schema Type    | Verification                                                  | Status |
+| -------------- | ------------------------------------------------------------- | ------ |
+| Organization   | Organization identity, logo, address and LinkedIn reference   | Passed |
+| WebSite        | Website identity, language and publisher                      | Passed |
+| Service        | Service name, description and provider                        | Passed |
+| BreadcrumbList | Navigation hierarchy and page URLs                            | Passed |
+| Article        | Headline, description, publication date, author and publisher | Passed |
+
+### 7. Heading Structure Verification
+
+The home page carousel heading structure was reviewed and corrected to maintain one H1 heading.
+
+| Test Scenario               | Actual Result          | Status |
+| --------------------------- | ---------------------- | ------ |
+| Home Page H1 Availability   | One H1 detected        | Passed |
+| Carousel Slide Changes      | H1 count remains one   | Passed |
+| Secondary Carousel Headings | H2 headings maintained | Passed |
+
+### 8. Regression Testing
+
+Targeted regression testing was performed to ensure that the optimization changes did not introduce functional issues.
+
+| Test Scenario                             | Status |
+| ----------------------------------------- | ------ |
+| Home Page Loading                         | Passed |
+| Navigation Between Pages                  | Passed |
+| Solution Page Navigation                  | Passed |
+| Carousel Heading Behaviour                | Passed |
+| Image Loading                             | Passed |
+| Animation Behaviour                       | Passed |
+| Production Preview                        | Passed |
+| Structured Data Updates During Navigation | Passed |
+
+An SVG animation console error related to the circle position attribute was identified during solution page navigation. The initial animation values were corrected, and the affected navigation scenarios were retested successfully.
+
+### 9. Automated Test Results
+
+**Testing Framework:** Vitest
+**Supporting Libraries:** React Testing Library and jsdom
+
+| Metric              | Result        |
+| ------------------- | ------------- |
+| Test Files Executed | 15            |
+| Test Files Passed   | 15            |
+| Total Test Cases    | 23            |
+| Passed Test Cases   | 23            |
+| Failed Test Cases   | 0             |
+| Execution Duration  | 22.09 seconds |
+| Overall Status      | Passed        |
+
+The jsdom environment reported scrollTo implementation messages. These messages did not result in test failures.
+
+### 10. Production Domain and Sitemap Verification
+
+**Test Date:** 05 December 2026
+**Production Domain:** [https://www.sbainfo.in/](https://www.sbainfo.in/)
+
+| Test Scenario                      | Actual Result                    | Status |
+| ---------------------------------- | -------------------------------- | ------ |
+| Official Domain Confirmation       | Official domain confirmed        | Passed |
+| Domain Configuration Review        | Dynamic origin-based metadata    | Passed |
+| Sitemap Generation                 | 30 URLs generated                | Passed |
+| Sitemap URL Verification           | All URLs use the official domain | Passed |
+| Duplicate URL Verification         | No duplicate URLs                | Passed |
+| robots.txt Configuration           | Official sitemap reference added | Passed |
+| Production Build                   | Successfully completed           | Passed |
+| Production Sitemap Availability    | Available in dist folder         | Passed |
+| Production robots.txt Availability | Available in dist folder         | Passed |
+| Sitemap Content Comparison         | No differences encountered       | Passed |
+
+**Overall Result:** 10/10 tests passed.
+
+#### Sitemap URL Distribution
+
+| Page Category                       | Number of URLs |
+| ----------------------------------- | -------------: |
+| Main Pages                          |              8 |
+| Solution Detail Pages               |              6 |
+| Industry Detail Pages               |              4 |
+| Job Detail Pages                    |              5 |
+| Insight and Case Study Detail Pages |              7 |
+| Total                               |             30 |
+
+Internal search pages and duplicate home routes are excluded from the sitemap.
+
+**Sitemap URL:** [https://www.sbainfo.in/sitemap.xml](https://www.sbainfo.in/sitemap.xml)
+
+#### robots.txt Configuration
+
+```text
+User-agent: *
+Disallow:
+
+Sitemap: https://www.sbainfo.in/sitemap.xml
+```
+
+The current robots.txt configuration permits crawler access at the robots.txt level. Any crawler-specific restrictions require company approval.
+
+### 11. Final Production Build Verification
+
+| Metric              | Result       |
+| ------------------- | ------------ |
+| Build Tool          | Vite 8.4.0   |
+| Modules Transformed | 2,208        |
+| Build Duration      | 4.31 seconds |
+| Output Directory    | dist         |
+| Sitemap File Size   | 2,602 bytes  |
+| Build Errors        | 0 reported   |
+| Build Warnings      | 0 reported   |
+| Overall Status      | Passed       |
+
+The production sitemap was compared with the original sitemap using binary file comparison. No differences were detected.
+
+### 12. External Structured Data Validation
+
+**Test Date:** 05 December 2026
+**Testing Tool:** Schema Markup Validator
+**Tool URL:** [https://validator.schema.org/](https://validator.schema.org/)
+**Validation Method:** Code Snippet
+**Testing Environment:** [http://localhost:4173/](http://localhost:4173/)
+
+Structured data was extracted from the rendered website and independently validated.
+
+| Page               | Schema Types Covered                           | Errors | Warnings | Status |
+| ------------------ | ---------------------------------------------- | -----: | -------: | ------ |
+| Home               | Organization, WebSite                          |      0 |        0 | Passed |
+| Modernize the Core | Service, BreadcrumbList, Organization, WebSite |      0 |        0 | Passed |
+| Shadow AI          | Article, Organization, WebSite                 |      0 |        0 | Passed |
+
+#### Schema Validation Summary
+
+| Schema Type    | Status |
+| -------------- | ------ |
+| Organization   | Passed |
+| WebSite        | Passed |
+| BreadcrumbList | Passed |
+| Service        | Passed |
+| Article        | Passed |
+
+The Organization schema was recognized through linked schema entities, including the website publisher.
+
+**Overall Result:** All three representative page tests passed with zero errors and zero warnings. All five implemented schema types were covered.
+
+### 13. SEO, AEO and GEO Testing Summary
+
+| Testing Category                           | Result     | Status |
+| ------------------------------------------ | ---------- | ------ |
+| Initial Lighthouse SEO Testing             | 20/20      | Passed |
+| Final Lighthouse SEO Regression Testing    | 10/10      | Passed |
+| Automated Testing                          | 23/23      | Passed |
+| Structured Data Type Coverage              | 5/5        | Passed |
+| External Structured Data Page Validation   | 3/3        | Passed |
+| Production Domain and Sitemap Verification | 10/10      | Passed |
+| Final Production Build                     | Successful | Passed |
+
+### 14. Final Verification Checklist
+
+- [x] SEO Metadata Implementation
+- [x] Canonical URL Configuration
+- [x] Open Graph Metadata Configuration
+- [x] Twitter Card Metadata Configuration
+- [x] Robots Meta Tag Configuration
+- [x] Home Page Heading Structure Correction
+- [x] AEO Implementation
+- [x] GEO Implementation
+- [x] Organization Schema Implementation
+- [x] WebSite Schema Implementation
+- [x] Service Schema Implementation
+- [x] Breadcrumb Schema Implementation
+- [x] Article Schema Implementation
+- [x] Initial Lighthouse SEO Testing
+- [x] Final Lighthouse SEO Regression Testing
+- [x] Automated Regression Testing
+- [x] Official Production Domain Confirmation
+- [x] Production Domain Configuration Review
+- [x] Production Sitemap Generation
+- [x] Sitemap URL Verification
+- [x] robots.txt Configuration
+- [x] Production Build Verification
+- [x] Production Sitemap Content Comparison
+- [x] External Structured Data Validation
+- [x] AI Crawler Policy Review — Reviewed with the company. No additional crawler configuration required.
+- [ ] Live Production Metadata Verification
+- [ ] Live Crawler Accessibility Verification
+- [ ] Production Sitemap Submission
+- [ ] Production Search Engine Indexing Verification
+- [ ] Live AI Search Visibility Verification
+
+### 15. Testing Limitations
+
+- Testing was performed in local development and production preview environments.
+- The new website has not yet been verified on the official production domain.
+- The website uses client-side rendering, which may affect content discovery by crawlers that do not execute JavaScript.
+- Production sitemap submission and indexing verification require deployment.
+- Structured data validation and Lighthouse SEO scores do not guarantee search rankings, indexing or AI-generated recommendations.
+- Backend-dependent functionality remains outside the scope of completed frontend testing.
+
+### 16. SEO, AEO and GEO Testing Conclusion
+
+The local SEO, AEO and GEO implementation for SBA Info Solutions Website 2.0 has been completed and validated through Lighthouse SEO audits, browser developer tools, automated regression testing and external structured data validation.
+
+The official production domain has been confirmed, and the production sitemap and robots.txt configuration have been successfully generated and verified.
+
+All planned local optimization validation checks passed. Live crawler accessibility, production indexing and AI search visibility remain subject to post-deployment verification.
 
 ---
 

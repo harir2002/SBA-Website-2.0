@@ -23,7 +23,7 @@ function entry(filename) {
 
 /** Filenames must match files in public/logos/customers exactly (case-sensitive on Linux). */
 const CUSTOMER_LOGO_FILES = [
-  'Accesshealthcare.webp',,
+  'Accesshealthcare.webp',
   'Accord.webp',
   'BHEL.webp',
   'Brakes India Private Limited.webp',

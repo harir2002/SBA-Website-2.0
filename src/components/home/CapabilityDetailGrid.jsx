@@ -51,29 +51,31 @@ export default function CapabilityDetailGrid({ columns = [] }) {
         }
 
         .capability-card-column {
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-rows: subgrid;
+          grid-row: span var(--capability-row-count);
           min-width: 0;
-          gap: 16px;
+          row-gap: 16px;
         }
 
         .capability-aligned-heading {
           min-width: 0;
-          min-height: 2.5em;
+          min-height: 0;
+          overflow-wrap: anywhere;
         }
 
         .capability-column-cards {
-          display: flex;
-          flex: 1 1 auto;
-          flex-direction: column;
+          display: grid;
+          grid-template-rows: subgrid;
+          grid-row: span var(--capability-card-count);
           min-width: 0;
-          gap: 16px;
+          row-gap: 16px;
         }
 
         .capability-column-cards > .cap-detail-item {
-          flex: 1 0 auto;
           min-height: 240px;
           width: 100%;
+          height: 100%;
           box-sizing: border-box;
         }
 
@@ -108,7 +110,7 @@ export default function CapabilityDetailGrid({ columns = [] }) {
           }
 
           .capability-aligned-heading {
-            min-height: auto;
+            min-height: 0;
           }
         }
 
@@ -125,6 +127,9 @@ export default function CapabilityDetailGrid({ columns = [] }) {
           }
 
           .capability-card-column {
+            display: flex;
+            flex-direction: column;
+            grid-row: auto;
             gap: 14px;
           }
 
@@ -133,6 +138,9 @@ export default function CapabilityDetailGrid({ columns = [] }) {
           }
 
           .capability-column-cards {
+            display: flex;
+            flex-direction: column;
+            grid-row: auto;
             flex: 0 0 auto;
             gap: 14px;
           }
@@ -165,6 +173,16 @@ export default function CapabilityDetailGrid({ columns = [] }) {
               <section
                 key={column.heading}
                 className="capability-card-column"
+                style={{
+                  '--capability-row-count': 1 + Math.max(
+                    1,
+                    ...columns.map((col) => (col.items || []).length)
+                  ),
+                  '--capability-card-count': Math.max(
+                    1,
+                    ...columns.map((col) => (col.items || []).length)
+                  ),
+                }}
               >
                 <h4 className="capability-aligned-heading font-heading text-[20px] font-bold leading-snug text-white sm:text-[22px]">
                   {column.heading}

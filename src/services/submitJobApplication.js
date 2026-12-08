@@ -43,6 +43,7 @@
  * @returns {Promise<{ status: 'pending_backend'; message: string }>}
  */
 export async function submitJobApplication(_formData) {
+  void _formData
   // Intentionally no network call, no localStorage, no mailto with attachments.
   return {
     status: 'pending_backend',

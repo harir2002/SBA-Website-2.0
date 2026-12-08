@@ -18,6 +18,7 @@ import 'swiper/css'
 
 const HERO_AUTO_PLAY_INTERVAL = 5000
 const EASE = [0.16, 1, 0.3, 1]
+const MotionLink = motion.create(Link)
 
 function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
   const title = slide.title || slide.heading

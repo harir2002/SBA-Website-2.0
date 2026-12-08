@@ -18,50 +18,29 @@ beforeAll(() => {
 vi.mock('framer-motion', async () => {
   const React = await import('react')
 
+  const createMotionMock = (tag) =>
+    React.forwardRef((props, ref) => {
+      const rest = { ...props }
+
+      delete rest.initial
+      delete rest.whileInView
+      delete rest.viewport
+      delete rest.transition
+      delete rest.animate
+
+      return React.createElement(tag, { ...rest, ref })
+    })
+
   return {
     motion: {
-      section: React.forwardRef((props, ref) => {
-        const {
-          initial,
-          whileInView,
-          viewport,
-          transition,
-          ...rest
-        } = props
-
-        return React.createElement('section', { ...rest, ref })
-      }),
-
-      div: React.forwardRef((props, ref) => {
-        const {
-          initial,
-          whileInView,
-          viewport,
-          transition,
-          animate,
-          ...rest
-        } = props
-
-        return React.createElement('div', { ...rest, ref })
-      }),
-
-      form: React.forwardRef((props, ref) => {
-        const {
-          initial,
-          whileInView,
-          viewport,
-          transition,
-          ...rest
-        } = props
-
-        return React.createElement('form', { ...rest, ref })
-      }),
+      section: createMotionMock('section'),
+      div: createMotionMock('div'),
+      form: createMotionMock('form'),
     },
 
     useReducedMotion: () => true,
   }
 })
-
 describe('ContactSection Component', () => {
   it('renders the contact form fields', () => {
     render(<ContactSection />)

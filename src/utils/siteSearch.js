@@ -284,7 +284,10 @@ export function searchSite(query) {
     )
   })
 
-  return results
+   return results
     .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
-    .map(({ score, ...item }) => item)
+    .map(({ score, ...item }) => {
+      void score
+      return item
+    })
 }

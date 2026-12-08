@@ -28,7 +28,7 @@ const INSIGHTS_MENU = [
 ]
 
 const navLinkClass =
-  'whitespace-nowrap font-heading text-sm font-semibold tracking-normal text-white/80 transition-colors hover:text-primary-red'
+  'whitespace-nowrap font-heading text-sm font-semibold tracking-normal text-white/80 transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red'
 
 function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -46,8 +46,16 @@ function NavDropdown({
     <div
       className="relative"
       ref={menuRef}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={() => {
+      if (window.matchMedia('(hover: hover)').matches) {
+        setOpen(true)
+      }
+    }}
+    onMouseLeave={() => {
+      if (window.matchMedia('(hover: hover)').matches) {
+        setOpen(false)
+      }
+    }}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           e.preventDefault()
@@ -91,7 +99,7 @@ function NavDropdown({
                 type="button"
                 role="menuitem"
                 onClick={() => onSelect(item)}
-                className="w-full px-4 py-2.5 text-left font-heading text-sm font-semibold tracking-normal text-white/80 transition-colors hover:bg-white/5 hover:text-primary-red"
+                className="w-full px-4 py-2.5 text-left font-heading text-sm font-semibold tracking-normal text-white/80 transition-colors [@media(hover:hover)]:hover:bg-white/5 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 {item.label}
               </button>
@@ -208,7 +216,6 @@ export default function Header() {
     setInsightsOpen(which === 'insights' ? fn : false)
   }
 
-  const industriesActive = location.pathname.startsWith('/industries')
 
   const isScrolled = scrolled || open
 
@@ -322,7 +329,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center justify-center p-1.5 text-white/80 transition-colors hover:text-primary-red"
+                className="inline-flex items-center justify-center p-1.5 text-white/80 transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                 aria-label="Open search"
               >
                 <Search className="h-5 w-5" />
@@ -355,7 +362,7 @@ export default function Header() {
 
       {open && (
         <nav
-          className="site-header__mobile px-4 pb-6 pt-4 lg:hidden"
+          className="site-header__mobile max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain touch-pan-y px-4 pb-6 pt-4 lg:hidden"
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-4">

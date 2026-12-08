@@ -282,6 +282,7 @@ const INSIGHT_RECORDS = [
       ]),
       section(
         'The Result',
+        
         'Both employee types now get a single, unified login experience across multiple business applications — while the two directories remain under clear, separate ownership, each managed by whoever is genuinely best equipped to run it.',
       ),
       section(

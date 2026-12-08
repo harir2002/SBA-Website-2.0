@@ -53,9 +53,14 @@ export default function usePageMeta({
   ogImage,
   robots = 'index, follow',
   jsonLd,
-  jsonLdId = 'page-content-ld',
+    jsonLdId = 'page-content-ld',
 }) {
+  const jsonLdString = JSON.stringify(jsonLd)
+
   useEffect(() => {
+    const pageJsonLd = jsonLdString
+      ? JSON.parse(jsonLdString)
+      : undefined
     const origin = typeof window !== 'undefined' ? window.location.origin : ''
     const url = path ? `${origin}${path}` : origin
 
@@ -126,20 +131,19 @@ export default function usePageMeta({
       '@id': `${origin}/#organization`,
     },
   })
-    if (jsonLd) {
+    if (pageJsonLd) {
       upsertJsonLd(jsonLdId, {
-        ...jsonLd,
+        ...pageJsonLd,
         mainEntityOfPage: url,
         url,
       })
     }
-
     return () => {
       document.title = prevTitle || 'SBA Info Solutions'
 
       document.getElementById('industry-breadcrumb-ld')?.remove()
 
-      if (jsonLd) {
+      if (pageJsonLd) {
         document.getElementById(jsonLdId)?.remove()
       }
     }
@@ -153,6 +157,6 @@ export default function usePageMeta({
     robots,
     jsonLdId,
     // Serialize so inline jsonLd objects don't retrigger every render
-    JSON.stringify(jsonLd),
+    jsonLdString,
   ])
 }

@@ -6,6 +6,7 @@ import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { PHONE_CODES } from '../../data/contactContent'
+import { submitContactEnquiry } from '../../services/api'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -87,24 +88,38 @@ export default function ContactEnquiryForm() {
   }
 
   const submit = async (event) => {
-    event.preventDefault()
-    if (form.website) return
+  event.preventDefault()
 
-    const next = validate(form)
-    setErrors(next)
-    if (Object.keys(next).length) return
+  if (form.website || status === 'submitting') return
 
-    setStatus('submitting')
+  const next = validate(form)
+  setErrors(next)
 
-    try {
-      await new Promise((r) => setTimeout(r, 600))
-      setStatus('sent')
-    } catch {
-      setStatus('idle')
-      setErrors({ form: 'Something went wrong. Please try again.' })
-    }
+  if (Object.keys(next).length) return
+
+  setStatus('submitting')
+
+  try {
+    await submitContactEnquiry({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phoneCode: form.phoneCode,
+      phone: form.phone.trim(),
+      message: form.message.trim(),
+      website: form.website,
+      source: 'contact',
+    })
+
+    setStatus('sent')
+  } catch (error) {
+    setStatus('idle')
+
+    setErrors({
+      ...error.errors,
+      form: error.message || 'Something went wrong. Please try again.',
+    })
   }
-
+}
   if (status === 'sent') {
     return (
       <section
@@ -246,6 +261,7 @@ export default function ContactEnquiryForm() {
                 id={`${formId}-message`}
                 name="message"
                 rows={1}
+                maxLength={5000}
                 value={form.message}
                 onChange={update}
                 onInput={(event) => resizeMessage(event.target)}
@@ -264,6 +280,12 @@ export default function ContactEnquiryForm() {
                 onChange={update}
               />
             </div>
+
+            <p className="font-body text-xs leading-relaxed text-white/55">
+              Your submitted information will be used to process your
+              enquiry and retained in our database for 90 days,
+              after which it is scheduled for automatic deletion.
+            </p>
 
             {errors.form ? (
               <p className="font-body text-sm text-primary-red" role="alert">

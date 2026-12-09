@@ -37,3 +37,27 @@ npm-debug.log*
 
 # Test coverage
 coverage/
+
+# Backend dependencies
+backend/node_modules/
+
+# Private database files
+backend/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Backend credentials
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Private uploads and logs
+backend/uploads/
+backend/logs/
+
+# Temporary backup files
+backend/*.bak

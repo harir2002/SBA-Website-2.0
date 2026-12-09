@@ -5,6 +5,7 @@
 
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { submitContactEnquiry } from '../../services/api'
 
 const EASE = [0.16, 1, 0.3, 1]
 
@@ -69,7 +70,7 @@ export default function ContactSection({ variant = 'page' }) {
   const reduceMotion = useReducedMotion()
   const [form, setForm] = useState(INITIAL)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState('idle') // idle | sent
+  const [status, setStatus] = useState('idle') // idle | submitting | sent
   const messageRef = useRef(null)
   const isFooter = variant === 'footer'
 
@@ -97,14 +98,38 @@ export default function ContactSection({ variant = 'page' }) {
     }
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+
+    if (status === 'submitting') return
+
     const nextErrors = validate(form)
     setErrors(nextErrors)
+
     if (Object.keys(nextErrors).length) return
 
-    // Demo only — no backend wiring yet
-    setStatus('sent')
+    setStatus('submitting')
+
+    try {
+      await submitContactEnquiry({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        company: form.company.trim(),
+        phoneCode: '+91',
+        phone: form.phone.trim(),
+        message: form.message.trim(),
+        source: isFooter ? 'footer' : 'home',
+      })
+
+      setStatus('sent')
+    } catch (error) {
+      setStatus('idle')
+
+      setErrors({
+        ...error.errors,
+        form: error.message || 'Unable to submit your enquiry. Please try again later.',
+      })
+    }
   }
 
   return (
@@ -428,18 +453,32 @@ export default function ContactSection({ variant = 'page' }) {
                   id="message"
                   name="message"
                   rows={1}
+                  maxLength={5000}
                   value={form.message}
                   onChange={handleChange}
                 />
               </FormField>
             </div>
+            
+            <p className="mt-5 font-body text-xs leading-relaxed text-white/55">
+              Your submitted information will be used to process your
+              enquiry and retained in our database for 90 days,
+              after which it is scheduled for automatic deletion.
+            </p>
 
+            {errors.form ? (
+              <p className="mt-3 font-body text-sm text-primary-red" role="alert">
+                {errors.form}
+              </p>
+            ) : null}
             <div className="sba-form-actions">
               <button
                 type="submit"
+                disabled={status === 'submitting'}
+                aria-busy={status === 'submitting'}
                 className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Submit
+                {status === 'submitting' ? 'Submitting...' : 'Submit'}
                 <span
                   className="inline-block transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-1 group-active:translate-x-1"
                   aria-hidden="true"

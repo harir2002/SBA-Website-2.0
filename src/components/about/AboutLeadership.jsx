@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Linkedin } from 'lucide-react'
 import { ABOUT_LEADERSHIP } from '../../data/aboutContent'
@@ -100,9 +100,58 @@ function LinkedInLink({ href, name, className = '', onPressStart, onPressEnd }) 
 }
 
 function LeaderModal({ leader, onClose }) {
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    if (!leader) return
+
+    const previousFocus = document.activeElement
+    const dialog = dialogRef.current
+
+    if (!dialog) return
+
+    const getFocusable = () =>
+      Array.from(
+        dialog.querySelectorAll(
+          'button:not([disabled]), a[href], [tabindex="0"]'
+        )
+      )
+
+    getFocusable()[0]?.focus()
+
+    const handleTab = (e) => {
+      if (e.key !== 'Tab') return
+
+      const elements = getFocusable()
+      const first = elements[0]
+      const last = elements[elements.length - 1]
+
+      if (!first) {
+        e.preventDefault()
+        return
+      }
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    dialog.addEventListener('keydown', handleTab)
+
+    return () => {
+      dialog.removeEventListener('keydown', handleTab)
+      previousFocus?.focus()
+    }
+  }, [leader])
+
   if (!leader) return null
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"

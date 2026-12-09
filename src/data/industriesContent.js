@@ -25,10 +25,10 @@ function industryHeroPng(stem, heroImageAlt) {
   }
 }
 
-/** Overview card PNG (same public assets as detail heroes). */
+/** Optimized WebP overview card images. */
 function industryCardImage(stem, imageAlt) {
   return {
-    image: `/images/industries/${stem}.png`,
+    image: `/images/industries/${stem}.webp`,
     imageAlt,
   }
 }

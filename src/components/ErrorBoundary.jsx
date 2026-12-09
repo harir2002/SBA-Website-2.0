@@ -17,9 +17,9 @@ export default class ErrorBoundary extends Component {
           <p className="font-heading text-lg font-bold text-primary-red">
             Something went wrong
           </p>
-          <pre className="max-w-2xl overflow-auto rounded border border-white/20 bg-white/5 p-4 text-left font-mono text-xs text-white/80">
-            {this.state.error?.message}
-          </pre>
+          <p className="max-w-2xl text-sm text-white/80">
+            An unexpected error occurred. Please try again.
+          </p>
           <button
             className="rounded bg-primary-red px-4 py-2 font-heading text-sm font-bold text-white uppercase"
             onClick={() => this.setState({ error: null })}

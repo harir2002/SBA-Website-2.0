@@ -41,7 +41,7 @@ function isAllowedResume(file) {
 }
 
 const fieldClass =
-  'mt-1.5 w-full rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none placeholder:text-white/35 focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
+  'mt-1.5 w-full max-lg:min-h-[44px] rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none placeholder:text-white/35 focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
 
 const labelClass = 'font-heading text-xs font-bold tracking-wide text-white uppercase'
 
@@ -434,7 +434,7 @@ export default function JobApplicationForm({ job }) {
           type="file"
           accept={ACCEPT_ATTR}
           onChange={onResumeChange}
-          className="mt-2 block w-full font-body text-sm text-white file:mr-3 file:rounded-md file:border-0 file:bg-primary-red file:px-3 file:py-2.5 file:font-heading file:text-sm file:font-bold file:tracking-wide file:text-white file:uppercase file:transition-all file:hover:brightness-110 file:active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+          className="mt-2 block w-full font-body text-sm text-white file:mr-3 file:rounded-md file:border-0 file:bg-primary-red file:px-3 file:py-2.5 max-lg:file:min-h-[44px] file:font-heading file:text-sm file:font-bold file:tracking-wide file:text-white file:uppercase file:transition-all file:hover:brightness-110 file:active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           aria-invalid={Boolean(errors.resume)}
           aria-describedby={
             errors.resume ? `${ids.resume}-hint ${ids.resume}-error` : `${ids.resume}-hint`
@@ -453,7 +453,7 @@ export default function JobApplicationForm({ job }) {
             <button
               type="button"
               onClick={clearResume}
-              className="inline-flex items-center gap-1 font-heading text-xs font-bold text-white/70 hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+              className="inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] items-center gap-1 font-heading text-xs font-bold text-white/70 hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Remove
@@ -523,7 +523,7 @@ export default function JobApplicationForm({ job }) {
           Or email{' '}
           <a
             href={mailtoHref}
-            className="relative inline-block font-semibold text-primary-red transition-colors duration-200 hover:text-primary-red active:text-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
+            className="relative inline-block max-lg:inline-flex max-lg:min-h-[44px] max-lg:items-center font-semibold text-primary-red transition-colors duration-200 hover:text-primary-red active:text-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
           >
             hr@sbainfo.in
           </a>

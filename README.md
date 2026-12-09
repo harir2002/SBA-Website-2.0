@@ -3,7 +3,7 @@
 
 > **Engineering the modern, secure, and intelligent enterprise.**
 
-A modern, responsive enterprise website for **SBA Info Solutions**, built with React 19, Vite 8, Tailwind CSS v4, and Three.js. The website features an animated video hero, interactive visualizations, enterprise solutions, industry-specific pages, insights, case studies, career opportunities, and contact interfaces — all following SBA's **red / white / black** brand identity.
+A modern, responsive enterprise website for **SBA Info Solutions**, built with React 19, Vite 8, and Tailwind CSS v4.. The website features an animated video hero, interactive visualizations, enterprise solutions, industry-specific pages, insights, case studies, career opportunities, and contact interfaces — all following SBA's **red / white / black** brand identity.
 
 ---
 
@@ -22,12 +22,11 @@ npm run dev   →   http://localhost:5173
 | Framework | React 19 |
 | Build Tool | Vite 8 |
 | Styling | Tailwind CSS v4 (CSS-first config) |
-| 3D Visualizations | Three.js · @react-three/fiber · @react-three/drei · @react-three/postprocessing |
 | Animations | Framer Motion 13 |
 | Icons | Lucide React |
 | Carousel | Swiper 14 |
 | Routing | React Router DOM 7 |
-| Animated Statistics | React CountUp |
+| Animated Statistics | Custom React Components |
 | Testing | Vitest · React Testing Library · jsdom |
 
 ---
@@ -75,7 +74,6 @@ SBA Website 2.0/
 │   │   ├── home/
 │   │   │   ├── VideoHero.jsx            # Animated video hero
 │   │   │   ├── AnimatedBackground.jsx   # CSS animated backgrounds
-│   │   │   ├── Background3D.jsx         # Three.js network visualization
 │   │   │   ├── CapabilitiesShowcase.jsx # Enterprise capabilities showcase
 │   │   │   ├── CapabilityCarousel.jsx  # Interactive capabilities carousel
 │   │   │   ├── CapabilityDiagram.jsx   # SVG capability visualization
@@ -206,7 +204,7 @@ The website follows SBA's primary **red / white / black** brand palette, maintai
 
 ### Interactive Visualizations
 
-- Built using **Three.js and React Three Fiber**.
+- Built using React, Framer Motion, SVG, and CSS.
 - Interactive enterprise architecture and network graphics.
 - Animated solution and industry visualizations.
 - SVG-based diagrams and motion graphics.
@@ -222,7 +220,7 @@ The website follows SBA's primary **red / white / black** brand palette, maintai
 
 - Framer Motion animations for cards, content, and statistics.
 - Staggered entrance animations.
-- Animated numerical statistics using React CountUp.
+- Animated numerical statistics using custom React components.
 - Scroll progress indicators and smooth section transitions.
 
 ### Enterprise Solutions

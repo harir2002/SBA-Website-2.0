@@ -154,7 +154,10 @@ export default function HeroCarousel({
 
   useEffect(() => {
     const el = sectionRef.current
-    if (!el || !multi) return
+    if (!el || !multi || reduceMotion) {
+      swiperRef.current?.autoplay?.stop()
+      return
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         const sw = swiperRef.current
@@ -166,7 +169,7 @@ export default function HeroCarousel({
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [multi])
+  }, [multi, reduceMotion])
 
   if (!slides.length) return null
 
@@ -492,7 +495,7 @@ export default function HeroCarousel({
         onSwiper={(sw) => { swiperRef.current = sw }}
         onRealIndexChange={(sw) => setActiveIndex(sw.realIndex)}
         rewind={multi}
-        speed={450}
+        speed={reduceMotion ? 0 : 450}
         allowTouchMove={multi}
         watchOverflow
         autoplay={

@@ -19,7 +19,7 @@ const INITIAL = {
 }
 
 const lineClass =
-  'w-full appearance-none border-0 border-b border-white/35 bg-transparent px-0.5 py-2.5 font-body text-sm text-white outline-none transition-[border-color,box-shadow] placeholder:text-white/35 focus:border-transparent focus:shadow-[0_2px_0_0_#E7000B,0_6px_16px_-4px_rgba(231,0,11,0.45)]'
+  'w-full max-lg:min-h-[44px] appearance-none border-0 border-b border-white/35 bg-transparent px-0.5 py-2.5 font-body text-sm text-white outline-none transition-[border-color,box-shadow] placeholder:text-white/35 focus:border-transparent focus:shadow-[0_2px_0_0_#E7000B,0_6px_16px_-4px_rgba(231,0,11,0.45)]'
 
 function Field({ id, label, required, error, children }) {
   return (
@@ -219,7 +219,7 @@ export default function ContactEnquiryForm() {
                     aria-label="Country code"
                     value={form.phoneCode}
                     onChange={update}
-                    className="w-[4.75rem] shrink-0 border-0 border-b border-white/35 bg-transparent py-2.5 font-body text-sm text-white outline-none focus:border-primary-red"
+                    className="w-[4.75rem] max-lg:min-h-[44px] shrink-0 border-0 border-b border-white/35 bg-transparent py-2.5 font-body text-sm text-white outline-none focus:border-primary-red"
                   >
                     {PHONE_CODES.map((c) => (
                       <option key={c.code} value={c.code} className="text-black">

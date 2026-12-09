@@ -156,7 +156,7 @@ function OverviewHeroLandscape() {
           >
             <Link
               to={`/industries/${node.slug}`}
-              className="group relative flex h-[168px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0A0A0A]/90 p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur-sm transition-[border-color,background-color,box-shadow,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.14)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_12px_40px_rgba(231,0,11,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7000B] sm:h-[180px] sm:p-5"
+              className="group relative flex h-[168px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0A0A0A]/90 p-4 max-[400px]:p-2.5 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur-sm transition-[border-color,background-color,box-shadow,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.14)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_12px_40px_rgba(231,0,11,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7000B] sm:h-[180px] sm:p-5"
               aria-label={node.label}
             >
               {/* Corner accent */}
@@ -178,7 +178,7 @@ function OverviewHeroLandscape() {
                 </span>
               </span>
               <span className="relative">
-                <span className="block min-h-[2.5rem] font-heading text-[0.92rem] font-extrabold leading-tight tracking-wide text-[#F5F5F2] uppercase sm:min-h-[2.7rem] sm:text-[1.02rem]">
+                <span className="block min-h-[2.5rem] font-heading text-[0.92rem] max-[400px]:text-[0.75rem] max-[400px]:tracking-normal font-extrabold leading-tight tracking-wide text-[#F5F5F2] uppercase sm:min-h-[2.7rem] sm:text-[1.02rem]">
                   {node.title}
                 </span>
                 <span className="mt-1.5 line-clamp-2 block min-h-[2.4em] font-body text-[11px] leading-snug text-[#8E8E8E] sm:text-xs">
@@ -214,7 +214,7 @@ function OverviewHeroLandscape() {
         aria-hidden="true"
       >
         {/* Soft square rings (not circular orbit) */}
-        <div className="relative flex h-[96px] w-[96px] items-center justify-center sm:h-[104px] sm:w-[104px]">
+        <div className="relative flex h-[96px] w-[96px] max-[400px]:h-[72px] max-[400px]:w-[72px] items-center justify-center sm:h-[104px] sm:w-[104px]">
           <div className="absolute inset-0 rounded-[24px] border border-white/10" />
           <div className="absolute inset-[-10px] rounded-[28px] border border-[#E7000B]/25" />
           {!reduceMotion && (
@@ -226,7 +226,7 @@ function OverviewHeroLandscape() {
             />
           )}
           <div
-            className="pointer-events-auto relative flex h-[72px] w-[72px] flex-col items-center justify-center rounded-[18px] text-center transition-[filter,transform] duration-200 [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 sm:h-[80px] sm:w-[80px]"
+            className="pointer-events-auto relative flex h-[72px] w-[72px] max-[400px]:h-[56px] max-[400px]:w-[56px] flex-col items-center justify-center rounded-[18px] text-center transition-[filter,transform] duration-200 [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 sm:h-[80px] sm:w-[80px]"
             style={{
               background:
                 'linear-gradient(145deg, #FF2A33 0%, #E7000B 48%, #9A0008 100%)',
@@ -234,7 +234,7 @@ function OverviewHeroLandscape() {
                 '0 0 0 1px rgba(255,255,255,0.12) inset, 0 10px 36px rgba(231,0,11,0.45)',
             }}
           >
-            <span className="font-heading text-[10px] font-extrabold tracking-[0.16em] text-white uppercase sm:text-[11px]">
+            <span className="font-heading text-[10px] max-[400px]:text-[8px] font-extrabold tracking-[0.16em] max-[400px]:tracking-normal text-white uppercase sm:text-[11px]">
              Overview
             </span>
           </div>

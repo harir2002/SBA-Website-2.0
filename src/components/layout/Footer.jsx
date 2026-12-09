@@ -37,11 +37,11 @@ const SOCIAL = [
 ]
 
 const certificationBadges = [
-  { name: 'ISO 9001:2015', sub: 'Quality Management', src: '/badges/iso-9001.png' },
-  { name: 'ISO/IEC 27001:2022', sub: 'Information Security', src: '/badges/iso-27001.png' },
-  { name: 'ISO/IEC 20000-1:2018', sub: 'IT Service Management', src: '/badges/iso-20000.png' },
-  { name: 'Gartner', sub: 'Research & Advisory', src: '/badges/Gartner.png' },
-  { name: 'Stanford Seed', sub: 'Innovation Partnership', src: '/badges/stanford-seed.png' },
+  { name: 'ISO 9001:2015', sub: 'Quality Management', src: '/badges/iso-9001.webp' },
+  { name: 'ISO/IEC 27001:2022', sub: 'Information Security', src: '/badges/iso-27001.webp' },
+  { name: 'ISO/IEC 20000-1:2018', sub: 'IT Service Management', src: '/badges/iso-20000.webp' },
+  { name: 'Gartner', sub: 'Research & Advisory', src: '/badges/Gartner.webp' },
+  { name: 'Stanford Seed', sub: 'Innovation Partnership', src: '/badges/stanford-seed.webp' },
 ]
 
 
@@ -50,7 +50,7 @@ function FooterNavLink({ to, children }) {
   const isHashOnHome = to.startsWith('/#')
 
   const className = [
-    'font-body text-sm transition-colors duration-200',
+    'font-body text-sm transition-colors duration-200 max-lg:flex max-lg:min-h-[44px] max-lg:w-full max-lg:items-center',
     isPressed
       ? 'text-primary-red'
       : 'text-white/55 [@media(hover:hover)]:hover:text-primary-red',
@@ -103,7 +103,7 @@ export default function Footer({ hideContactForm = false }) {
                 <h3 className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
                   Solutions
                 </h3>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-5 space-y-1 lg:space-y-3">
                   {SOLUTIONS.map((link) => (
                     <li key={link.label}>
                       <FooterNavLink to={link.to}>{link.label}</FooterNavLink>
@@ -111,12 +111,11 @@ export default function Footer({ hideContactForm = false }) {
                   ))}
                 </ul>
               </div>
-
               <div>
                 <h3 className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
                   Explore SBA
                 </h3>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-5 space-y-1 lg:space-y-3">
                   {EXPLORE.map((link) => (
                     <li key={link.label}>
                       <FooterNavLink to={link.to}>{link.label}</FooterNavLink>
@@ -160,7 +159,7 @@ export default function Footer({ hideContactForm = false }) {
                   <h3 className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
                     Solutions
                   </h3>
-                  <ul className="mt-5 space-y-3">
+                  <ul className="mt-5 space-y-1 lg:space-y-3">
                     {SOLUTIONS.map((link) => (
                       <li key={link.label}>
                         <FooterNavLink to={link.to}>{link.label}</FooterNavLink>
@@ -201,7 +200,7 @@ export default function Footer({ hideContactForm = false }) {
                   <h3 className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
                     Explore SBA
                   </h3>
-                  <ul className="mt-5 space-y-3">
+                  <ul className="mt-5 space-y-1 lg:space-y-3">
                     {EXPLORE.map((link) => (
                       <li key={link.label}>
                         <FooterNavLink to={link.to}>{link.label}</FooterNavLink>
@@ -223,7 +222,7 @@ export default function Footer({ hideContactForm = false }) {
            <div className="cert-badge-row" aria-label="Certifications">
             {certificationBadges.map((badge) => (
               <div className="cert-badge-item" key={badge.name}>
-                <img src={badge.src} alt={badge.name} className="cert-badge-img" />
+                <img src={badge.src} alt={badge.name} className="cert-badge-img" width={110} height={64} loading="lazy" decoding="async"/>
                 <span className="cert-badge-name">{badge.name}</span>
                 <span className="cert-badge-sub">{badge.sub}</span>
               </div>

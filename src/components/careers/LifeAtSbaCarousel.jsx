@@ -109,8 +109,7 @@ export default function LifeAtSbaCarousel() {
                 height={photo.height}
                 className="life-at-sba__image"
                 decoding="async"
-                fetchPriority={i === 0 ? 'high' : undefined}
-                loading={i === 0 ? 'eager' : 'lazy'}
+                loading="lazy"
                 draggable={false}
               />
             </div>

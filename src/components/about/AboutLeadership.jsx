@@ -28,6 +28,8 @@ function Portrait({ name, photo, isPressed }) {
         <img
           src={src}
           alt=""
+          loading="lazy"
+          decoding="async"
           className={`absolute inset-0 h-full w-full object-cover object-top transition-[filter] duration-150 ${
           isPressed
             ? 'grayscale-0'
@@ -89,7 +91,7 @@ function LinkedInLink({ href, name, className = '', onPressStart, onPressEnd }) 
           onPressEnd?.()
         }, 800)
       }}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/55 transition-colors hover:border-primary-red/60 hover:text-primary-red active:border-primary-red active:text-primary-red active:bg-primary-red/10 ${className}`}
+      className={`inline-flex h-9 w-9 max-lg:h-11 max-lg:w-11 items-center justify-center rounded-full border border-white/20 text-white/55 transition-colors hover:border-primary-red/60 hover:text-primary-red active:border-primary-red active:text-primary-red active:bg-primary-red/10 ${className}`}
       aria-label={`Open ${name}'s LinkedIn profile`}
     >
       <Linkedin className="h-4 w-4 transition-colors group-active:text-primary-red" aria-hidden="true" />
@@ -101,7 +103,7 @@ function LeaderModal({ leader, onClose }) {
   if (!leader) return null
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
+      className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="leader-modal-title"
@@ -109,7 +111,7 @@ function LeaderModal({ leader, onClose }) {
       onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
       <motion.div
-        className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#12141a] p-7 shadow-2xl"
+        className="relative w-full max-w-md max-h-[calc(100dvh-40px)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#12141a] p-7 shadow-2xl"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 10 }}
@@ -119,7 +121,7 @@ function LeaderModal({ leader, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 font-heading text-xs tracking-wide text-white/50 uppercase hover:text-white"
+          className="absolute top-4 right-4 max-lg:top-2 max-lg:right-2 max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:inline-flex max-lg:items-center max-lg:justify-center font-heading text-xs tracking-wide text-white/50 uppercase hover:text-white"
           aria-label="Close leadership profile"
         >
           Close

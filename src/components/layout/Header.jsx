@@ -55,7 +55,7 @@ function NavDropdown({
       if (window.matchMedia('(hover: hover)').matches) {
         setOpen(false)
       }
-    }}
+}}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           e.preventDefault()
@@ -351,7 +351,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center p-2 text-white lg:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -365,7 +365,7 @@ export default function Header() {
           className="site-header__mobile max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain touch-pan-y px-4 pb-6 pt-4 lg:hidden"
           aria-label="Mobile navigation"
         >
-          <ul className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-1">
             <li>
               <button
                 type="button"
@@ -373,7 +373,7 @@ export default function Header() {
                   closeMenus()
                   navigate('/about')
                 }}
-                className="font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 About SBA
               </button>
@@ -384,7 +384,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileCapabilitiesOpen((v) => !v)}
                 aria-expanded={mobileCapabilitiesOpen}
-                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Solutions
                 <ChevronDown
@@ -399,7 +399,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="w-full py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -414,7 +414,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileIndustriesOpen((v) => !v)}
                 aria-expanded={mobileIndustriesOpen}
-                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Industries
                 <ChevronDown
@@ -429,7 +429,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="w-full py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -444,7 +444,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileInsightsOpen((v) => !v)}
                 aria-expanded={mobileInsightsOpen}
-                className="flex w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Insights
                 <ChevronDown
@@ -459,7 +459,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="w-full py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -473,7 +473,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => goTo({ id: 'careers', label: 'Careers', path: '/careers' })}
-                className="font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Careers
               </button>
@@ -486,7 +486,7 @@ export default function Header() {
                   closeMenus()
                   navigate('/contact')
                 }}
-                className="font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Contact
               </button>
@@ -506,11 +506,11 @@ export default function Header() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search…"
-                  className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#16181f] px-3 py-2 font-body text-sm text-white outline-none placeholder:text-white/40 focus:border-primary-red"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-md border border-white/15 bg-[#16181f] px-3 py-2 font-body text-sm text-white outline-none placeholder:text-white/40 focus:border-primary-red"
                 />
                 <button
                   type="submit"
-                  className="rounded-md bg-primary-red px-3 py-2 text-white"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-primary-red px-3 py-2 text-white"
                   aria-label="Submit search"
                 >
                   <Search className="h-4 w-4" />
@@ -525,7 +525,7 @@ export default function Header() {
                   closeMenus()
                   scrollToContactForm()
                 }}
-                className="w-full rounded-md bg-primary-red px-4 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase"
+                className="min-h-[44px] w-full rounded-md bg-primary-red px-4 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase"
               >
                 Let's Connect
               </button>

@@ -6,7 +6,7 @@ export default function IndustryPageNavigation({ currentSlug }) {
   const others = INDUSTRIES.filter((item) => item.slug !== currentSlug)
 
   const linkClass =
-    'inline-flex rounded-full border border-white/15 px-4 py-2 font-heading text-sm font-semibold text-white/70 transition-colors duration-200 hover:border-primary-red/50 hover:text-primary-red active:border-primary-red active:bg-[#180f13] active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red'
+    'inline-flex items-center max-lg:min-h-[44px] rounded-full border border-white/15 px-4 py-2 font-heading text-sm font-semibold text-white/70 transition-colors duration-200 hover:border-primary-red/50 hover:text-primary-red active:border-primary-red active:bg-[#180f13] active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red'
 
   return (
     <nav

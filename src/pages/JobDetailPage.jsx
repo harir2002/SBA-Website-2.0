@@ -87,7 +87,7 @@ export default function JobDetailPage() {
               </a>
               <Link
                 to="/careers#open-roles"
-                className="relative inline-flex items-center font-heading text-sm font-semibold text-white transition-colors duration-200 hover:text-primary-red active:text-primary-red focus-visible:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
+                className="relative inline-flex max-lg:min-h-[44px] items-center font-heading text-sm font-semibold text-white transition-colors duration-200 hover:text-primary-red active:text-primary-red focus-visible:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
               >
                   ← Back to open roles
               </Link>

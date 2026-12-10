@@ -3,7 +3,7 @@ const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const { randomBytes, timingSafeEqual } = require('node:crypto');
 
-const { all } = require('../config/database');
+const { all, run } = require('../config/database');
 const {
   hashPassword,
   verifyPassword
@@ -12,6 +12,14 @@ const {
 const requireAdmin = require('../middleware/requireAdmin');
 
 const router = express.Router();
+
+function credentialVersion(admin) {
+  return require('node:crypto')
+    .createHash('sha256')
+    .update(JSON.stringify([admin.username, admin.password_hash]))
+    .digest('hex');
+}
+
 
 const dummyHash = hashPassword(
   randomBytes(32).toString('hex')
@@ -100,6 +108,7 @@ router.post('/login', loginLimiter, async (req, res) => {
       }
 
       req.session.adminId = admin.id;
+      req.session.credentialVersion = credentialVersion(admin);
 
       req.session.csrfToken =
         randomBytes(32).toString('hex');
@@ -351,5 +360,144 @@ router.get('/stats', requireAdmin, async (req, res) => {
     });
   }
 });
+
+const accountLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  message: {
+    success: false,
+    message: 'Too many account update attempts. Try again later.'
+  }
+});
+
+router.post(
+  '/account',
+  requireAdmin,
+  requireCsrf,
+  accountLimiter,
+  async (req, res) => {
+    const username = typeof req.body?.username === 'string'
+      ? req.body.username.trim().toLowerCase()
+      : '';
+
+    const currentPassword = req.body?.currentPassword;
+    const newPassword = req.body?.newPassword ?? '';
+    const confirmPassword = req.body?.confirmPassword ?? '';
+
+    const reject = (message, status = 400) =>
+      res.status(status).json({ success: false, message });
+
+    if (!/^[a-z0-9_-]{4,50}$/.test(username)) {
+      return reject('Username must contain 4-50 letters, numbers, underscores or hyphens.');
+    }
+
+    if (
+      typeof currentPassword !== 'string' ||
+      currentPassword.length < 12 ||
+      currentPassword.length > 128
+    ) {
+      return reject('Enter your current password.');
+    }
+
+    if (
+      typeof newPassword !== 'string' ||
+      typeof confirmPassword !== 'string'
+    ) {
+      return reject('Invalid password format.');
+    }
+
+    if (
+      newPassword &&
+      (newPassword.length < 12 || newPassword.length > 128)
+    ) {
+      return reject('New password must contain 12-128 characters.');
+    }
+
+    if (newPassword !== confirmPassword) {
+      return reject('New passwords do not match.');
+    }
+
+    try {
+      const rows = await all(
+        'SELECT id, username, password_hash FROM admins WHERE id = ?',
+        [req.admin.id]
+      );
+
+      const admin = rows[0];
+
+      if (
+        !admin ||
+        credentialVersion(admin) !== req.session.credentialVersion
+      ) {
+        return reject('Please sign in again.', 401);
+      }
+
+      if (!(await verifyPassword(currentPassword, admin.password_hash))) {
+        return reject('Current password is incorrect.', 403);
+      }
+
+      if (username === admin.username && !newPassword) {
+        return reject('No account changes requested.');
+      }
+
+      if (newPassword && newPassword === currentPassword) {
+        return reject('Choose a different new password.');
+      }
+
+      const existing = await all(
+        'SELECT id FROM admins WHERE username = ? AND id != ?',
+        [username, admin.id]
+      );
+
+      if (existing.length) {
+        return reject('Username is already in use.', 409);
+      }
+
+      const passwordHash = await hashPassword(newPassword || currentPassword);
+
+      const result = await run(
+        `UPDATE admins
+         SET username = ?, password_hash = ?
+         WHERE id = ? AND username = ? AND password_hash = ?`,
+        [
+          username,
+          passwordHash,
+          admin.id,
+          admin.username,
+          admin.password_hash
+        ]
+      );
+
+      if (result.changes !== 1) {
+        return reject('Account changed. Please sign in again.', 409);
+      }
+
+      req.session.destroy(() => {
+        res.clearCookie('sba.admin.sid', {
+          path: '/api/admin',
+          httpOnly: true,
+          sameSite: 'strict',
+          secure: process.env.NODE_ENV === 'production'
+        });
+
+        return res.json({
+          success: true,
+          message: 'Account updated. Please sign in again.'
+        });
+      });
+    } catch (error) {
+      if (error.code === 'SQLITE_CONSTRAINT') {
+        return reject('Username is already in use.', 409);
+      }
+
+      console.error('Administrator account update failed.');
+
+      return reject('Unable to update administrator account.', 500);
+    }
+  }
+);
 
 module.exports = router;

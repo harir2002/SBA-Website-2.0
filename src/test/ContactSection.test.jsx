@@ -2,9 +2,15 @@ import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest'
 import { render, screen, cleanup } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ContactSection from '../components/home/ContactSection'
+import { submitContactEnquiry } from '../services/api'
+
+vi.mock('../services/api', () => ({
+  submitContactEnquiry: vi.fn(),
+}))
 
 afterEach(() => {
   cleanup()
+  vi.resetAllMocks()
 })
 
 beforeAll(() => {
@@ -103,6 +109,10 @@ describe('ContactSection Component', () => {
   })
 
   it('shows a thank-you message after valid submission', async () => {
+    submitContactEnquiry.mockResolvedValueOnce({
+      success: true,
+      message: 'Enquiry submitted successfully.',
+    })
     const user = userEvent.setup()
     render(<ContactSection />)
 
@@ -129,9 +139,77 @@ describe('ContactSection Component', () => {
     )
 
     expect(
-      screen.getByText(
+      await screen.findByText(
         'Thank you — we have received your enquiry.'
       )
     ).toBeInTheDocument()
+  })
+
+  it('preserves form data and rejects false success when API fails', async () => {
+    submitContactEnquiry.mockRejectedValueOnce(
+      new Error('Unable to connect to the server.')
+    )
+
+    const user = userEvent.setup()
+    render(<ContactSection variant="footer" />)
+
+    await user.type(
+      screen.getByLabelText(/name/i),
+      'Test User'
+    )
+
+    await user.type(
+      screen.getByLabelText(/work email/i),
+      'test@example.com'
+    )
+
+    await user.type(
+      screen.getByLabelText(/phone number/i),
+      '9876543210'
+    )
+
+    await user.type(
+      screen.getByLabelText(/company/i),
+      'Test Company'
+    )
+
+    await user.type(
+      screen.getByLabelText(/message/i),
+      'Testing backend failure handling'
+    )
+
+    await user.click(
+      screen.getAllByRole('button', { name: /submit/i })[0]
+    )
+
+    expect(
+      await screen.findByText('Unable to connect to the server.')
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByText(/Thank you.*received your enquiry/i)
+    ).not.toBeInTheDocument()
+
+    expect(
+      screen.getByLabelText(/name/i)
+    ).toHaveValue('Test User')
+
+    expect(
+      screen.getByLabelText(/work email/i)
+    ).toHaveValue('test@example.com')
+
+    expect(
+      screen.getAllByRole('button', { name: /submit/i })[0]
+    ).toBeEnabled()
+
+    expect(submitContactEnquiry).toHaveBeenCalledTimes(1)
+
+    expect(submitContactEnquiry).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: 'Test User',
+        email: 'test@example.com',
+        source: 'footer',
+      })
+    )
   })
 })

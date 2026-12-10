@@ -1,19 +1,14 @@
 /**
- * JobApplicationForm — frontend-only application UI.
- * Does not upload files, send email, or call a fake API.
+ * Job application form connected to the SQLite3 backend.
+ * Applicant information is retained for 90 days.
+ * Resumes are submitted separately by email.
  */
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { FileText, X } from 'lucide-react'
 import { submitJobApplication } from '../../services/submitJobApplication'
 
-const MAX_RESUME_BYTES = 5 * 1024 * 1024
-const ACCEPTED_EXTENSIONS = ['.pdf', '.doc', '.docx']
-const ACCEPT_ATTR =
-  '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-
 const SUCCESS_MESSAGE =
-  'Thank you for applying. Our hiring team will review your profile. For a faster follow-up, email your resume and the job title to hr@sbainfo.in.'
+  'Thank you. Your application details have been received. Please email your resume separately to complete your application.'
 
 const EXPERIENCE_OPTIONS = [
   'Fresher / Final-Year Student',
@@ -23,22 +18,6 @@ const EXPERIENCE_OPTIONS = [
   '3–5 years',
   '5+ years',
 ]
-
-function formatFileSize(bytes) {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
-}
-
-function getExtension(filename) {
-  const i = filename.lastIndexOf('.')
-  return i >= 0 ? filename.slice(i).toLowerCase() : ''
-}
-
-function isAllowedResume(file) {
-  const ext = getExtension(file.name)
-  return ACCEPTED_EXTENSIONS.includes(ext)
-}
 
 const fieldClass =
   'mt-1.5 w-full max-lg:min-h-[44px] rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none placeholder:text-white/35 focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
@@ -54,7 +33,6 @@ export default function JobApplicationForm({ job }) {
     location: `${formId}-location`,
     experience: `${formId}-experience`,
     linkedin: `${formId}-linkedin`,
-    resume: `${formId}-resume`,
     cover: `${formId}-cover`,
     consent: `${formId}-consent`,
   }
@@ -65,9 +43,7 @@ export default function JobApplicationForm({ job }) {
   const locationRef = useRef(null)
   const experienceRef = useRef(null)
   const linkedinRef = useRef(null)
-  const resumeRef = useRef(null)
   const consentRef = useRef(null)
-  const fileInputRef = useRef(null)
   const successRef = useRef(null)
 
   const [form, setForm] = useState({
@@ -80,7 +56,7 @@ export default function JobApplicationForm({ job }) {
     coverNote: '',
     consent: false,
   })
-  const [resumeFile, setResumeFile] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [errors, setErrors] = useState({})
   const [submittedNotice, setSubmittedNotice] = useState(false)
 
@@ -97,52 +73,6 @@ export default function JobApplicationForm({ job }) {
       if (!prev[field]) return prev
       const next = { ...prev }
       delete next[field]
-      return next
-    })
-  }
-
-  const onResumeChange = (e) => {
-    const file = e.target.files?.[0] || null
-    setErrors((prev) => {
-      const next = { ...prev }
-      delete next.resume
-      return next
-    })
-
-    if (!file) {
-      setResumeFile(null)
-      return
-    }
-
-    if (!isAllowedResume(file)) {
-      setResumeFile(null)
-      e.target.value = ''
-      setErrors((prev) => ({
-        ...prev,
-        resume: 'Please select a PDF, DOC, or DOCX file.',
-      }))
-      return
-    }
-
-    if (file.size > MAX_RESUME_BYTES) {
-      setResumeFile(null)
-      e.target.value = ''
-      setErrors((prev) => ({
-        ...prev,
-        resume: 'Resume must be 5 MB or smaller.',
-      }))
-      return
-    }
-
-    setResumeFile(file)
-  }
-
-  const clearResume = () => {
-    setResumeFile(null)
-    if (fileInputRef.current) fileInputRef.current.value = ''
-    setErrors((prev) => {
-      const next = { ...prev }
-      delete next.resume
       return next
     })
   }
@@ -169,13 +99,6 @@ export default function JobApplicationForm({ job }) {
     } else if (!/^https:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/[a-z0-9_-]+\/?(?:\?[^\s]*)?$/i.test(form.linkedinUrl.trim())) {
       next.linkedinUrl = 'Enter a valid LinkedIn profile URL'
     }
-    if (!resumeFile) {
-      next.resume = 'Please select a resume file'
-    } else if (!isAllowedResume(resumeFile)) {
-      next.resume = 'Please select a PDF, DOC, or DOCX file.'
-    } else if (resumeFile.size > MAX_RESUME_BYTES) {
-      next.resume = 'Resume must be 5 MB or smaller.'
-    }
     if (!form.consent) {
       next.consent = 'Consent is required to submit your application'
     }
@@ -190,7 +113,6 @@ export default function JobApplicationForm({ job }) {
       ['currentLocation', locationRef],
       ['yearsOfExperience', experienceRef],
       ['linkedinUrl', linkedinRef],
-      ['resume', resumeRef],
       ['consent', consentRef],
     ]
     for (const [key, ref] of order) {
@@ -203,30 +125,46 @@ export default function JobApplicationForm({ job }) {
 
   const onSubmit = async (e) => {
     e.preventDefault()
+
+    if (isSubmitting) return
+
     const next = validate()
     setErrors(next)
+
     if (Object.keys(next).length) {
       focusFirstError(next)
       return
     }
 
-    // Frontend-only: call stub that does not transmit data.
-    await submitJobApplication({
-      jobId: job.id,
-      jobSlug: job.slug,
-      jobTitle: job.title,
-      fullName: form.fullName.trim(),
-      email: form.email.trim(),
-      mobile: form.mobile.trim(),
-      currentLocation: form.currentLocation.trim(),
-      yearsOfExperience: form.yearsOfExperience,
-      linkedinUrl: form.linkedinUrl.trim(),
-      resumeFile,
-      coverNote: form.coverNote.trim() || undefined,
-      consent: form.consent,
-    })
+    setIsSubmitting(true)
 
-    setSubmittedNotice(true)
+    try {
+      await submitJobApplication({
+        jobId: job.id,
+        jobSlug: job.slug,
+        jobTitle: job.title,
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        mobile: form.mobile.trim(),
+        currentLocation: form.currentLocation.trim(),
+        yearsOfExperience: form.yearsOfExperience,
+        linkedinUrl: form.linkedinUrl.trim(),
+        coverNote: form.coverNote.trim(),
+        consent: form.consent,
+      })
+
+      setSubmittedNotice(true)
+    } catch (error) {
+      const nextErrors = {
+        ...error.errors,
+        form: error.message || 'Unable to submit your application. Please try again.',
+      }
+
+      setErrors(nextErrors)
+      focusFirstError(nextErrors)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const mailtoHref = `mailto:hr@sbainfo.in?subject=${encodeURIComponent(
@@ -417,54 +355,19 @@ export default function JobApplicationForm({ job }) {
         ) : null}
       </div>
 
-      <div>
-        <label htmlFor={ids.resume} className={labelClass}>
-          Resume <span className="text-primary-red">*</span>
-        </label>
-        <p id={`${ids.resume}-hint`} className="mt-1 font-body text-xs text-white/45">
-          Accepted formats: PDF, DOC, DOCX. Maximum file size: 5 MB.
+      <div className="rounded-md border border-white/20 bg-black p-4">
+        <p className={labelClass}>Resume Submission</p>
+        <p className="mt-2 font-body text-sm leading-relaxed text-white/70">
+          After submitting this form, please email your resume to{' '}
+          <a
+            href={mailtoHref}
+            className="font-semibold text-primary-red underline"
+          >
+            hr@sbainfo.in
+          </a>
+          {' '}with the job title in the subject line.
+          Resume files are not uploaded through this website.
         </p>
-        <input
-          ref={(el) => {
-            fileInputRef.current = el
-            resumeRef.current = el
-          }}
-          id={ids.resume}
-          name="resume"
-          type="file"
-          accept={ACCEPT_ATTR}
-          onChange={onResumeChange}
-          className="mt-2 block w-full font-body text-sm text-white file:mr-3 file:rounded-md file:border-0 file:bg-primary-red file:px-3 file:py-2.5 max-lg:file:min-h-[44px] file:font-heading file:text-sm file:font-bold file:tracking-wide file:text-white file:uppercase file:transition-all file:hover:brightness-110 file:active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
-          aria-invalid={Boolean(errors.resume)}
-          aria-describedby={
-            errors.resume ? `${ids.resume}-hint ${ids.resume}-error` : `${ids.resume}-hint`
-          }
-        />
-        {resumeFile ? (
-          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-md border border-white/15 px-3 py-2">
-            <FileText className="h-4 w-4 shrink-0 text-primary-red" aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-body text-sm text-white">{resumeFile.name}</p>
-              <p className="font-body text-xs text-white/55">
-                {getExtension(resumeFile.name).replace('.', '').toUpperCase()} ·{' '}
-                {formatFileSize(resumeFile.size)}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={clearResume}
-              className="inline-flex max-lg:min-h-[44px] max-lg:min-w-[44px] items-center gap-1 font-heading text-xs font-bold text-white/70 hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
-            >
-              <X className="h-3.5 w-3.5" aria-hidden="true" />
-              Remove
-            </button>
-          </div>
-        ) : null}
-        {errors.resume ? (
-          <p id={`${ids.resume}-error`} className="mt-1 text-xs text-primary-red" role="alert">
-            {errors.resume}
-          </p>
-        ) : null}
       </div>
 
       <div>
@@ -480,7 +383,14 @@ export default function JobApplicationForm({ job }) {
           value={form.coverNote}
           onChange={onChange('coverNote')}
           className={fieldClass}
+          aria-invalid={Boolean(errors.coverNote)}
+          aria-describedby={errors.coverNote ? ids.cover + '-error' : undefined}
         />
+        {errors.coverNote ? (
+          <p id={ids.cover + '-error'} className="mt-1 text-xs text-primary-red" role="alert">
+            {errors.coverNote}
+          </p>
+        ) : null}
         <p className="mt-1 text-right font-body text-xs text-white/40">
           {form.coverNote.length}/1000
         </p>
@@ -501,7 +411,9 @@ export default function JobApplicationForm({ job }) {
           />
           <span>
             I agree that SBA Info Solutions may use my information to evaluate my application and
-            contact me regarding this role.{' '}
+            contact me regarding this role. My submitted information will be
+            retained in the website database for 90 days and is scheduled
+            for automatic deletion after that period.{' '}
             <span className="text-primary-red">*</span>
           </span>
         </label>
@@ -512,15 +424,23 @@ export default function JobApplicationForm({ job }) {
         ) : null}
       </div>
 
+      {errors.form ? (
+        <p className="font-body text-sm text-primary-red" role="alert">
+          {errors.form}
+        </p>
+      ) : null}
+
       <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
           className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          Submit Application
+          {isSubmitting ? 'Submitting...' : 'Submit Application'}
         </button>
         <p className="font-body text-sm text-white/55">
-          Or email{' '}
+          Email your resume to{' '}
           <a
             href={mailtoHref}
             className="relative inline-block max-lg:inline-flex max-lg:min-h-[44px] max-lg:items-center font-semibold text-primary-red transition-colors duration-200 hover:text-primary-red active:text-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"

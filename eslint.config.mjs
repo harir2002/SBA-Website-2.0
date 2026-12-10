@@ -5,10 +5,18 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**'],
+    ignores: [
+      'dist/**',
+      '**/node_modules/**',
+      'coverage/**',
+      'backend/data/**',
+      'backend/logs/**',
+      'backend/uploads/**',
+    ],
   },
   {
     files: ['**/*.{js,jsx,mjs}'],
+    ignores: ['backend/**'],
 
     languageOptions: {
       ecmaVersion: 'latest',
@@ -50,13 +58,28 @@ export default [
     },
   },
   {
-    files: ['**/*.test.{js,jsx}', 'src/test/setup.js'],
+    files: ['src/**/*.test.{js,jsx}', 'src/test/setup.js'],
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
         ...globals.vitest,
       },
+    },
+  },
+  {
+    files: ['backend/**/*.js'],
+
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'commonjs',
+      globals: {
+        ...globals.node,
+      },
+    },
+
+    rules: {
+      ...js.configs.recommended.rules,
     },
   },
 ]

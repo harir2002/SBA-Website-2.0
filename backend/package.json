@@ -2,9 +2,9 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node tests/retention.test.js && node tests/sessionStore.test.js && node tests/adminAuth.test.js && node tests/adminData.test.js && node tests/adminAccount.test.js",
     "start": "node server.js"
   },
   "keywords": [],

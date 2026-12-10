@@ -1482,3 +1482,18 @@ transition: none;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+
+/* Admin portal browser autofill styling */
+input[data-admin-input="true"]:-webkit-autofill,
+input[data-admin-input="true"]:-webkit-autofill:hover,
+input[data-admin-input="true"]:-webkit-autofill:focus,
+input[data-admin-input="true"]:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+  box-shadow: 0 0 0 1000px #000 inset !important;
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff;
+}
+
+input[data-admin-input="true"] {
+  color-scheme: dark;
+}

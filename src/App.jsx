@@ -15,6 +15,7 @@ const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage'))
 const InsightDetailPage = lazy(() => import('./pages/InsightDetailPage'))
 const SearchPage = lazy(() => import('./pages/SearchPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const AdminPage = lazy(() => import('./pages/AdminPage'))
 
 function RouteFallback() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/industries/:slug" element={<IndustryPage />} />
           <Route path="/solutions" element={<SolutionsOverviewPage />} />
           <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

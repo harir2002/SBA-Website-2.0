@@ -7,6 +7,8 @@ This document provides a comprehensive overview of the testing activities perfor
 
 The website was tested through automated and manual testing methods using React Testing Library, Vitest, Google Chrome DevTools, and Google Lighthouse.
 
+
+> Historical testing record: The original frontend assessment was conducted on 2 December 2026, followed by SEO, AEO and GEO testing on 5 December 2026. Earlier results and limitations are retained for traceability. The latest backend integration and regression results appear in the section appended below.
 ---
 
 ## ✦ Testing Objectives
@@ -54,7 +56,7 @@ The website was tested through automated and manual testing methods using React 
 | Performance Testing | Completed |
 | Regression Testing | Completed |
 | Smoke Testing | Completed |
-| Backend Testing | Pending Integration |
+| Backend Testing | Pending during original frontend assessment; subsequently tested locally |
 
 ---
 
@@ -906,3 +908,332 @@ All planned local optimization validation checks passed. Live crawler accessibil
 ## ✦ License
 
 © 2026 SBA Info Solutions. All rights reserved.
+
+
+---
+
+## Backend Integration and Final Regression Testing
+
+**Report date:** 10 December 2026
+
+**Environment:** Local development and production frontend build.
+
+### 1. Testing Objectives
+
+- Verify SQLite3 database connectivity and persistence.
+- Verify contact and job application API validation.
+- Confirm successful submission only after backend confirmation.
+- Verify error handling and retry behaviour.
+- Verify automatic 90-day data retention.
+- Verify administrator authentication and protected data access.
+- Verify administrator credential management and session invalidation.
+- Ensure existing frontend functionality remains operational.
+
+### 2. Testing Environment
+
+| Component | Technology |
+|---|---|
+| Runtime | Node.js v26.13.1 |
+| Package Manager | npm 11.20.0 |
+| Backend | Express 5 |
+| Database | SQLite3 6.0.1 |
+| Authentication | Express Session |
+| Password Hashing | scrypt |
+| Frontend Testing | Vitest and React Testing Library |
+| Backend Testing | Node.js standalone test scripts |
+| Code Quality | ESLint |
+| Build Tool | Vite 8.4.0 |
+| Operating System | Windows |
+
+### 3. Contact and Job Application Integration
+
+| Test Scenario | Result |
+|---|---|
+| Contact page submission | Passed |
+| Contact enquiry database persistence | Passed |
+| Contact backend unavailable handling | Passed |
+| Contact retry after backend restart | Passed |
+| Footer contact submission | Passed |
+| Footer enquiry database persistence | Passed |
+| Footer API failure handling - automated mock | Passed |
+| Job application submission | Passed |
+| Job application database persistence | Passed |
+| Job application invalid input rejection | Passed |
+| Job application consent validation | Passed |
+| Job application backend unavailable handling | Passed |
+| Job application retry | Passed |
+| Separate Home contact form | Not applicable |
+| Resume file upload and storage | Not applicable to text-only application scope |
+
+The integrated forms display success after receiving a successful backend response. Failed submissions retain entered information for retry.
+
+### 4. Data Retention Testing
+
+| Test Scenario | Result |
+|---|---|
+| Expired contact record deletion | Passed |
+| Active contact record preservation | Passed |
+| Expired application record deletion | Passed |
+| Active application record preservation | Passed |
+
+**Overall result: 4/4 passed.**
+
+Database timestamps were inspected to verify the 90-day expiry interval.
+
+Expired records were also confirmed to be excluded from administrator data queries.
+
+### 5. Administrator Session Store Testing
+
+| Test Scenario | Result |
+|---|---|
+| Session creation | Passed |
+| Session retrieval | Passed |
+| Session renewal | Passed |
+| Expired session rejection | Passed |
+| Expired session deletion | Passed |
+| Session destruction | Passed |
+
+**Overall result: 6/6 passed.**
+
+### 6. Administrator Authentication Testing
+
+| Test Scenario | Result |
+|---|---|
+| Administrator login | Passed |
+| HttpOnly cookie verification | Passed |
+| SameSite Strict cookie verification | Passed |
+| Administrator cookie path verification | Passed |
+| Authenticated identity retrieval | Passed |
+| Password hash not exposed | Passed |
+| Invalid CSRF token rejection | Passed |
+| Administrator logout | Passed |
+| Access rejection after logout | Passed |
+
+**Overall result: 9/9 passed.**
+
+Additional local checks verified login rate limiting and rejection of unauthenticated administrator data requests.
+
+### 7. Administrator Data Access Testing
+
+| Verification | Result |
+|---|---|
+| Administrator authentication | Passed |
+| Contact enquiry retrieval | Passed |
+| Contact source filtering | Passed |
+| Invalid source rejection | Passed |
+| Job application retrieval | Passed |
+| Expired record exclusion | Passed |
+| Dashboard statistics | Passed |
+| Retention period verification | Passed |
+
+**Overall automated result: 11/11 checks passed.**
+
+The administrator dashboard was also verified visually using browser-based test records.
+
+### 8. Administrator Account Security Testing
+
+| Verification | Result |
+|---|---|
+| Credential verification | Passed |
+| Invalid CSRF rejection | Passed |
+| Incorrect current password rejection | Passed |
+| Username-only change | Passed |
+| Login with updated username | Passed |
+| Previous session invalidation | Passed |
+| Username restoration without reviving old sessions | Passed |
+| Fresh authenticated session verification | Passed |
+
+**Overall automated result: 11/11 checks passed.**
+
+Manual testing additionally verified password changes, authorized command-line password reset, multiple administrator accounts and the Forgot Password guidance interface.
+
+### 9. Final Frontend Regression Testing
+
+Command:
+
+```cmd
+npm run test -- --run
+```
+
+| Metric | Result |
+|---|---|
+| Test files | 15 |
+| Test files passed | 15 |
+| Total tests | 24 |
+| Passed | 24 |
+| Failed | 0 |
+| Execution time | 23.14 seconds |
+| Pass percentage | 100% |
+
+The frontend test runner was restricted to src/test to prevent standalone backend scripts from being incorrectly executed by Vitest.
+
+ContactSection tests were updated to cover asynchronous submission success and failure.
+
+### 10. Final Backend Regression Testing
+
+Run the backend server in a separate terminal using a dedicated local test database without real customer or applicant information.
+
+From the backend directory:
+
+```cmd
+node tests/retention.test.js
+node tests/sessionStore.test.js
+node tests/adminAuth.test.js
+node tests/adminData.test.js
+node tests/adminAccount.test.js
+```
+
+Administrator authentication tests may request valid local test administrator credentials interactively.
+
+| Test Script | Passed | Failed |
+|---|---:|---:|
+| retention.test.js | 4 | 0 |
+| sessionStore.test.js | 6 | 0 |
+| adminAuth.test.js | 9 | 0 |
+| adminData.test.js | 11 | 0 |
+| adminAccount.test.js | 11 | 0 |
+| Total | 41 | 0 |
+
+### 11. Combined Regression Summary
+
+| Category | Passed | Failed |
+|---|---:|---:|
+| Frontend automated tests | 24 | 0 |
+| Backend automated checks | 41 | 0 |
+| Total | 65 | 0 |
+
+All 65 recorded automated checks passed in the final local regression execution.
+
+### 12. ESLint Verification
+
+Command:
+
+```cmd
+npm run lint
+```
+
+| Metric | Result |
+|---|---|
+| Errors | 0 |
+| Warnings | 0 |
+| Status | Passed |
+
+The ESLint configuration was updated to recognize Node.js CommonJS globals in backend source files.
+
+### 13. Final Production Frontend Build
+
+Command:
+
+```cmd
+npm run build
+```
+
+| Metric | Result |
+|---|---|
+| Build tool | Vite 8.4.0 |
+| Modules transformed | 2,215 |
+| Build duration | 4.10 seconds |
+| Output directory | dist |
+| Administrator page JS bundle | 25.91 kB |
+| Administrator page gzipped bundle | 6.83 kB |
+| Build errors | 0 |
+| Build status | Passed |
+
+A successful frontend build does not confirm production backend deployment.
+
+### 14. Issues Identified and Resolved
+
+| Issue | Resolution | Status |
+|---|---|---|
+| Frontend-only contact confirmation | Integrated contact API and database persistence | Resolved for integrated forms |
+| Frontend-only job application confirmation | Integrated job application API | Resolved |
+| Missing backend persistence | Implemented SQLite3 database | Resolved locally |
+| Missing automatic retention | Implemented expiry timestamps and cleanup | Resolved locally |
+| Missing administrator access | Implemented protected dashboard | Resolved locally |
+| Previous sessions after credential changes | Implemented credential version validation and rehashing | Resolved locally |
+| Browser autofill styling | Added scoped dark-theme autofill styling | Resolved visually |
+| Backend ESLint global errors | Configured CommonJS and Node.js globals | Resolved |
+| Backend scripts discovered by Vitest | Restricted frontend test discovery | Resolved |
+| Outdated contact component tests | Updated asynchronous API mocks | Resolved |
+
+### 15. Test Data and Temporary File Cleanup
+
+| Verification | Result |
+|---|---|
+| Remaining test contact records | 0 |
+| Remaining test job applications | 0 |
+| Temporary manual test administrator | Removed |
+| Authorized administrator account | Preserved |
+| Temporary development scripts | Removed |
+| Temporary backup files | Removed |
+
+### 16. Evidence References
+
+| Evidence | Description |
+|---|---|
+| 99 | Administrator account security automated testing |
+| 100 | Admin autofill correction build |
+| 101 | Admin autofill visual verification |
+| 102 | Initial ESLint failure |
+| 103 | ESLint correction and successful retest |
+| 104 | Initial regression test failure |
+| 105 | Final frontend regression tests |
+| 106 | Backend retention tests |
+| 107 | Backend session store tests |
+| 108 | Administrator authentication tests |
+| 109 | Administrator data access tests |
+| 110 | Administrator account security tests |
+| 111 | Test database inspection |
+| 112 | Test database cleanup |
+| 113 | Temporary file cleanup |
+| 114 | Final ESLint verification |
+| 115 | Final production frontend build |
+
+### 17. Outstanding Verification and Limitations
+
+- Production deployment and live smoke testing remain pending.
+- Production HTTPS, reverse proxy and secure cookie behaviour require verification.
+- Persistent database storage, backup retention and restoration require verification.
+- Production monitoring, logging and rollback procedures remain pending.
+- Server-side validation against the actual job catalogue remains outstanding.
+- Duplicate submission prevention has not been implemented.
+- Footer backend-unavailable behaviour was verified using an automated mock; a dedicated browser failure test remains pending.
+- Administrator mobile and tablet interaction testing requires further verification.
+- Automatic dashboard refresh for newly expired records is not implemented.
+- The separate Join Talent Pool form is outside the current integration scope.
+- Resume email delivery and mailbox retention are not managed by the backend.
+- Approved privacy and cookie policies remain outstanding.
+- Clean installation compatibility with the tar dependency override requires verification.
+- A comprehensive production security and load test has not been completed.
+
+### 18. Updated Testing Checklist
+
+- [x] Backend integration testing
+- [x] API testing
+- [x] SQLite3 database testing
+- [x] Contact form submission testing
+- [x] Footer form submission testing
+- [x] Individual job application submission testing
+- [x] 90-day retention testing
+- [x] Administrator authentication testing
+- [x] Administrator session testing
+- [x] Administrator data access testing
+- [x] Administrator credential management testing
+- [x] Final frontend regression testing
+- [x] Final backend regression testing
+- [x] ESLint verification
+- [x] Production frontend build verification
+- [x] Test data cleanup
+- [x] Temporary file cleanup
+- [ ] Production deployment verification
+- [ ] Live production smoke testing
+- [ ] Production backup retention verification
+- [ ] Comprehensive production security testing
+
+### 19. Final Testing Conclusion
+
+The SBA Website 2.0 contact enquiry, footer enquiry, individual job application, SQLite3 data retention and administrator portal implementations were successfully tested in the local environment.
+
+The final regression execution recorded 24 passing frontend tests and 41 passing backend checks. ESLint completed without errors or warnings, and the production frontend build completed successfully.
+
+Local implementation and regression verification are complete for the tested scope. Production readiness remains subject to deployment, security configuration and outstanding live-environment verification.

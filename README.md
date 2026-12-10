@@ -3,7 +3,7 @@
 
 > **Engineering the modern, secure, and intelligent enterprise.**
 
-A modern, responsive enterprise website for **SBA Info Solutions**, built with React 19, Vite 8, and Tailwind CSS v4.. The website features an animated video hero, interactive visualizations, enterprise solutions, industry-specific pages, insights, case studies, career opportunities, and contact interfaces — all following SBA's **red / white / black** brand identity.
+A modern, responsive enterprise website for **SBA Info Solutions**, built with React 19, Vite 8, and Tailwind CSS v4. The website features an animated video hero, interactive visualizations, enterprise solutions, industry-specific pages, insights, case studies, career opportunities, and contact interfaces — all following SBA's **red / white / black** brand identity.
 
 ---
 
@@ -20,6 +20,13 @@ npm run dev   →   http://localhost:5173
 | Layer | Technology |
 |---|---|
 | Framework | React 19 |
+| Backend Runtime | Node.js |
+| Backend Framework | Express 5 |
+| Database | SQLite3 |
+| Authentication | Express Session and SQLite Session Store |
+| Password Security | Salted scrypt Password Hashing |
+| API Security | Helmet, CORS, Rate Limiting and CSRF Protection |
+| Code Quality | ESLint |
 | Build Tool | Vite 8 |
 | Styling | Tailwind CSS v4 (CSS-first config) |
 | Animations | Framer Motion 13 |
@@ -258,7 +265,7 @@ Each industry page includes industry challenges, solution areas, operational pil
 ### Careers
 
 - Career opportunities and individual job descriptions.
-- Job application interface with resume selection.
+- Job application interface with SQLite3 database integration and separate resume submission by email.
 - Life at SBA image carousel.
 - Talent pool and career-related calls-to-action.
 
@@ -272,12 +279,12 @@ Each industry page includes industry challenges, solution areas, operational pil
 
 ### Contact and Search
 
-- Contact enquiry interface with frontend validation.
+- Contact enquiry interface with frontend and backend validation and SQLite3 database storage.
 - Animated contact process visualization.
 - Website search functionality.
 - Search result navigation.
 
-Backend-dependent enquiry and job application processing require further integration and verification.
+Contact and footer enquiries and individual job applications are integrated with the SQLite3 backend and verified locally. Production deployment and live verification remain pending.
 
 ### Fully Responsive
 
@@ -314,6 +321,7 @@ Backend-dependent enquiry and job application processing require further integra
 | Case Studies | `/case-studies` |
 | Contact | `/contact` |
 | Search | `/search` |
+| Administrator Portal | `/admin` |
 
 Individual job, insight, and case study detail pages are also supported.
 
@@ -463,6 +471,7 @@ http://localhost:4173
 | `npm run dev` | Start Vite development server at localhost:5173 |
 | `npm run build` | Generate production build in `/dist` |
 | `npm run preview` | Preview production build locally |
+| `npm run lint` | Validate frontend and backend source code |
 | `npm run test` | Start automated test runner |
 | `npm run test -- --run` | Execute automated tests once |
 | `npm run sitemap -- https://www.sbainfo.in` | Generate the production XML sitemap |
@@ -473,7 +482,7 @@ Vite automatically selects another available port if the default port is occupie
 
 ## ✦ Testing
 
-The website was evaluated through automated and manual frontend testing.
+The following frontend testing results represent the historical frontend baseline. Refer to the latest backend integration and regression testing section for current results.
 
 - Unit Testing.
 - Component Testing.
@@ -530,3 +539,277 @@ For detailed testing procedures, results, performance metrics, and identified is
 ## ✦ License
 
 © 2026 SBA Info Solutions. All rights reserved.
+
+
+---
+
+## Backend and Administrator Portal
+
+**Last updated:** 10 December 2026
+
+### Backend Overview
+
+The website includes a Node.js and Express backend using SQLite3 for contact enquiries, individual job applications and administrator authentication.
+
+- Contact page and footer enquiry submissions.
+- Individual job application submissions.
+- Frontend and server-side input validation.
+- Database-backed submission confirmation.
+- Error handling when the backend is unavailable.
+- Automatic 90-day retention management.
+- Protected administrator dashboard.
+- Administrator username and password management.
+- Authorized command-line password reset.
+- Multiple administrator accounts through authorized command-line account creation.
+
+### Backend Project Structure
+
+```text
+backend/
+  config/
+    database.js
+    session.js
+  middleware/
+    requireAdmin.js
+  routes/
+    contactRoutes.js
+    jobRoutes.js
+    adminRoutes.js
+  services/
+    passwordService.js
+    retentionService.js
+    sessionStore.js
+  scripts/
+    createAdmin.js
+    resetAdminPassword.js
+  tests/
+    retention.test.js
+    sessionStore.test.js
+    adminAuth.test.js
+    adminData.test.js
+    adminAccount.test.js
+  data/
+    sba.db
+  .env
+  .env.example
+  package.json
+  package-lock.json
+  server.js
+
+src/
+  components/
+    admin/
+      AdminLogin.jsx
+      AdminHeader.jsx
+      AdminDashboard.jsx
+      AdminAccountSettings.jsx
+  pages/
+    AdminPage.jsx
+  services/
+    api.js
+    adminApi.js
+    submitJobApplication.js
+```
+
+The database and actual environment configuration are generated locally and excluded from Git.
+
+### Local Installation
+
+The combined frontend and backend were tested using Node.js v26.13.1 and npm 11.20.0. A supported production Node.js version and SQLite3 native dependency compatibility must be verified before deployment.
+
+From the project root:
+
+```cmd
+npm install --legacy-peer-deps
+cd backend
+npm ci
+```
+
+Create the local environment configuration:
+
+```cmd
+copy .env.example .env
+```
+
+For a new installation, generate a cryptographically random session secret:
+
+```cmd
+node -e "console.log(require('node:crypto').randomBytes(64).toString('hex'))"
+```
+
+Replace the placeholder SESSION_SECRET in backend/.env with the generated value. Do not overwrite an existing configured environment file or commit the generated secret.
+
+Create an authorized administrator account:
+
+```cmd
+node scripts/createAdmin.js
+```
+
+Enter the requested username and password interactively. Passwords are not stored in plaintext.
+
+### Running the Application
+
+Terminal 1 - Backend, from the project root:
+
+```cmd
+cd backend
+npm start
+```
+
+Backend URL: http://127.0.0.1:5000
+
+Terminal 2 - Frontend, from the project root:
+
+```cmd
+npm run dev
+```
+
+Frontend URL: http://localhost:5173
+
+Administrator portal: http://localhost:5173/admin
+
+Backend health check: http://localhost:5173/api/health
+
+Vite proxies API requests to the backend during local development and production preview. The backend must remain running for database-dependent functionality.
+
+### Database Tables
+
+| Table | Purpose |
+|---|---|
+| contact_enquiries | Contact and footer enquiry records |
+| job_applications | Individual job application details |
+| admins | Administrator identities and password hashes |
+| admin_sessions | SQLite-backed administrator sessions |
+
+The SQLite database is initialized automatically when the backend starts.
+
+### Data Retention
+
+Contact enquiries and job applications receive a creation timestamp and an expiry timestamp 90 days later.
+
+- Expired records are excluded from administrator data queries.
+- Expired records are deleted during startup and periodic cleanup.
+- SQLite secure_delete is enabled.
+- Retention behaviour has been verified locally.
+- Administrator accounts are not subject to the enquiry and application retention period.
+- Production backups, logs and separately emailed resumes require their own approved retention controls.
+
+The backend must be operational for scheduled physical deletion to occur.
+
+### Job Application Processing
+
+Individual job applications store basic applicant information, job details, LinkedIn profile, optional cover note and consent.
+
+Resume files are not uploaded to or stored in SQLite3. Applicants are instructed to email their resumes separately to hr@sbainfo.in with the relevant job title.
+
+Automatic email delivery and resume mailbox retention are not implemented by this backend.
+
+### API Endpoints
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | /api/health | Public |
+| POST | /api/contact | Public |
+| POST | /api/jobs/apply | Public |
+| POST | /api/admin/login | Public authentication endpoint |
+| GET | /api/admin/me | Authenticated |
+| GET | /api/admin/stats | Authenticated |
+| GET | /api/admin/contacts | Authenticated |
+| GET | /api/admin/applications | Authenticated |
+| POST | /api/admin/account | Authenticated and CSRF protected |
+| POST | /api/admin/logout | Authenticated and CSRF protected |
+
+### Administrator Portal
+
+The administrator portal follows the SBA red, white and black brand identity.
+
+Authorized administrators can:
+
+- Sign in and sign out.
+- View contact enquiries and individual job applications.
+- Filter enquiries by submission source.
+- Expand records to view submitted details.
+- View database statistics and the retention period.
+- Refresh dashboard information.
+- Change their username or password after verifying existing credentials.
+
+Account settings are accessible from the administrator login interface.
+
+The Forgot Password interface directs administrators to authorized SBA IT or server personnel. Public registration and automated email-based password recovery are not implemented.
+
+Authorized password reset, from the backend directory:
+
+```cmd
+node scripts/resetAdminPassword.js
+```
+
+Credential changes invalidate previous authenticated sessions.
+
+### Security Controls
+
+- Salted scrypt password hashing.
+- SQLite-backed administrator sessions.
+- HttpOnly and SameSite Strict session cookies.
+- Secure cookies when configured for production.
+- CSRF protection for sensitive authenticated operations.
+- Session invalidation following credential changes.
+- Login and account-change rate limiting.
+- Parameterized SQL queries.
+- Restricted CORS origins.
+- Helmet security middleware.
+- Generic server error responses.
+- Protected administrator data endpoints.
+- No-store API cache directives.
+- Environment secrets and database files excluded from Git.
+
+These controls have been tested locally and do not constitute a complete production security audit.
+
+### Latest Regression Results
+
+| Verification | Result |
+|---|---|
+| Frontend test files | 15/15 passed |
+| Frontend automated tests | 24/24 passed |
+| Backend retention checks | 4/4 passed |
+| Backend session store checks | 6/6 passed |
+| Administrator authentication checks | 9/9 passed |
+| Administrator data access checks | 11/11 passed |
+| Administrator account security checks | 11/11 passed |
+| Total backend checks | 41/41 passed |
+| Combined automated checks | 65/65 passed |
+| ESLint | 0 errors and 0 warnings |
+| Frontend production build | Successful |
+| Modules transformed | 2,215 |
+| Build duration | 4.10 seconds |
+| Administrator page JS bundle | 25.91 kB |
+| Administrator page gzipped bundle | 6.83 kB |
+| Temporary test data cleanup | Completed |
+| Temporary development file cleanup | Completed |
+
+See testing.md for detailed regression results and limitations.
+
+### Production Deployment Requirements
+
+The local implementation has been completed and tested. Production deployment remains pending.
+
+Before public deployment:
+
+- Configure HTTPS and the production reverse proxy.
+- Route /api requests to the Express backend.
+- Configure SPA route fallback, including /admin.
+- Configure production environment variables and trusted proxy handling.
+- Use persistent, access-restricted SQLite database storage.
+- Configure backend process supervision and restart behaviour.
+- Verify production session cookies and authentication.
+- Verify automatic deletion, backup retention and restore procedures.
+- Configure monitoring, logging and migration rollback procedures.
+- Verify server-side job catalogue validation.
+- Review duplicate submission prevention.
+- Complete approved privacy and cookie policies.
+- Verify admin mobile responsiveness and accessibility.
+- Perform live submission and administrator smoke tests.
+- Verify clean dependency installation and native SQLite3 compatibility, including the tar dependency override.
+
+The separate Join Talent Pool interface is outside the current backend integration scope. A separate Home contact form is not rendered; the Home page uses the shared footer contact form.
+
+Administrator records already displayed in the browser are refreshed manually; automatic dashboard expiry refresh remains an improvement opportunity.

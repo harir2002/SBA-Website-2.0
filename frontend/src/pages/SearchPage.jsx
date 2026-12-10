@@ -2,17 +2,60 @@
  * SearchPage — local content search via ?q=
  */
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import usePageMeta from '../hooks/usePageMeta'
 import { searchSite } from '../utils/siteSearch'
+import { getPublicJobs } from '../services/api'
 
 export default function SearchPage() {
   const [params] = useSearchParams()
   const q = params.get('q') || ''
-  const results = useMemo(() => searchSite(q), [q])
+  const [jobResult, setJobResult] = useState(null)
+  const [retry, setRetry] = useState(0)
+
+  const current = jobResult?.query === q && jobResult?.retry === retry
+    ? jobResult
+    : null
+
+  const loading = Boolean(q.trim()) && !current
+  const jobError = current?.error || ''
+
+  const results = useMemo(
+    () => searchSite(q, current?.jobs || []),
+    [q, current],
+  )
+
+  useEffect(() => {
+    if (!q.trim()) return
+
+    let active = true
+    const controller = new AbortController()
+
+    getPublicJobs({ signal: controller.signal })
+      .then((data) => {
+        if (active) {
+          setJobResult({ query: q, retry, jobs: data.jobs })
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setJobResult({
+            query: q,
+            retry,
+            jobs: [],
+            error: err.message,
+          })
+        }
+      })
+
+    return () => {
+      active = false
+      controller.abort()
+    }
+  }, [q, retry])
 
 usePageMeta({
   title: q ? `Search: ${q} | SBA Info Solutions` : 'Search | SBA Info Solutions',
@@ -38,7 +81,29 @@ usePageMeta({
           </p>
         )}
 
-        {q && results.length === 0 ? (
+        {loading ? (
+          <p className="mt-6 text-white/70" role="status">
+            Checking current vacancies...
+          </p>
+        ) : null}
+
+        {jobError ? (
+          <div className="mt-6 border border-primary-red/40 p-4">
+            <p role="alert">
+              Career search is temporarily unavailable.
+              Other website results remain available.
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetry((value) => value + 1)}
+              className="mt-3 min-h-11 rounded-md bg-primary-red px-5 py-2 font-bold text-white"
+            >
+              Try Again
+            </button>
+          </div>
+        ) : null}
+
+        {q && !loading && !jobError && results.length === 0 ? (
           <p className="mt-10 font-body text-base text-white/55" role="status">
             No results found for “{q}”.
           </p>

@@ -60,13 +60,34 @@ const industryPages = [
 ]
 
 // Job detail pages
-const careerPages = [
-  '/careers/technical-support-engineer-security-av',
-  '/careers/technical-support-engineer-data-center',
-  '/careers/technical-support-engineer-desktop-support',
-  '/careers/accounts-assistant',
-  '/careers/software-engineer-intern',
-]
+const jobsApi = process.env.SBA_JOBS_API_URL ||
+  'http://127.0.0.1:5000/api/jobs'
+
+let careerPages
+
+try {
+  const response = await fetch(jobsApi, {
+    signal: AbortSignal.timeout(10000),
+  })
+
+  const data = await response.json()
+
+  if (!response.ok || data.success !== true || !Array.isArray(data.jobs)) {
+    throw new Error('Invalid jobs API response')
+  }
+
+  careerPages = data.jobs.map((job) => {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(job.slug)) {
+      throw new Error('Invalid vacancy slug')
+    }
+
+    return `/careers/${job.slug}`
+  })
+} catch (error) {
+  console.error('Sitemap generation stopped:', error.message)
+  console.error('Existing sitemap has not been overwritten.')
+  process.exit(1)
+}
 
 // Insight and case study detail pages
 const insightPages = [

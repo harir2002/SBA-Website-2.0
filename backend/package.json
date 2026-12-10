@@ -4,8 +4,11 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "node tests/retention.test.js && node tests/sessionStore.test.js && node tests/adminAuth.test.js && node tests/adminData.test.js && node tests/adminAccount.test.js",
-    "start": "node server.js"
+    "test": "node tests/retention.test.js && node tests/sessionStore.test.js && node tests/adminAuth.test.js && node tests/adminData.test.js && node tests/adminAccount.test.js && node tests/adminDelete.test.js",
+    "start": "node server.js",
+    "jobs:sync": "node services/jobSyncService.js",
+    "test:jobs": "node tests/jobSync.test.js && node tests/jobPostsApi.test.js && node tests/jobApplicationValidation.test.js && node tests/jobConcurrency.test.js",
+    "lint": "node ../frontend/node_modules/eslint/bin/eslint.js ."
   },
   "keywords": [],
   "author": "",

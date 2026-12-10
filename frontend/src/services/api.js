@@ -41,3 +41,11 @@ export function submitContactEnquiry(formData) {
     body: JSON.stringify(formData),
   })
 }
+
+export function getPublicJobs(options = {}) {
+  return apiRequest('/jobs', options)
+}
+
+export function getPublicJob(slug, options = {}) {
+  return apiRequest(`/jobs/${encodeURIComponent(slug)}`, options)
+}

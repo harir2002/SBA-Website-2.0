@@ -1,7 +1,7 @@
 
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
-const { run } = require('../config/database');
+const { saveJobApplication } = require('../services/jobApplicationService');
 
 const router = express.Router();
 
@@ -115,34 +115,24 @@ router.post('/', jobLimiter, async (req, res, next) => {
       });
     }
 
-    await run(`
-      INSERT INTO job_applications (
-        job_id,
-        job_slug,
-        job_title,
-        full_name,
-        email,
-        mobile,
-        current_location,
-        years_of_experience,
-        linkedin_url,
-        cover_note,
-        consent
-      )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `, [
+    const saved = await saveJobApplication({
       jobId,
       jobSlug,
-      jobTitle,
       fullName,
       email,
       mobile,
       currentLocation,
       yearsOfExperience,
       linkedinUrl,
-      coverNote || null,
-      1
-    ]);
+      coverNote
+    });
+
+    if (!saved) {
+      return res.status(409).json({
+        success: false,
+        message: 'This vacancy is no longer available. Please check the current open roles.'
+      });
+    }
 
     return res.status(201).json({
       success: true,

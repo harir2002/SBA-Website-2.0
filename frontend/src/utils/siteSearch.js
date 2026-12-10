@@ -1,6 +1,6 @@
 import { getAllSolutions } from '../data/solutions'
 import { INDUSTRY_PAGES } from '../data/industriesContent'
-import { getOpenJobs } from '../data/careers/jobs'
+
 import { getPublishedInsights } from '../data/insights/content'
 
 function normalize(value) {
@@ -179,7 +179,7 @@ const STATIC_PAGES = [
   },
 ]
 
-export function searchSite(query) {
+export function searchSite(query, jobs = []) {
   const q = (query || '').trim()
   if (!q) return []
 
@@ -242,7 +242,7 @@ export function searchSite(query) {
     )
   })
 
-  getOpenJobs().forEach((job) => {
+  jobs.forEach((job) => {
     const text = haystack(
       job.title,
       job.slug,

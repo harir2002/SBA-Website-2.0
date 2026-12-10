@@ -41,3 +41,49 @@ export function updateAdminAccount(formData, csrfToken) {
     body: JSON.stringify(formData),
   })
 }
+
+export function deleteContactEnquiry(id, csrfToken) {
+  return apiRequest(`/admin/contacts/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: {
+      'X-CSRF-Token': csrfToken,
+    },
+  })
+}
+
+export function deleteJobApplication(id, csrfToken) {
+  return apiRequest(`/admin/applications/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: {
+      'X-CSRF-Token': csrfToken,
+    },
+  })
+}
+
+
+export function getAdminJobs() {
+  return apiRequest('/admin/jobs')
+}
+
+export function createAdminJob(formData, csrfToken) {
+  return apiRequest('/admin/jobs', {
+    method: 'POST',
+    headers: {
+      'X-CSRF-Token': csrfToken,
+    },
+    body: JSON.stringify(formData),
+  })
+}
+
+export function updateAdminJob(id, formData, csrfToken) {
+  return apiRequest(
+    `/admin/jobs/${encodeURIComponent(id)}`,
+    {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': csrfToken,
+      },
+      body: JSON.stringify(formData),
+    }
+  )
+}

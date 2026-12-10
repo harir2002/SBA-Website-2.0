@@ -2,19 +2,58 @@
  * JobDetailPage — /careers/:slug
  */
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import JobApplicationForm from '../components/careers/JobApplicationForm'
 import usePageMeta from '../hooks/usePageMeta'
-import { formatOpenings, getJobBySlug } from '../data/careers/jobs'
+import { formatOpenings } from '../data/careers/jobs'
+import { getPublicJob } from '../services/api'
 
 export default function JobDetailPage() {
   const { slug } = useParams()
   const location = useLocation()
-  const job = getJobBySlug(slug)
+  const [result, setResult] = useState(null)
+  const [retry, setRetry] = useState(0)
+
+  const current = result?.slug === slug && result?.retry === retry
+    ? result
+    : null
+
+  const job = current?.job || null
+  const loading = !current
+  const error = current?.error || ''
+  const notFound = current?.notFound === true
+
+  useEffect(() => {
+    let active = true
+    const controller = new AbortController()
+
+    getPublicJob(slug, { signal: controller.signal })
+      .then((data) => {
+        if (active) {
+          setResult({ slug, retry, job: data.job })
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setResult({
+            slug,
+            retry,
+            job: null,
+            notFound: err.status === 404,
+            error: err.message,
+          })
+        }
+      })
+
+    return () => {
+      active = false
+      controller.abort()
+    }
+  }, [slug, retry])
 
   usePageMeta({
     title: job
@@ -26,6 +65,8 @@ export default function JobDetailPage() {
   })
 
   useEffect(() => {
+    if (!job) return
+
     if (location.hash === '#apply') {
       requestAnimationFrame(() => {
         document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' })
@@ -33,10 +74,43 @@ export default function JobDetailPage() {
       return
     }
     window.scrollTo(0, 0)
-  }, [slug, location.hash])
+  }, [slug, location.hash, job])
 
-  if (!job) {
+  if (notFound) {
     return <Navigate to="/careers#open-roles" replace />
+  }
+
+  if (loading || error || !job) {
+    return (
+      <div className="relative min-h-screen bg-black text-white">
+        <Header />
+        <main className="page-hero mx-auto max-w-[800px] px-5 pb-16">
+          {loading ? (
+            <p role="status">Loading vacancy details...</p>
+          ) : (
+            <>
+              <p role="alert">
+                Unable to load vacancy details. {error}
+              </p>
+              <button
+                type="button"
+                onClick={() => setRetry((value) => value + 1)}
+                className="mt-5 min-h-11 rounded-md bg-primary-red px-5 py-2 font-bold text-white"
+              >
+                Try Again
+              </button>
+            </>
+          )}
+          <Link
+            to="/careers#open-roles"
+            className="mt-6 block text-primary-red hover:underline"
+          >
+            Back to open roles
+          </Link>
+        </main>
+        <Footer />
+      </div>
+    )
   }
 
   const metaItems = [
@@ -149,7 +223,7 @@ export default function JobDetailPage() {
             className="scroll-mt-28 border border-white/15 p-5 sm:p-8"
             aria-label="Application form"
           >
-            <JobApplicationForm job={job} />
+            <JobApplicationForm key={job.id} job={job} />
           </section>
         </div>
       </main>

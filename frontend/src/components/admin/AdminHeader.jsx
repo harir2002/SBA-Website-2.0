@@ -22,6 +22,7 @@ export default function AdminHeader({
     { id: 'overview', label: 'Overview' },
     { id: 'contacts', label: 'Contact Enquiries' },
     { id: 'applications', label: 'Job Applications' },
+    { id: 'hr-posts', label: 'HR Posts' },
 
   ]
 
@@ -62,7 +63,7 @@ export default function AdminHeader({
         {admin ? (
           <>
             <nav
-              className="hidden items-center gap-6 lg:flex"
+              className="hidden items-center gap-4 xl:flex"
               aria-label="Admin navigation"
             >
               {navigation.map((item) => (
@@ -98,7 +99,7 @@ export default function AdminHeader({
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
               aria-controls="admin-mobile-navigation"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-white transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red lg:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-white transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red xl:hidden"
             >
               {open ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -113,7 +114,7 @@ export default function AdminHeader({
       {admin && open && (
         <nav
           id="admin-mobile-navigation"
-          className="site-header__mobile max-h-[calc(100dvh-72px)] overflow-y-auto px-4 pb-6 pt-4 lg:hidden"
+          className="site-header__mobile max-h-[calc(100dvh-72px)] overflow-y-auto px-4 pb-6 pt-4 xl:hidden"
           aria-label="Mobile admin navigation"
         >
           <div className="flex flex-col gap-2">

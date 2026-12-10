@@ -2,6 +2,21 @@
 require('dotenv').config();
 
 const express = require('express');
+
+const {
+  publicRouter: jobPostsRouter
+} = require('./routes/jobPostsRoutes');
+
+const {
+  jobsDb,
+  initializeJobsDatabase
+} = require('./config/jobsDatabase');
+
+const {
+  synchronizeJobs,
+  startJobSourceWatcher,
+  stopJobSourceWatcher
+} = require('./services/autoJobSyncService');
 const cors = require('cors');
 const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
@@ -82,6 +97,7 @@ app.get('/api/health', (req, res) => {
 
 // Job application API
 app.use('/api/jobs/apply', jobRoutes);
+app.use('/api/jobs', jobPostsRouter);
 
 // Contact enquiry API
 app.use('/api/contact', contactRoutes);
@@ -122,6 +138,8 @@ app.use((err, req, res, next) => {
 
 async function startServer() {
   await initializeDatabase();
+  await initializeJobsDatabase();
+  await synchronizeJobs();
   await sessionStore.initialize();
   await startRetentionCleanup();
 
@@ -129,19 +147,29 @@ async function startServer() {
 
   const server = app.listen(PORT, HOST, () => {
     console.log(`SBA backend running at http://${HOST}:${PORT}`);
+
+    if (process.env.NODE_ENV !== 'production') {
+      try {
+        startJobSourceWatcher();
+      } catch (error) {
+        console.error(
+          'Unable to start job source watcher:',
+          error.message
+        );
+      }
+    }
   });
 
   server.on('error', () => {
     console.error('Backend server failed to start.');
-    stopRetentionCleanup();
-    db.close(() => process.exit(1));
+    void closeResources(1);
   });
 
   function shutdown() {
     stopRetentionCleanup();
 
     server.close(() => {
-      db.close(() => process.exit(0));
+      void closeResources(0);
     });
   }
 
@@ -149,8 +177,35 @@ async function startServer() {
   process.once('SIGTERM', shutdown);
 }
 
-startServer().catch(() => {
-  console.error('Backend initialization failed.');
+async function closeResources(exitCode) {
   stopRetentionCleanup();
-  db.close(() => process.exit(1));
+  await stopJobSourceWatcher();
+
+  function close(connection) {
+    return new Promise(resolve => {
+      connection.close(error => {
+        if (error) {
+          console.error('Database shutdown failed.');
+          exitCode = 1;
+        }
+        resolve();
+      });
+    });
+  }
+
+  await Promise.all([
+    close(db),
+    close(jobsDb)
+  ]);
+
+  process.exit(exitCode);
+}
+
+startServer().catch(error => {
+  console.error(
+    'Backend initialization failed:',
+    error.message
+  );
+
+  void closeResources(1);
 });

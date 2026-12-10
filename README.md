@@ -1,3 +1,247 @@
+# SBA Website 2.0
+
+## Current Project Structure
+
+```text
+SBA-Website-2.0/
+|-- frontend/
+|   |-- src/
+|   |-- public/
+|   |-- scripts/
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- index.html
+|   |-- vite.config.js
+|   |-- eslint.config.mjs
+|   |-- tsconfig.json
+|-- backend/
+|   |-- config/
+|   |-- middleware/
+|   |-- routes/
+|   |-- services/
+|   |-- scripts/
+|   |-- tests/
+|   |-- server.js
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- eslint.config.mjs
+|   |-- .env.example
+|-- README.md
+|-- testing.md
+|-- .gitignore
+```
+
+## Technology Stack
+
+- Frontend: React, Vite, Tailwind CSS, React Router,
+  Framer Motion, Swiper and Lucide React.
+- Backend: Node.js, Express and SQLite3.
+- Testing: Vitest, React Testing Library and Node.js.
+- Code quality: ESLint.
+
+## Installation
+
+From the repository root:
+
+```bash
+npm --prefix frontend ci
+npm --prefix backend ci
+```
+
+Create backend/.env using backend/.env.example.
+Configure a unique SESSION_SECRET and the required
+environment settings before starting the backend.
+
+## Running the Application
+
+Backend terminal:
+
+```bash
+cd backend
+npm start
+```
+
+Frontend terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+- Website: http://localhost:5173
+- Admin Portal: http://localhost:5173/admin
+- Backend: http://127.0.0.1:5000
+
+Administrator credentials must be configured locally
+using the authorized administrator creation script.
+
+## Database Architecture
+
+Two separate SQLite3 databases are used:
+
+| Database | Purpose |
+|---|---|
+| backend/data/sba.db | Contact enquiries, applications, administrators and sessions |
+| backend/data/sba_jobs.db | Job vacancies and source synchronization snapshots |
+
+Contact enquiries and job applications expire after
+90 days. Scheduled cleanup removes expired records
+while administrative queries exclude expired records.
+
+Job vacancies do not follow the 90-day expiry policy.
+
+Both databases are excluded from Git.
+
+## Admin Portal
+
+- Protected administrator authentication.
+- Contact enquiry management.
+- Job application management.
+- Manual record deletion with confirmation.
+- Administrator credential management.
+- HR Posts and vacancy management.
+- Session protection and CSRF validation.
+
+## HR Posts Management
+
+Administrators can create, edit, close and reopen
+vacancies and manage available openings.
+
+Existing applications are preserved when a vacancy
+is closed.
+
+Public Careers listings, Job Detail pages and website
+search retrieve current vacancies from the backend.
+
+Job applications are validated against the current
+vacancy database before storage.
+
+## Careers Source Synchronization
+
+Source file:
+
+frontend/src/data/careers/jobs.js
+
+Source synchronization runs during backend startup
+and automatically after source changes in development.
+
+Unchanged source fields preserve HR modifications.
+Conflicting changes are rejected rather than silently
+overwriting vacancy information.
+
+HR changes are stored in SQLite3 and do not rewrite
+the JavaScript source file.
+
+Production source changes synchronize on backend
+startup. Development file watching is disabled
+in production.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/contact | Submit contact enquiry |
+| POST | /api/jobs/apply | Submit job application |
+| GET | /api/jobs | List active vacancies |
+| GET | /api/jobs/:slug | Retrieve active vacancy |
+| GET | /api/admin/jobs | Protected vacancy listing |
+| POST | /api/admin/jobs | Create vacancy |
+| PATCH | /api/admin/jobs/:id | Update vacancy |
+| DELETE | /api/admin/contacts/:id | Delete contact record |
+| DELETE | /api/admin/applications/:id | Delete application |
+
+Administrative operations require authentication.
+Administrative mutations require CSRF validation.
+
+## Current Testing Commands
+
+Run from the repository root:
+
+```bash
+npm --prefix frontend run lint
+npm --prefix backend run lint
+npm --prefix frontend run test -- --run
+npm --prefix frontend run build
+npm --prefix backend run test
+npm --prefix backend run test:jobs
+```
+
+Backend linting currently uses the ESLint installation
+in frontend/node_modules. Install both packages
+before running the lint commands.
+
+Backend API tests require a running local backend
+and authorized administrator credentials.
+
+## Manual Job Synchronization
+
+```bash
+npm --prefix backend run jobs:sync
+```
+
+## Sitemap Generation
+
+With the backend running:
+
+```bash
+npm --prefix frontend run sitemap -- https://www.sbainfo.in
+```
+
+The sitemap includes active vacancies when regenerated.
+
+## Latest Local Verification
+
+- Frontend regression: 24/24 tests passed.
+- Source synchronization: 15/15 checks passed.
+- HR Posts API: 25/25 checks passed.
+- Application validation: 18/18 checks passed.
+- Concurrent vacancy operations: 12/12 checks passed.
+- Backend ESLint: No reported errors.
+- Production build: Successful in 3.58 seconds.
+- Sitemap: 30 URLs generated.
+- Admin Portal and HR Posts: Verified after restructuring.
+- Automatic source synchronization: Verified.
+- Original five job roles and eight openings restored.
+
+HR backend suites were tested individually.
+The combined test:jobs command is configured.
+
+## Git Security
+
+The following are excluded from version control:
+
+- node_modules directories
+- Generated dist directories
+- Private environment files
+- SQLite3 databases
+- Logs and temporary backups
+
+## Production Requirements
+
+Production deployment requires HTTPS, reverse proxy
+configuration, persistent database storage, secure
+sessions, backups, monitoring and production testing.
+
+The frontend Careers source file must be available
+to the backend synchronization service.
+
+Automatic production sitemap regeneration remains
+to be configured.
+
+Resume delivery is handled separately through email.
+Talent Pool backend integration remains separate.
+
+Local verification does not constitute production
+readiness certification.
+
+---
+
+# Historical Project Documentation
+
+The following documentation is retained for reference.
+Older folder paths and commands are superseded by
+the current instructions above.
+
 
 # SBA Info Solutions — Website 2.0
 
@@ -813,3 +1057,89 @@ Before public deployment:
 The separate Join Talent Pool interface is outside the current backend integration scope. A separate Home contact form is not rendered; the Home page uses the shared footer contact form.
 
 Administrator records already displayed in the browser are refreshed manually; automatic dashboard expiry refresh remains an improvement opportunity.
+
+
+---
+
+## Administrator Manual Record Deletion
+
+Updated: 10 December 2026
+
+The Admin Portal supports manual deletion of contact enquiries
+and job applications in addition to automatic 90-day retention.
+
+### Features
+
+- Delete individual contact enquiries.
+- Delete individual job applications.
+- Confirmation required before deletion.
+- Cancel deletion without modifying records.
+- Success and error feedback.
+- Automatic dashboard refresh after successful deletion.
+- Updated record counts after deletion.
+- Administrator authentication required.
+- CSRF protection for deletion requests.
+- Server-side record ID validation.
+- Parameterized SQLite3 deletion queries.
+- Automatic 90-day retention remains functional.
+
+### Deletion API Endpoints
+
+| Method | Endpoint | Access |
+|---|---|---|
+| DELETE | /api/admin/contacts/:id | Authenticated administrator with CSRF token |
+| DELETE | /api/admin/applications/:id | Authenticated administrator with CSRF token |
+
+### API Response Status Codes
+
+| Status | Description |
+|---|---|
+| 200 | Record deleted successfully |
+| 400 | Invalid record ID |
+| 401 | Authentication required |
+| 403 | Missing or invalid CSRF token |
+| 404 | Record not found |
+| 500 | Internal server error |
+
+### Automated Deletion Testing
+
+From the backend directory, with the local backend running:
+
+```bash
+node tests/adminDelete.test.js
+```
+
+Run the complete backend test suite:
+
+```bash
+npm test
+```
+
+Administrator credentials are requested interactively.
+
+### Latest Testing Results
+
+| Testing Category | Passed |
+|---|---:|
+| Manual deletion functionality | 16/16 |
+| Deletion API security | 14/14 |
+| Frontend regression | 24/24 |
+| Automatic retention regression | 4/4 |
+| Session regression | 6/6 |
+| Authentication regression | 9/9 |
+| Admin data regression | 11/11 |
+| Account management regression | 11/11 |
+| Automated deletion testing | 26/26 |
+| Total | 121/121 |
+
+All planned local checks passed after retesting.
+The six backend test scripts passed individually.
+
+### Limitations and Production Requirements
+
+- Deleted records cannot be restored through the Admin Portal.
+- A dedicated deletion audit log is not implemented.
+- Separate administrator permission levels are not implemented.
+- Database deletion does not remove copies in external backups
+  or email systems.
+- Production deployment and live verification remain pending.

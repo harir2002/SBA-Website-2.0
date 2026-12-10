@@ -500,4 +500,72 @@ router.post(
   }
 );
 
+// Protected individual record deletion
+function deleteAdminRecord(table, label) {
+  return async (req, res) => {
+    const rawId = req.params.id;
+    const id = Number(rawId);
+
+    if (
+      !/^[1-9][0-9]*$/.test(rawId) ||
+      !Number.isSafeInteger(id)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid record ID.'
+      });
+    }
+
+    try {
+      const result = await run(
+        `DELETE FROM ${table} WHERE id = ?`,
+        [id]
+      );
+
+      if (result.changes !== 1) {
+        return res.status(404).json({
+          success: false,
+          message: `${label} not found.`
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: `${label} deleted successfully.`
+      });
+    } catch {
+      console.error('Administrator record deletion failed.');
+
+      return res.status(500).json({
+        success: false,
+        message: 'Unable to delete record.'
+      });
+    }
+  };
+}
+
+router.delete(
+  '/contacts/:id',
+  requireAdmin,
+  requireCsrf,
+  deleteAdminRecord('contact_enquiries', 'Contact enquiry')
+);
+
+router.delete(
+  '/applications/:id',
+  requireAdmin,
+  requireCsrf,
+  deleteAdminRecord('job_applications', 'Job application')
+);
+
+const {
+  registerAdminJobRoutes
+} = require('./jobPostsRoutes');
+
+registerAdminJobRoutes(
+  router,
+  requireAdmin,
+  requireCsrf
+);
+
 module.exports = router;

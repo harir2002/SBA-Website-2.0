@@ -2,18 +2,22 @@
 import { useCallback, useEffect, useState } from 'react'
 import AdminHeader from './AdminHeader'
 import AdminAccountSettings from './AdminAccountSettings'
+import AdminHRPosts from './AdminHRPosts'
 import {
   Mail,
   BriefcaseBusiness,
   CalendarDays,
   ShieldCheck,
   RefreshCw,
+  Trash2,
 } from 'lucide-react'
 
 import {
   getAdminStats,
   getContactEnquiries,
   getJobApplications,
+  deleteContactEnquiry,
+  deleteJobApplication,
 } from '../../services/adminApi'
 
 const SOURCE_LABELS = {
@@ -63,7 +67,7 @@ function Detail({ label, value }) {
   )
 }
 
-function ContactRecord({ record }) {
+function ContactRecord({ record, onDelete, disabled }) {
   return (
     <details className="rounded-xl border border-white/15 bg-[#111111] p-5 transition-colors duration-200 [@media(hover:hover)]:hover:border-primary-red active:border-primary-red open:border-primary-red">
       <summary className="min-h-[44px] cursor-pointer break-words py-2 outline-none focus-visible:text-primary-red">
@@ -91,11 +95,23 @@ function ContactRecord({ record }) {
           <Detail label="Message" value={record.message} />
         </div>
       </dl>
+
+      <div className="mt-5 flex justify-end border-t border-white/10 pt-4">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => onDelete(record)}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-red-500 px-4 py-2 text-sm font-semibold text-red-400 transition-colors hover:bg-red-700 hover:text-white active:bg-red-700 active:text-white focus-visible:outline focus-visible:outline-white disabled:opacity-50"
+        >
+          <Trash2 size={16} aria-hidden="true" />
+          Delete Enquiry
+        </button>
+      </div>
     </details>
   )
 }
 
-function ApplicationRecord({ record }) {
+function ApplicationRecord({ record, onDelete, disabled }) {
   return (
     <details className="rounded-xl border border-white/15 bg-[#111111] p-5 transition-colors duration-200 [@media(hover:hover)]:hover:border-primary-red active:border-primary-red open:border-primary-red">
       <summary className="min-h-[44px] cursor-pointer break-words py-2 outline-none focus-visible:text-primary-red">
@@ -127,11 +143,24 @@ function ApplicationRecord({ record }) {
           <Detail label="Cover Note" value={record.cover_note} />
         </div>
       </dl>
+
+      <div className="mt-5 flex justify-end border-t border-white/10 pt-4">
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => onDelete(record)}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-red-500 px-4 py-2 text-sm font-semibold text-red-400 transition-colors hover:bg-red-700 hover:text-white active:bg-red-700 active:text-white focus-visible:outline focus-visible:outline-white disabled:opacity-50"
+        >
+          <Trash2 size={16} aria-hidden="true" />
+          Delete Application
+        </button>
+      </div>
     </details>
   )
 }
 
 export default function AdminDashboard({
+  csrfToken,
   admin,
   onLogout,
   onSessionExpired,
@@ -147,6 +176,9 @@ export default function AdminDashboard({
   const [source, setSource] = useState('all')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [deleting, setDeleting] = useState(false)
+  const [deleteSuccess, setDeleteSuccess] = useState('')
+  const [deleteError, setDeleteError] = useState('')
 
   const loadData = useCallback(async (isCurrent = () => true) => {
     setLoading(true)
@@ -193,6 +225,44 @@ export default function AdminDashboard({
     }
   }, [loadData])
 
+  async function handleDeleteRecord(type, record) {
+    if (deleting || loading || isLoggingOut) return
+
+    const label = type === 'contact'
+      ? 'contact enquiry'
+      : 'job application'
+
+    const confirmed = window.confirm(
+      `Permanently delete this ${label} (ID: ${record.id})?\n\nThis action cannot be undone.`
+    )
+
+    if (!confirmed) return
+
+    setDeleting(true)
+    setDeleteSuccess('')
+    setDeleteError('')
+
+    try {
+      const result = type === 'contact'
+        ? await deleteContactEnquiry(record.id, csrfToken)
+        : await deleteJobApplication(record.id, csrfToken)
+
+      setDeleteSuccess(result.message)
+      await loadData()
+    } catch (err) {
+      if (err.status === 401) {
+        onSessionExpired()
+        return
+      }
+
+      setDeleteError(
+        err.message || 'Unable to delete record.'
+      )
+    } finally {
+      setDeleting(false)
+    }
+  }
+
   const filteredContacts = contacts.filter(
     (record) => source === 'all' || record.source === source
   )
@@ -211,7 +281,9 @@ export default function AdminDashboard({
         activeTab={activeNav}
         onNavigate={(tab) => {
           setActiveNav(tab)
-          if (tab === 'settings') {
+          if (tab === 'hr-posts') {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          } else if (tab === 'settings') {
             window.scrollTo({ top: 0, behavior: 'smooth' })
           } else if (tab === 'overview') {
             window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -239,18 +311,23 @@ export default function AdminDashboard({
               SBA Admin Portal
             </p>
             <h1 className="font-heading text-3xl font-bold sm:text-4xl">
-              Dashboard Overview
+              {activeNav === 'hr-posts'
+                ? 'HR Posts Management'
+                : 'Dashboard Overview'}
             </h1>
             <p className="mt-2 text-sm text-white/70">
-              Manage website enquiries and job applications.
+              {activeNav === 'hr-posts'
+                ? 'Manage Careers vacancies and recruitment opportunities.'
+                : 'Manage website enquiries and job applications.'}
             </p>
             <p className="mt-2 break-all font-body text-sm text-white/70">Signed in as <span className="font-semibold text-white">{admin.username}</span></p>
           </div>
 
           <button
+            hidden={activeNav === 'hr-posts'}
             type="button"
             onClick={() => loadData()}
-            disabled={loading || isLoggingOut}
+            disabled={loading || isLoggingOut || deleting}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/20 px-4 py-2 font-heading text-sm font-semibold transition-colors [@media(hover:hover)]:hover:border-primary-red active:border-primary-red active:bg-primary-red focus-visible:outline focus-visible:outline-primary-red disabled:opacity-50"
           >
             <RefreshCw size={16} aria-hidden="true" />
@@ -281,7 +358,31 @@ export default function AdminDashboard({
           />
         </div>
 
-        {activeNav === 'settings' ? (
+        {deleteSuccess && (
+          <p role="status" className="rounded-lg border border-green-500/30 p-4 text-green-400">
+            {deleteSuccess}
+          </p>
+        )}
+
+        {deleteError && (
+          <p role="alert" className="rounded-lg border border-red-500/30 p-4 text-red-400">
+            {deleteError}
+          </p>
+        )}
+
+        {deleting && (
+          <p role="status" className="text-sm text-white/70">
+            Deleting record...
+          </p>
+        )}
+
+        {activeNav === 'hr-posts' ? (
+          <AdminHRPosts
+            csrfToken={csrfToken}
+            onSessionExpired={onSessionExpired}
+            isLoggingOut={isLoggingOut}
+          />
+        ) : activeNav === 'settings' ? (
           <AdminAccountSettings
             admin={admin}
             onSessionExpired={onSessionExpired}
@@ -347,7 +448,12 @@ export default function AdminDashboard({
                   </p>
                 ) : (
                   filteredContacts.map((record) => (
-                    <ContactRecord key={record.id} record={record} />
+                    <ContactRecord
+                      key={record.id}
+                      record={record}
+                      disabled={deleting || isLoggingOut}
+                      onDelete={(item) => handleDeleteRecord('contact', item)}
+                    />
                   ))
                 )}
               </>
@@ -363,7 +469,12 @@ export default function AdminDashboard({
                   </p>
                 ) : (
                   applications.map((record) => (
-                    <ApplicationRecord key={record.id} record={record} />
+                    <ApplicationRecord
+                      key={record.id}
+                      record={record}
+                      disabled={deleting || isLoggingOut}
+                      onDelete={(item) => handleDeleteRecord('application', item)}
+                    />
                   ))
                 )}
               </>

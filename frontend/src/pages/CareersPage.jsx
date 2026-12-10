@@ -16,13 +16,13 @@ import Footer from '../components/layout/Footer'
 import ScrollReveal, { ScrollStagger } from '../components/home/ScrollReveal'
 import LifeAtSbaCarousel from '../components/careers/LifeAtSbaCarousel'
 import usePageMeta from '../hooks/usePageMeta'
+import { getPublicJobs } from '../services/api'
 import careersHero from '../assets/images/careers/careers-hero.webp'
 import {
   DEPARTMENT_FILTERS,
   EXPERIENCE_FILTERS,
   LOCATION_FILTERS,
   formatOpenings,
-  getOpenJobs,
   matchesExperienceFilter,
 } from '../data/careers/jobs'
 
@@ -100,7 +100,50 @@ function scrollToSection(id) {
 }
 
 function OpenRolesSection() {
-  const allJobs = getOpenJobs()
+  const [allJobs, setAllJobs] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    const controller = new AbortController()
+
+    getPublicJobs({ signal: controller.signal })
+      .then((data) => {
+        if (!active) return
+        setAllJobs(data.jobs)
+        setError('')
+      })
+      .catch((err) => {
+        if (!active) return
+        setAllJobs([])
+        setError(err.message)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+      controller.abort()
+    }
+  }, [retry])
+
+  const departments = [...new Set([
+    ...DEPARTMENT_FILTERS,
+    ...allJobs.map((job) => job.department),
+  ])]
+
+  const locations = [...new Set([
+    ...LOCATION_FILTERS,
+    ...allJobs.map((job) => job.location),
+  ])]
+
+  const experiences = [...new Set([
+    ...EXPERIENCE_FILTERS,
+    ...allJobs.map((job) => job.experience),
+  ])]
   const [department, setDepartment] = useState('all')
   const [location, setLocation] = useState('all')
   const [experience, setExperience] = useState('all')
@@ -108,7 +151,11 @@ function OpenRolesSection() {
   const filtered = allJobs.filter((job) => {
     if (department !== 'all' && job.department !== department) return false
     if (location !== 'all' && job.location !== location) return false
-    if (!matchesExperienceFilter(job.experience, experience)) return false
+    if (
+      experience !== 'all' &&
+      job.experience !== experience &&
+      !matchesExperienceFilter(job.experience, experience)
+    ) return false
     return true
   })
 
@@ -116,7 +163,7 @@ function OpenRolesSection() {
     'mt-1.5 w-full rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
 
   return (
-    <section id="open-roles" className="bg-black py-12 sm:py-14 lg:py-16" aria-labelledby="open-roles-heading">
+    <section id="open-roles" className="scroll-mt-28 bg-black py-12 sm:py-14 lg:py-16" aria-labelledby="open-roles-heading">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <ScrollReveal>
           <h2
@@ -142,7 +189,7 @@ function OpenRolesSection() {
               className={selectClass}
             >
               <option value="all">All Departments</option>
-              {DEPARTMENT_FILTERS.map((d) => (
+              {departments.map((d) => (
                 <option key={d} value={d}>{d}</option>
               ))}
             </select>
@@ -158,7 +205,7 @@ function OpenRolesSection() {
               className={selectClass}
             >
               <option value="all">All Locations</option>
-              {LOCATION_FILTERS.map((loc) => (
+              {locations.map((loc) => (
                 <option key={loc} value={loc}>{loc}</option>
               ))}
             </select>
@@ -174,14 +221,35 @@ function OpenRolesSection() {
               className={selectClass}
             >
               <option value="all">All Experience</option>
-              {EXPERIENCE_FILTERS.map((exp) => (
+              {experiences.map((exp) => (
                 <option key={exp} value={exp}>{exp}</option>
               ))}
             </select>
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {loading ? (
+          <p className="mt-8 text-white/70" role="status">
+            Loading available vacancies...
+          </p>
+        ) : error ? (
+          <div className="mt-8 rounded-md border border-primary-red/40 p-5">
+            <p className="text-white" role="alert">
+              Unable to load vacancies. {error}
+            </p>
+            <button
+              type="button"
+              className="mt-4 min-h-11 rounded-md bg-primary-red px-5 py-2 font-bold text-white"
+              onClick={() => {
+                setLoading(true)
+                setError('')
+                setRetry((value) => value + 1)
+              }}
+            >
+              Try Again
+            </button>
+          </div>
+        ) : filtered.length === 0 ? (
           <p className="mt-8 font-body text-base leading-[1.6] text-white/55" role="status">
             No open roles in this category right now — join our talent pool below.
           </p>

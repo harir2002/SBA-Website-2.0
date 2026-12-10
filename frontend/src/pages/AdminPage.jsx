@@ -200,6 +200,7 @@ export default function AdminPage() {
 
   return (
     <AdminDashboard
+      csrfToken={session.csrfToken}
       admin={session.admin}
       onLogout={handleLogout}
       onSessionExpired={handleSessionExpired}

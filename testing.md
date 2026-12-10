@@ -1237,3 +1237,291 @@ The SBA Website 2.0 contact enquiry, footer enquiry, individual job application,
 The final regression execution recorded 24 passing frontend tests and 41 passing backend checks. ESLint completed without errors or warnings, and the production frontend build completed successfully.
 
 Local implementation and regression verification are complete for the tested scope. Production readiness remains subject to deployment, security configuration and outstanding live-environment verification.
+
+
+---
+
+# Administrator Manual Deletion Testing
+
+**Test Date:** 10 December 2026
+
+**Environment:** Local development and preview
+
+**Database:** SQLite3
+
+**Overall Result:** PASS after retesting
+
+## 1. Testing Objective
+
+Verify that authenticated administrators can manually delete
+contact enquiries and job applications without affecting
+existing authentication, data retrieval, account management
+or automatic 90-day retention functionality.
+
+## 2. Functional Testing
+
+| Test Scenario | Contact | Job Application |
+|---|---|---|
+| Dummy record submission | Pass | Pass |
+| Record displayed in Admin Portal | Pass | Pass |
+| Delete button available | Pass | Pass |
+| Confirmation displayed | Pass | Pass |
+| Cancellation preserves record | Pass | Pass |
+| Confirmed deletion successful | Pass | Pass |
+| Dashboard refresh and count update | Pass | Pass |
+| SQLite3 record removal verified | Pass | Pass |
+
+Result: 16/16 passed.
+
+## 3. Security and Validation Testing
+
+| Test Scenario | Expected Result | Actual Result |
+|---|---|---|
+| Unauthenticated contact deletion | HTTP 401 | Pass |
+| Unauthenticated job deletion | HTTP 401 | Pass |
+| Missing CSRF token - both endpoints | HTTP 403 | Pass |
+| Invalid CSRF token - both endpoints | HTTP 403 | Pass |
+| Alphabetic ID - both endpoints | HTTP 400 | Pass |
+| Zero ID - both endpoints | HTTP 400 | Pass |
+| Negative ID - both endpoints | HTTP 400 | Pass |
+| Nonexistent ID - both endpoints | HTTP 404 | Pass |
+
+Result: 14/14 passed.
+
+## 4. Regression Testing
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Frontend unit tests | 24 | 0 |
+| Automatic retention | 4 | 0 |
+| Session management | 6 | 0 |
+| Administrator authentication | 9 | 0 |
+| Administrator data retrieval | 11 | 0 |
+| Administrator account management | 11 | 0 |
+| Total | 65 | 0 |
+
+Frontend test files: 15/15 passed.
+
+Frontend execution duration: 22.37 seconds.
+
+## 5. Automated Administrator Deletion Testing
+
+Test file: backend/tests/adminDelete.test.js
+
+| Category | Passed |
+|---|---:|
+| Login and isolated dummy records | 2 |
+| Authentication protection | 2 |
+| CSRF protection | 4 |
+| Invalid record ID validation | 6 |
+| Record preservation | 1 |
+| Contact deletion | 5 |
+| Job application deletion | 4 |
+| Dashboard and retention | 2 |
+| Total | 26 |
+
+Final retest result: 26/26 passed.
+
+Dummy test records were cleaned up successfully.
+The final test administrator session was logged out successfully.
+
+## 6. Defect Identified and Corrected
+
+Defect: Automated test logout cleanup returned HTTP 415.
+
+Root cause: The test logout request omitted the JSON
+Content-Type header and request body.
+
+Correction: Added Content-Type: application/json and
+an empty JSON request body to the logout request.
+
+Retest: All 26 checks passed and logout cleanup completed.
+
+Status: Resolved in the automated test script.
+
+The session from the initial failed logout may remain
+until expiration or invalidation.
+
+## 7. Evidence Index
+
+| Evidence | Description |
+|---|---|
+| 120 | Backend deletion API implementation |
+| 121 | Frontend deletion API integration |
+| 122 | Admin Dashboard deletion implementation |
+| 123 | Build and ESLint verification |
+| 124 | Contact dummy submission |
+| 125 | Contact record displayed |
+| 126 | Contact deletion confirmation |
+| 127 | Contact deletion cancellation |
+| 128 | Contact deletion success and dashboard update |
+| 129 | Contact SQLite3 deletion verification |
+| 130 | Job application dummy submission |
+| 131 | Job application displayed |
+| 132 | Job deletion confirmation |
+| 133 | Job deletion cancellation |
+| 134 | Job deletion success and dashboard update |
+| 135 | Job SQLite3 deletion verification |
+| 136 | Unauthenticated deletion rejection |
+| 137 | CSRF protection verification |
+| 138 | Invalid and nonexistent record ID validation |
+| 139 | Frontend regression testing |
+| 140 | Automatic retention regression testing |
+| 141 | Administrator session regression testing |
+| 142 | Administrator authentication regression testing |
+| 143 | Administrator data retrieval regression testing |
+| 144 | Administrator account management regression testing |
+| 145 | Automated deletion testing final retest |
+| 146 | Backend automated test configuration |
+
+## 8. Final Testing Summary
+
+| Testing Category | Passed |
+|---|---:|
+| Manual deletion functionality | 16 |
+| Deletion API security | 14 |
+| Frontend and backend regression | 65 |
+| Automated deletion testing | 26 |
+| Total | 121 |
+
+Final passed checks: 121/121.
+
+Unresolved failures within completed test checks: 0.
+
+Final pass rate: 100%.
+
+The total includes manual checks and automated checks
+that cover some of the same functionality.
+
+## 9. Pending Verification and Limitations
+
+- Production deployment and live deletion verification.
+- Dedicated deletion audit logging.
+- Deleted-record recovery functionality is not implemented.
+- Administrator role-based deletion permissions are not implemented.
+- External backup and email retention verification.
+- Deletion network failure and dashboard refresh failure testing.
+- Combined backend npm test execution has not been verified
+  as a single run; all six scripts passed individually.
+
+## 10. Conclusion
+
+Manual deletion of contact enquiries and job applications
+has been implemented and verified in the local environment.
+
+Authentication, CSRF protection, record ID validation,
+database deletion, dashboard statistics and automatic
+90-day retention passed the completed checks.
+
+Production verification remains pending.
+
+
+
+---
+
+# HR Posts and Project Restructuring Verification
+
+## Test Date
+
+10 December 2026
+
+## Automated Testing Results
+
+| Test suite | Passed | Failed |
+|---|---:|---:|
+| Job source synchronization | 15 | 0 |
+| HR Posts API | 25 | 0 |
+| Job application validation | 18 | 0 |
+| Concurrent vacancy operations | 12 | 0 |
+| Total HR backend checks | 70 | 0 |
+| Frontend regression | 24 | 0 |
+
+HR backend suites were executed individually.
+The combined test:jobs command has been configured.
+
+## HR Functional Verification
+
+- Vacancy creation and editing verified.
+- Vacancy closure and reopening verified.
+- Closed vacancies excluded from public Careers.
+- Closed vacancy applications rejected.
+- Existing applications preserved after closure.
+- Website search connected to current vacancy data.
+- Sitemap inclusion and exclusion verified.
+- Source synchronization and conflict handling verified.
+- Temporary integration records removed.
+
+## Project Restructuring
+
+The frontend and backend were separated into
+dedicated directories within the same repository.
+
+The original databases remained in backend/data.
+
+Backend source synchronization and watcher paths
+were updated to reference frontend/src/data/careers/jobs.js.
+
+## Post-Restructuring Evidence Register
+
+| Evidence | Verification | Result |
+|---|---|---|
+| 197 | Temporary script and backup cleanup | Pass |
+| 198A | Frontend/backend restructuring | Pass |
+| 198B | Directory and Git exclusion verification | Pass |
+| 199A | Backend startup | Pass |
+| 199B | Frontend startup | Pass |
+| 199C | Source synchronization regression | 15/15 |
+| 200 | Backend lint, frontend tests, sitemap and build | Pass |
+| 201A | Admin dashboard and record counts | Pass |
+| 201B | HR Posts dashboard | Pass |
+| 202A | Automatic source synchronization | Pass |
+| 202B | Original vacancy restoration | Pass |
+| 202C | Temporary file cleanup | Pass |
+| 202D | Original source content comparison | Pass |
+
+## Final Regression Results
+
+- Frontend test files: 15/15 passed.
+- Frontend tests: 24/24 passed.
+- Test duration: 39.47 seconds.
+- Synchronization tests: 15/15 passed.
+- Backend lint: No reported errors.
+- Production build: Successful.
+- Build duration: 3.58 seconds.
+- Modules transformed: 2216.
+- Sitemap URLs: 30.
+
+## Final Database Verification
+
+| Metric | Final result |
+|---|---:|
+| Total job roles | 5 |
+| Active job roles | 5 |
+| Closed jobs | 0 |
+| Available openings | 8 |
+| Contact enquiries | 2 |
+| Job applications | 1 |
+| Personal record retention days | 90 |
+
+Automatic synchronization was verified by changing
+available openings from eight to nine and restoring
+them to eight without restarting the backend.
+
+Original Careers source content was verified against
+Git while ignoring Windows line-ending differences.
+
+## Remaining Verification
+
+- Final frontend lint completion confirmation.
+- HR mobile and tablet interaction testing.
+- Additional backend outage and recovery testing.
+- Dynamic vacancy filter testing.
+- Clean dependency installation verification.
+- Combined backend test suite execution.
+- Production sitemap automation.
+- Production deployment and smoke testing.
+- Talent Pool backend integration.
+
+Historical test results remain valid for their
+recorded test environments. Older frontend paths
+must now be prefixed with frontend/.

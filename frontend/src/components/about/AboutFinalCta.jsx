@@ -1,5 +1,5 @@
-/**
- * AboutFinalCta — clean closing brand CTA (no decorative boxes / wave overlays).
+﻿/**
+ * AboutFinalCta - clean closing brand CTA (no decorative boxes / wave overlays).
  */
 
 import { Link } from 'react-router-dom'

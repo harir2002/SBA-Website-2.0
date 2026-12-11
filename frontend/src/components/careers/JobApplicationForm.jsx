@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Job application form connected to the SQLite3 backend.
  * Applicant information is retained for 90 days.
  * Resumes are submitted separately by email.
@@ -168,7 +168,7 @@ export default function JobApplicationForm({ job }) {
   }
 
   const mailtoHref = `mailto:hr@sbainfo.in?subject=${encodeURIComponent(
-    `Application — ${job.title}`,
+    `Application - ${job.title}`,
   )}`
 
   if (submittedNotice) {

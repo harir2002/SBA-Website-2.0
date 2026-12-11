@@ -1,5 +1,5 @@
-/**
- * Unified Insights library — Case Studies + Blogs.
+﻿/**
+ * Unified Insights library - Case Studies + Blogs.
  * CMS-ready records for /insights, /case-studies, /insights/:slug
  */
 
@@ -109,14 +109,14 @@ const INSIGHT_RECORDS = [
         'The bank wanted to begin its AI journey using GPU-based workloads, but with one non-negotiable condition: everything had to run inside a fully isolated DC and DR environment, with no internet connectivity, and strict adherence to banking security and compliance policy.',
       ),
       section('The Approach', null, [
-        'Designed and implemented two fully air-gapped Red Hat OpenShift clusters — one at DC, one at DR — dedicated to AI workloads.',
+        'Designed and implemented two fully air-gapped Red Hat OpenShift clusters - one at DC, one at DR - dedicated to AI workloads.',
         "Built a self-contained platform hosting all container images, tools, and AI components entirely inside the bank's own network.",
         'Enabled GPU-based AI workloads on OpenShift, validated with test jobs prior to handover.',
         "Delivered a governed, repeatable pattern aligned to the bank's security, audit, and change-management processes.",
       ]),
       section(
         'The Outcome',
-        'The bank now runs GPU-based AI workloads entirely within its own network — zero internet exposure, zero external registries — on a standardized OpenShift platform built for DC+DR resilience from day one, backed by multi-year Red Hat subscriptions and training.',
+        'The bank now runs GPU-based AI workloads entirely within its own network - zero internet exposure, zero external registries - on a standardized OpenShift platform built for DC+DR resilience from day one, backed by multi-year Red Hat subscriptions and training.',
       ),
       section(
         'Why It Matters',
@@ -147,7 +147,7 @@ const INSIGHT_RECORDS = [
     sections: [
       section(
         'The Challenge',
-        'Operations teams were monitoring OpenShift clusters and 500+ VMs using multiple disconnected tools and manual checks, leaving leadership without a single view of capacity, performance, and risk — all while needing to respect strict banking security controls.',
+        'Operations teams were monitoring OpenShift clusters and 500+ VMs using multiple disconnected tools and manual checks, leaving leadership without a single view of capacity, performance, and risk - all while needing to respect strict banking security controls.',
       ),
       section('The Approach', null, [
         'Designed and implemented a centralized monitoring platform using Elasticsearch, Kibana, and Metricbeat (ELK) across both OpenShift and VM infrastructure.',
@@ -161,7 +161,7 @@ const INSIGHT_RECORDS = [
       ),
       section(
         'Why It Matters',
-        'This case shows how unifying hybrid infrastructure visibility — containers and VMs together — turns monitoring from a reactive firefighting tool into a proactive capacity and risk-management capability.',
+        'This case shows how unifying hybrid infrastructure visibility - containers and VMs together - turns monitoring from a reactive firefighting tool into a proactive capacity and risk-management capability.',
       ),
     ],
   },
@@ -188,7 +188,7 @@ const INSIGHT_RECORDS = [
     sections: [
       section(
         'The Challenge',
-        'The customer ran production VMs and business-critical applications across on-prem, AWS, Azure, and GCP — each with its own backup tools and security controls — making it impossible to get one consistent view of protection and cyber risk across the estate.',
+        'The customer ran production VMs and business-critical applications across on-prem, AWS, Azure, and GCP - each with its own backup tools and security controls - making it impossible to get one consistent view of protection and cyber risk across the estate.',
       ),
       section('The Approach', null, [
         'SBA and Commvault jointly assessed multi-cloud datasets, critical workloads, and existing protection gaps.',
@@ -202,7 +202,7 @@ const INSIGHT_RECORDS = [
       ),
       section(
         'Why It Matters',
-        'This case demonstrates how combining air-gapped backup with deception-based threat detection gives enterprises a genuinely proactive cyber-resilience posture — not just faster recovery, but earlier warning.',
+        'This case demonstrates how combining air-gapped backup with deception-based threat detection gives enterprises a genuinely proactive cyber-resilience posture - not just faster recovery, but earlier warning.',
       ),
     ],
   },
@@ -231,14 +231,14 @@ const INSIGHT_RECORDS = [
         'The Challenge',
         'The insurer was running core applications, databases, and Citrix VDI on aging blade infrastructure and separate storage systems, with compute and memory utilization already high and approximately 20% annual growth projected.',
       ),
-      section('The Approach — Phased Modernization', null, [
+      section('The Approach - Phased Modernization', null, [
         'Phase 1: Deployed an all-flash Nutanix HCI cluster with N+1 redundancy for enterprise workloads; migrated VMware VMs using Nutanix Move; trained the internal team on Prism-based operations.',
         'Phase 2: Migrated Citrix VDI onto a dedicated Nutanix cluster on AHV, consolidating file services from legacy Windows filers.',
         'Phase 3: Migrated business-critical databases from legacy non-x86 platforms onto a dedicated all-flash Nutanix configuration, aligned to licensing strategy and existing DR mechanisms.',
       ]),
       section(
         'The Outcome',
-        'The insurer now runs enterprise applications, VDI, and critical databases on one standardized HCI platform — improving login and application performance with low-latency all-flash storage, while significantly simplifying operations through centralized Nutanix Prism management.',
+        'The insurer now runs enterprise applications, VDI, and critical databases on one standardized HCI platform - improving login and application performance with low-latency all-flash storage, while significantly simplifying operations through centralized Nutanix Prism management.',
       ),
       section(
         'Why It Matters',
@@ -250,7 +250,7 @@ const INSIGHT_RECORDS = [
     slug: 'two-employee-types-one-login',
     title:
       "Two Employee Types, One Login: Rethinking Identity When Your Workforce Isn't Homogeneous",
-    dek: 'A mixed workforce does not require one identity store—just a deliberate ownership model and a unified sign-in experience.',
+    dek: 'A mixed workforce does not require one identity store-just a deliberate ownership model and a unified sign-in experience.',
     type: 'blog',
     topics: ['Digital Engineering'],
     industry: null,
@@ -268,26 +268,26 @@ const INSIGHT_RECORDS = [
     sections: [
       section(
         'Opening',
-        'Most identity strategies assume a single, uniform workforce. But many enterprises — insurers, BFSI, BPOs — run on a blend of on-roll employees and contract staff, often split across two entirely different identity stores. That split quietly becomes one of the most expensive operational and security problems in the enterprise.',
+        'Most identity strategies assume a single, uniform workforce. But many enterprises - insurers, BFSI, BPOs - run on a blend of on-roll employees and contract staff, often split across two entirely different identity stores. That split quietly becomes one of the most expensive operational and security problems in the enterprise.',
       ),
       section(
         'The Hidden Cost of Split Identity',
-        "In one recent enterprise environment, on-roll employees lived in Active Directory, while contract staff — who ran the same business-critical enrollment and renewal applications — lived in Red Hat Directory Server (RHDS). AD was well understood internally. RHDS wasn't. Patching, upgrades, OTP integration, and password-policy management for RHDS became a persistent operational gap, while both user groups still had to log into multiple applications separately.",
+        "In one recent enterprise environment, on-roll employees lived in Active Directory, while contract staff - who ran the same business-critical enrollment and renewal applications - lived in Red Hat Directory Server (RHDS). AD was well understood internally. RHDS wasn't. Patching, upgrades, OTP integration, and password-policy management for RHDS became a persistent operational gap, while both user groups still had to log into multiple applications separately.",
       ),
       section('What a Real Fix Looks Like', null, [
-        'Keep ownership where it\'s strongest. Let the internal team keep managing AD — the identity store they already understand well.',
-        'Hand off what\'s under-resourced. Move full operational ownership of RHDS (DC and DR) — patching, user lifecycle, OTP/SMS, VAPT remediation — to a specialist partner under clear SLAs.',
+        'Keep ownership where it\'s strongest. Let the internal team keep managing AD - the identity store they already understand well.',
+        'Hand off what\'s under-resourced. Move full operational ownership of RHDS (DC and DR) - patching, user lifecycle, OTP/SMS, VAPT remediation - to a specialist partner under clear SLAs.',
         'Unify the experience, not the directories. Deploy a single sign-on layer, in this case Red Hat SSO using SAML, so users authenticate once regardless of which directory they sit in.',
         'Bridge directories deliberately. Use a one-way integration from AD into RHDS so cross-authentication works, while ownership boundaries between the two stores stay clean and auditable.',
       ]),
       section(
         'The Result',
         
-        'Both employee types now get a single, unified login experience across multiple business applications — while the two directories remain under clear, separate ownership, each managed by whoever is genuinely best equipped to run it.',
+        'Both employee types now get a single, unified login experience across multiple business applications - while the two directories remain under clear, separate ownership, each managed by whoever is genuinely best equipped to run it.',
       ),
       section(
         'The Bigger Lesson',
-        "You don't have to unify your identity stores to unify the user experience. Fixing the login problem for a mixed workforce is often less about picking one directory to rule them all, and more about designing the right division of ownership — and layering SSO on top so users never feel the seam.",
+        "You don't have to unify your identity stores to unify the user experience. Fixing the login problem for a mixed workforce is often less about picking one directory to rule them all, and more about designing the right division of ownership - and layering SSO on top so users never feel the seam.",
       ),
     ],
   },
@@ -313,11 +313,11 @@ const INSIGHT_RECORDS = [
     sections: [
       section(
         'Opening',
-        'Every enterprise racing to deploy AI copilots, chatbots, and agentic workflows is quietly opening a new attack surface — one that traditional penetration testing was never designed to catch. AI red teaming is quickly becoming as essential as application security testing was a decade ago.',
+        'Every enterprise racing to deploy AI copilots, chatbots, and agentic workflows is quietly opening a new attack surface - one that traditional penetration testing was never designed to catch. AI red teaming is quickly becoming as essential as application security testing was a decade ago.',
       ),
       section(
         'What Makes AI Systems Different to Attack',
-        'Traditional security testing looks for broken code — SQL injection, misconfigurations, weak authentication. AI systems introduce an entirely new category of failure: the model itself can be manipulated through language, not code.',
+        'Traditional security testing looks for broken code - SQL injection, misconfigurations, weak authentication. AI systems introduce an entirely new category of failure: the model itself can be manipulated through language, not code.',
         [
           'Prompt injection: attackers embed hidden instructions inside documents, emails, or web content that the AI later ingests and obeys.',
           'Jailbreaking: carefully crafted prompts bypass safety guardrails to extract restricted information or actions.',
@@ -334,11 +334,11 @@ const INSIGHT_RECORDS = [
       ]),
       section(
         'Why This Can\'t Wait',
-        'Industry analysts have flagged AI-specific attacks — including prompt injection and model manipulation — as a top emerging enterprise security risk. Once an AI system is customer-facing or has access to internal tools, the cost of a successful attack moves from “inconvenient” to “material.”',
+        'Industry analysts have flagged AI-specific attacks - including prompt injection and model manipulation - as a top emerging enterprise security risk. Once an AI system is customer-facing or has access to internal tools, the cost of a successful attack moves from “inconvenient” to “material.”',
       ),
       section(
         'Where to Start',
-        'Enterprises don\'t need to build an in-house AI red team overnight. The practical starting point is to red-team any AI system before it goes into production with real customer or internal data — testing prompt injection, jailbreak resistance, and agent boundary conditions — and to repeat that testing on every meaningful model or integration change.',
+        'Enterprises don\'t need to build an in-house AI red team overnight. The practical starting point is to red-team any AI system before it goes into production with real customer or internal data - testing prompt injection, jailbreak resistance, and agent boundary conditions - and to repeat that testing on every meaningful model or integration change.',
       ),
     ],
   },
@@ -362,11 +362,11 @@ const INSIGHT_RECORDS = [
     sections: [
       section(
         'Opening',
-        '“Shadow IT” — unsanctioned apps and devices employees quietly adopt — took enterprises a decade to get under control. “Shadow AI” is repeating that same pattern, except faster, and with far higher stakes for data exposure.',
+        '“Shadow IT” - unsanctioned apps and devices employees quietly adopt - took enterprises a decade to get under control. “Shadow AI” is repeating that same pattern, except faster, and with far higher stakes for data exposure.',
       ),
       section(
         'What Is Shadow AI?',
-        'Shadow AI refers to employees using unsanctioned AI tools — public chatbots, browser extensions, AI-powered coding assistants, or personal AI accounts — to do their jobs faster, without IT or security\'s knowledge or approval.',
+        'Shadow AI refers to employees using unsanctioned AI tools - public chatbots, browser extensions, AI-powered coding assistants, or personal AI accounts - to do their jobs faster, without IT or security\'s knowledge or approval.',
       ),
       section('Why It\'s More Dangerous Than Shadow IT', null, [
         'Data leaves the perimeter instantly. Pasting a customer contract, source code, or financial data into a public AI chatbot can permanently expose that content to a third-party model.',
@@ -376,18 +376,18 @@ const INSIGHT_RECORDS = [
       ]),
       section(
         'The Real-World Pattern',
-        'It typically starts small — an engineer pasting a code snippet into a public assistant, an analyst uploading a spreadsheet to summarize it, a support agent copying customer details into a chatbot for a faster reply. None of these feel like a security incident in the moment. Collectively, they represent an organization\'s most sensitive data flowing to systems no one approved, logged, or governed.',
+        'It typically starts small - an engineer pasting a code snippet into a public assistant, an analyst uploading a spreadsheet to summarize it, a support agent copying customer details into a chatbot for a faster reply. None of these feel like a security incident in the moment. Collectively, they represent an organization\'s most sensitive data flowing to systems no one approved, logged, or governed.',
       ),
       section('What Enterprises Should Do About It', null, [
         'Discover, don\'t just ban. Use network and endpoint visibility to identify which AI tools are already in use before writing policy in a vacuum.',
-        'Offer a sanctioned alternative fast. Employees adopt shadow tools because sanctioned options are slow or missing — provide a secure, approved AI tool before restricting the unsanctioned ones.',
+        'Offer a sanctioned alternative fast. Employees adopt shadow tools because sanctioned options are slow or missing - provide a secure, approved AI tool before restricting the unsanctioned ones.',
         'Set data-handling guardrails, not blanket bans. Define clearly what data classes, including PII, source code, and financials, must never be pasted into any AI tool, sanctioned or not.',
         'Extend DLP and monitoring to AI traffic. Modern data-loss prevention and secure web gateways can flag and block sensitive data flowing to AI endpoints.',
         'Govern continuously. Treat AI tool usage as a living inventory, reviewed on the same cadence as other SaaS and endpoint risk.',
       ]),
       section(
         'Conclusion',
-        'Shadow AI isn\'t a future risk — it is already inside most enterprises today, quietly running through browsers and personal accounts. The organizations that win are the ones that make the sanctioned path faster than the shadow one.',
+        'Shadow AI isn\'t a future risk - it is already inside most enterprises today, quietly running through browsers and personal accounts. The organizations that win are the ones that make the sanctioned path faster than the shadow one.',
       ),
     ],
   },

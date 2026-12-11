@@ -1,5 +1,5 @@
-/**
- * CapabilitiesShowcase — premium timeline of capability chapters.
+﻿/**
+ * CapabilitiesShowcase - premium timeline of capability chapters.
  * Continuous spine behind badges; each block is a depth card + detail grid.
  */
 

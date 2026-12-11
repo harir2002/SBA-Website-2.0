@@ -1,5 +1,5 @@
-/**
- * NotFoundPage — unmatched client routes (not Home).
+﻿/**
+ * NotFoundPage - unmatched client routes (not Home).
  */
 
 import { Link } from 'react-router-dom'

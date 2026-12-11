@@ -1,5 +1,5 @@
-/**
- * Abstract industry hero visuals — CSS/SVG architecture motifs only.
+﻿/**
+ * Abstract industry hero visuals - CSS/SVG architecture motifs only.
  */
 
 import { motion, useReducedMotion } from 'framer-motion'
@@ -42,7 +42,7 @@ function Frame({ children, className = '' }) {
   )
 }
 
-/** BFSI — secure transaction through core → identity → cloud → security → recovery */
+/** BFSI - secure transaction through core → identity → cloud → security → recovery */
 function BfsiHeroVisual({ reduceMotion }) {
   return (
     <Frame>
@@ -101,7 +101,7 @@ function BfsiHeroVisual({ reduceMotion }) {
   )
 }
 
-/** Manufacturing — planning → ERP → production → fulfilment path */
+/** Manufacturing - planning → ERP → production → fulfilment path */
 function ManufacturingHeroVisual({ reduceMotion }) {
   const accent = BFSI_RED
   return (
@@ -173,7 +173,7 @@ function ManufacturingHeroVisual({ reduceMotion }) {
   )
 }
 
-/** IT/ITES — legacy stack → modern release pipeline */
+/** IT/ITES - legacy stack → modern release pipeline */
 function ItItesHeroVisual({ reduceMotion }) {
   const accent = BFSI_RED
   return (
@@ -239,7 +239,7 @@ function ItItesHeroVisual({ reduceMotion }) {
   )
 }
 
-/** Diversified — multi-environment architecture joined by one red line */
+/** Diversified - multi-environment architecture joined by one red line */
 function DiversifiedHeroVisual({ reduceMotion }) {
   const accent = BFSI_RED
   return (

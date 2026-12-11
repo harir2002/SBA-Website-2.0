@@ -1,5 +1,5 @@
-/**
- * VideoCapabilitiesBridge — continuous SVG path from video into badge 01,
+﻿/**
+ * VideoCapabilitiesBridge - continuous SVG path from video into badge 01,
  * with a scroll-driven red “flow” highlight that draws along the line.
  * Must sit in the same stacking context as the badges (inside the showcase)
  * so the path can end at the circle center underneath it.

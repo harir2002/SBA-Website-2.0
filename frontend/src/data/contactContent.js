@@ -1,11 +1,11 @@
-/**
- * Contact page content — source-of-truth copy. No invented offices/emails/phones.
+﻿/**
+ * Contact page content - source-of-truth copy. No invented offices/emails/phones.
  */
 
 export const CONTACT_PROOF = [
   { value: 30, suffix: '+', label: 'Years of Enterprise Trust' },
   { value: 300, suffix: '+', label: 'Enterprise Clients' },
-  { value: 'Enduring', label: 'Client Partnerships' },
+  { value: 'Enduring', label: 'Client and OEM Partnerships' },
 ]
 
 export const CONTACT_PATHWAYS = [
@@ -122,7 +122,7 @@ export const PROCESS_STAGES = [
     n: '03',
     title: 'Define the path forward',
     copy:
-      'Together, we identify the most practical next step—an assessment, workshop, proof of value, architecture review, pilot, or implementation plan.',
+      'Together, we identify the most practical next step-an assessment, workshop, proof of value, architecture review, pilot, or implementation plan.',
   },
 ]
 

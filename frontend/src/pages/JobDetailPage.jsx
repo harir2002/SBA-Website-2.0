@@ -1,5 +1,5 @@
-/**
- * JobDetailPage — /careers/:slug
+﻿/**
+ * JobDetailPage - /careers/:slug
  */
 
 import { useEffect, useState } from 'react'

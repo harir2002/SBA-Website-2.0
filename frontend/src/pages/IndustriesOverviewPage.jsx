@@ -1,5 +1,5 @@
-/**
- * Industries overview — /industries
+﻿/**
+ * Industries overview - /industries
  */
 
 import { useEffect, useMemo } from 'react'

@@ -1,5 +1,5 @@
-/**
- * Solution Page 4 — Build and Connect
+﻿/**
+ * Solution Page 4 - Build and Connect
  * Brand: red #E7000B · white #FFFFFF · black #000000
  * Matches shared solution-page format (compact hero + footer form CTA).
  */

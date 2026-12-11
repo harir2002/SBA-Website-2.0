@@ -1,5 +1,5 @@
-/**
- * ContactEnquiryForm — single-step enquiry: Name, Email, Phone, Message.
+﻿/**
+ * ContactEnquiryForm - single-step enquiry: Name, Email, Phone, Message.
  */
 
 import { useId, useRef, useState } from 'react'
@@ -135,7 +135,7 @@ export default function ContactEnquiryForm() {
             id="contact-success-heading"
             className="mt-4 font-heading text-3xl font-extrabold text-white sm:text-4xl"
           >
-            Thank you — we have received your enquiry.
+            Thank you - we have received your enquiry.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl font-body text-sm leading-relaxed text-white/55 sm:text-base">
             Our team will review your message and get back to you shortly. Prefer

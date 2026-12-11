@@ -1,5 +1,5 @@
-/**
- * Intelligence video section — plays /SBA Corporate Video.mp4 from public/.
+﻿/**
+ * Intelligence video section - plays /SBA Corporate Video.mp4 from public/.
  * Pre-play: branded poster with ambient motion (not a blank black frame).
  */
 

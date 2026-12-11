@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+﻿import { motion, useReducedMotion } from 'framer-motion'
 import IndustryCtaCentreMotion from '../industry/IndustryCtaCentreMotion'
 import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 import { scrollToContactForm } from '../../utils/scrollToContactForm'
@@ -7,7 +7,7 @@ import BrandMotto from '../shared/BrandMotto'
 const EASE = [0.16, 1, 0.3, 1]
 
 /**
- * Final conversion section — scrolls to the shared footer contact form on this page.
+ * Final conversion section - scrolls to the shared footer contact form on this page.
  */
 export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-architect' }) {
   const reduceMotion = useReducedMotion()

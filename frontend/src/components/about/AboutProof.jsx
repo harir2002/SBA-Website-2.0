@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+﻿import { motion, useReducedMotion } from 'framer-motion'
 import { ABOUT_CASES } from '../../data/aboutContent'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -26,7 +26,7 @@ export default function AboutProof() {
             Engineered in the real world.
           </h2>
           <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
-            SBA&apos;s work is built around live enterprise environments—where systems
+            SBA&apos;s work is built around live enterprise environments-where systems
             cannot go offline, customer operations cannot pause, and
             transformation must deliver practical value.
           </p>

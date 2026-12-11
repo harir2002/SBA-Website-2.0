@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 import ScrollReveal from '../home/ScrollReveal'
@@ -72,7 +72,7 @@ export default function SolutionEngineeringBlueprint({
           </h2>
         </ScrollReveal>
 
-        {/* Pathway cards — readable on every solution page */}
+        {/* Pathway cards - readable on every solution page */}
         {zones.length ? (
           <div className="mt-12" role="group" aria-label={mapLabel}>
             <div className="mb-6 flex flex-col items-center gap-3 sm:mb-8">
@@ -135,7 +135,7 @@ export default function SolutionEngineeringBlueprint({
           </div>
         ) : null}
 
-        {/* Lifecycle steps — same visual language as other solution journeys */}
+        {/* Lifecycle steps - same visual language as other solution journeys */}
         {steps.length ? (
           <div className="mt-16">
             <p className="font-heading text-[0.65rem] font-bold tracking-[0.2em] text-white/50 uppercase">

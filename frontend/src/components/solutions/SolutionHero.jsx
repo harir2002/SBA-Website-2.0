@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+﻿import { motion, useReducedMotion } from 'framer-motion'
 import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 import { scrollToContactForm } from '../../utils/scrollToContactForm'
 
@@ -15,7 +15,7 @@ function scrollToHash(href) {
 }
 
 /**
- * Shared solution hero — matches Industry detail compact format:
+ * Shared solution hero - matches Industry detail compact format:
  * red eyebrow → large H1 → single red CTA with ▶
  */
 export default function SolutionHero({ hero, accent = SOLUTION_ACCENT }) {

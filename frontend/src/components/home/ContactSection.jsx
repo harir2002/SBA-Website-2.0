@@ -1,5 +1,5 @@
-/**
- * ContactSection — Let's Connect form (client validation + demo success state).
+﻿/**
+ * ContactSection - Let's Connect form (client validation + demo success state).
  * Visual: line-only fields, two-column desktop grid. Logic unchanged.
  */
 
@@ -237,7 +237,7 @@ export default function ContactSection({ variant = 'page' }) {
           field-sizing: content;
         }
 
-        /* Red focus line sits ON the field bottom border — not a separate layer below */
+        /* Red focus line sits ON the field bottom border - not a separate layer below */
         .sba-form-control::after {
           content: "";
           position: absolute;
@@ -337,7 +337,7 @@ export default function ContactSection({ variant = 'page' }) {
             role="status"
           >
             <p className="font-heading text-lg font-bold text-white">
-              Thank you — we have received your enquiry.
+              Thank you - we have received your enquiry.
             </p>
             <p className="mt-2 font-body text-sm text-white/55">
               Our team will follow up shortly. For a faster response, email{' '}

@@ -1,5 +1,5 @@
-/**
- * CareersBanner — full-bleed original team photo with left-aligned CTA.
+﻿/**
+ * CareersBanner - full-bleed original team photo with left-aligned CTA.
  */
 
 import { Link } from 'react-router-dom'

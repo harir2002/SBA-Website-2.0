@@ -1,5 +1,5 @@
-/**
- * CaseStudiesPage — /case-studies (enterprise engagements only).
+﻿/**
+ * CaseStudiesPage - /case-studies (enterprise engagements only).
  */
 
 import { useEffect, useMemo } from 'react'
@@ -74,7 +74,7 @@ export default function CaseStudiesPage() {
               Real engagements. Proven patterns.
             </h1>
             <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-white/55 sm:text-lg">
-              How SBA designs and delivers governed platforms across BFSI, IT/ITES, manufacturing, and diversified enterprises — from air-gapped AI to unified observability.
+              How SBA designs and delivers governed platforms across BFSI, IT/ITES, manufacturing, and diversified enterprises - from air-gapped AI to unified observability.
             </p>
           </div>
         </section>

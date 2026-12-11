@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 import ScrollReveal, { ScrollStagger } from '../home/ScrollReveal'
@@ -6,7 +6,7 @@ import ScrollReveal, { ScrollStagger } from '../home/ScrollReveal'
 const AUTO_MS = 5000
 
 /**
- * Interactive AI Accelerator Showcase — 6 selectable cards + detail panel.
+ * Interactive AI Accelerator Showcase - 6 selectable cards + detail panel.
  */
 export default function SolutionAiAccelerators({ accelerators, accent = SOLUTION_ACCENT }) {
   const reduceMotion = useReducedMotion()

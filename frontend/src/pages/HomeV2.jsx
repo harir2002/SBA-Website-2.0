@@ -31,7 +31,7 @@ export default function HomeV2() {
         <LogoMarquee
           id="customers-marquee"
           eyebrow=""
-          heading="Our Enterprise Clients"
+          heading="Our Clientele"
           headingClassName="text-primary-red"
           logos={CUSTOMER_LOGOS}
           direction="reverse"
@@ -40,8 +40,9 @@ export default function HomeV2() {
         <CapabilitiesShowcase />
         <LogoMarquee
           id="partners-marquee"
-          eyebrow="Our Partners"
-          heading="Technology Partners We Work With"
+          eyebrow=""
+          heading="Our Partnership"
+          headingClassName="text-primary-red"
           logos={PARTNER_LOGOS}
           direction="reverse"
         />

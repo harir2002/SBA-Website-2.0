@@ -1,4 +1,4 @@
-
+﻿
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ABOUT_CAPABILITIES } from '../../data/aboutContent'
@@ -93,7 +93,7 @@ export default function AboutCapabilities() {
 
           <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
             SBA brings the engineering depth required to modernise, secure,
-            connect, operate, and accelerate the enterprise—without forcing
+            connect, operate, and accelerate the enterprise-without forcing
             clients to manage multiple disconnected partners.
           </p>
         </motion.div>

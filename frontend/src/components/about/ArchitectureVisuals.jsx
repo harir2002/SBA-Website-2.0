@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Shared abstract architecture visuals for About page (CSS/SVG only).
  */
 
@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 const EASE = [0.16, 1, 0.3, 1]
 
 /**
- * Who We Are visual — vertical accountable path (not orbit / not card grid).
+ * Who We Are visual - vertical accountable path (not orbit / not card grid).
  */
 const MODEL_STAGES = [
   { label: 'Discover', detail: 'Context & constraints' },
@@ -24,7 +24,7 @@ export function ConnectedEngineeringModel() {
       className="relative bg-black"
       aria-label="SBA connected engineering model"
     >
-      {/* Soft red atmosphere only — no grey panel */}
+      {/* Soft red atmosphere only - no grey panel */}
       <div
         className="pointer-events-none absolute -top-24 right-[-20%] h-56 w-56 rounded-full opacity-80"
         style={{
@@ -98,7 +98,7 @@ export function ConnectedEngineeringModel() {
 }
 
 /**
- * Complexity visual — flat motion backbone on pure black (no grey card, no 3D text warp).
+ * Complexity visual - flat motion backbone on pure black (no grey card, no 3D text warp).
  */
 const COMPLEXITY_LAYERS = [
   { label: 'Identity', fill: 72 },
@@ -116,7 +116,7 @@ export function ComplexityLayers() {
 
   return (
     <div className="relative bg-black" aria-hidden="true">
-      {/* Soft red atmosphere only — sits on page black */}
+      {/* Soft red atmosphere only - sits on page black */}
       <div
         className="pointer-events-none absolute -top-10 right-0 h-48 w-48 rounded-full opacity-70"
         style={{

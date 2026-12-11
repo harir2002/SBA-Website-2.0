@@ -1,11 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion'
+﻿import { motion, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.16, 1, 0.3, 1]
 
 export const BRAND_MOTTO = 'Engineering the modern, secure, and intelligent enterprise.'
 
 /**
- * Brand motto lockup — red rule + emphasized “intelligent”.
+ * Brand motto lockup - red rule + emphasized “intelligent”.
  * Shared Solutions / Industries / About signature treatment.
  */
 export default function BrandMotto({

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+﻿import { motion, useReducedMotion } from 'framer-motion'
 import { ConnectedEngineeringModel } from './ArchitectureVisuals'
 
 const EASE = [0.16, 1, 0.3, 1]
@@ -47,13 +47,13 @@ export default function AboutWhoWeAre() {
             </p>
             <p>
               For more than three decades, we have helped enterprises strengthen the
-              systems that run their business—from data centres, hybrid cloud, and
+              systems that run their business-from data centres, hybrid cloud, and
               digital infrastructure to cybersecurity, business continuity, data
               platforms, AI, digital products, and managed operations.
             </p>
             <p>
               We do not approach these as disconnected projects. We bring them
-              together through one accountable engineering model—so every
+              together through one accountable engineering model-so every
               modernisation programme, security investment, digital product, and AI
               initiative works as part of a stronger whole.
             </p>

@@ -1,5 +1,5 @@
-/**
- * VideoHero — Xoriant-style full-bleed looping background video hero.
+﻿/**
+ * VideoHero - Xoriant-style full-bleed looping background video hero.
  * Muted + autoplay + loop for browser autoplay policies.
  */
 

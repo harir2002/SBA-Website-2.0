@@ -1,5 +1,5 @@
-/**
- * SolutionsOrbitPanel — hub + six capability nodes.
+﻿/**
+ * SolutionsOrbitPanel - hub + six capability nodes.
  * Used on Contact hero and About hero.
  */
 
@@ -9,7 +9,7 @@ import { CAPABILITIES } from '../../data/capabilities'
 
 const EASE = [0.16, 1, 0.3, 1]
 
-/** Fill the panel — nodes near the rim, labels tucked just inside */
+/** Fill the panel - nodes near the rim, labels tucked just inside */
 const NODE_SLOTS = [
   { x: 50, y: 10, labelPos: 'below' },
   { x: 88, y: 28, labelPos: 'below' },
@@ -50,7 +50,7 @@ export default function SolutionsOrbitPanel({ className = '' }) {
       aria-hidden="true"
       style={{ minHeight: 280 }}
     >
-      {/* Soft red atmosphere only — no grey panel */}
+      {/* Soft red atmosphere only - no grey panel */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -59,7 +59,7 @@ export default function SolutionsOrbitPanel({ className = '' }) {
         }}
       />
 
-      {/* Rings fill the panel — no max-size caps / no shrink scale */}
+      {/* Rings fill the panel - no max-size caps / no shrink scale */}
       <div className="absolute inset-[4%] flex items-center justify-center">
         <motion.div
           className="absolute inset-0 rounded-full border border-white/[0.08]"

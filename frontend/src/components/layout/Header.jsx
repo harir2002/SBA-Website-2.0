@@ -1,5 +1,5 @@
-/**
- * Header — About, Solutions, Industries, Insights, Careers, Contact.
+﻿/**
+ * Header - About, Solutions, Industries, Insights, Careers, Contact.
  * CTA: Let's Connect
  */
 
@@ -21,7 +21,7 @@ const CAPABILITIES = [
   { label: 'Accelerate Business AI', id: 'accelerate-business-ai', path: '/solutions/accelerate-business-ai' },
 ]
 
-/** Case Studies + Insights — shared content library, separate listing routes. */
+/** Case Studies + Insights - shared content library, separate listing routes. */
 const INSIGHTS_MENU = [
   { label: 'Case Studies', id: 'case-studies', path: '/case-studies' },
   { label: 'Insights', id: 'insights', path: '/insights' },

@@ -1,5 +1,5 @@
-/**
- * Site footer — link columns, contact form, badges/social, copyright.
+﻿/**
+ * Site footer - link columns, contact form, badges/social, copyright.
  * Same footer on Home, About, Contact, and Industry pages.
  */
 

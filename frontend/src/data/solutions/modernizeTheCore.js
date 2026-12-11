@@ -1,5 +1,5 @@
-/**
- * Solution Page 1 — Modernize the Core
+﻿/**
+ * Solution Page 1 - Modernize the Core
  * Content blueprint (exact copy). Routes for connected offerings only when they exist.
  */
 
@@ -40,7 +40,7 @@ export const MODERNIZE_THE_CORE = {
   overview: {
     eyebrow: 'THE MODERNIZATION CHALLENGE',
     headline: 'The Cost of Fragile Legacy Foundations',
-    body: 'Enterprises face a growing dilemma: legacy monolithic architectures, aging hardware, and fragmented virtualization environments create operational bottlenecks and escalating licensing costs. Yet, rushing into public cloud without workload-specific planning leads to cost overruns and unpredictable latency. Modernization must be engineered with surgical precision—ensuring performance, security, and continuity at every stage.',
+    body: 'Enterprises face a growing dilemma: legacy monolithic architectures, aging hardware, and fragmented virtualization environments create operational bottlenecks and escalating licensing costs. Yet, rushing into public cloud without workload-specific planning leads to cost overruns and unpredictable latency. Modernization must be engineered with surgical precision-ensuring performance, security, and continuity at every stage.',
     cards: [
       {
         painTitle: 'Legacy Debt & Licensing Lock-in',

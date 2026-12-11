@@ -1,5 +1,5 @@
-/**
- * InsightsCarousel — published Case Studies and Blogs from shared Insights data.
+﻿/**
+ * InsightsCarousel - published Case Studies and Blogs from shared Insights data.
  */
 
 import { useRef } from 'react'

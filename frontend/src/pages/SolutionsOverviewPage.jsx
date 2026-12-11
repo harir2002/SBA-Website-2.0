@@ -1,5 +1,5 @@
-/**
- * Solutions overview — /solutions
+﻿/**
+ * Solutions overview - /solutions
  */
 
 import { useEffect, useMemo } from 'react'
@@ -53,7 +53,7 @@ export default function SolutionsOverviewPage() {
               </h1>
               <p className="mt-5 max-w-2xl font-body text-base leading-[1.6] text-white/55 sm:text-lg">
                 Modernize the foundation, protect continuity, activate intelligence, build connected
-                products, and operate with assurance — six connected solution areas, one engineering
+                products, and operate with assurance - six connected solution areas, one engineering
                 partner.
               </p>
             </ScrollReveal>

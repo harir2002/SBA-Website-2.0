@@ -1,5 +1,5 @@
-/**
- * Solution Page 3 — Make Data Actionable
+﻿/**
+ * Solution Page 3 - Make Data Actionable
  * Brand: red #E7000B · white #FFFFFF · black #000000
  * Hero/CTA follow shared solution-page pattern (compact hero + footer form).
  */

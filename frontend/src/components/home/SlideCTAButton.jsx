@@ -1,5 +1,5 @@
-/**
- * SlideCTAButton — outlined red rectangular CTA for capability carousel slides.
+﻿/**
+ * SlideCTAButton - outlined red rectangular CTA for capability carousel slides.
  * Shared across all six slides; pass label + href from slide data.
  */
 

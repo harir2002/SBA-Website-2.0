@@ -1,5 +1,5 @@
-/**
- * ContactMotionPanel — three process boxes shown at once, each with its
+﻿/**
+ * ContactMotionPanel - three process boxes shown at once, each with its
  * full approved copy inside the box.
  */
 

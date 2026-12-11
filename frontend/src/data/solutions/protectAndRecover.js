@@ -1,5 +1,5 @@
-/**
- * Solution Page 2 — Protect and Recover
+﻿/**
+ * Solution Page 2 - Protect and Recover
  * Brand colours: red #E7000B · white #FFFFFF · black #000000
  */
 

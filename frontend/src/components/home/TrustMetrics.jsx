@@ -1,5 +1,5 @@
-/**
- * TrustMetrics — about copy + stats with subtle Option A glow orbs.
+﻿/**
+ * TrustMetrics - about copy + stats with subtle Option A glow orbs.
  */
 
 import { useEffect, useRef, useState } from 'react'
@@ -11,8 +11,7 @@ const EASE = [0.16, 1, 0.3, 1]
 const STATS = [
   { value: 30, suffix: '+', label: 'Years of Enterprise Trust', numeric: true },
   { value: 300, suffix: '+', label: 'Enterprise Clients', numeric: true },
-  { value: 'Enduring', suffix: '', label: 'Client Partnerships', numeric: false },
-  { value: 'Ecosystem-Led', suffix: '', label: 'Innovation', numeric: false },
+  { value: 'Enduring', suffix: '', label: 'Client and OEM Partnerships', numeric: false },
 ]
 
 function useCountUp(target, duration, active) {
@@ -92,7 +91,7 @@ function AboutGlowBackground({ reduceMotion }) {
       className="sba-about-bg pointer-events-none absolute inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Soft ambient mesh — top right */}
+      {/* Soft ambient mesh - top right */}
       <div
         className="sba-about-orb-a absolute will-change-transform"
         style={{
@@ -107,7 +106,7 @@ function AboutGlowBackground({ reduceMotion }) {
           opacity: 0.9,
         }}
       />
-      {/* Soft ambient mesh — bottom left */}
+      {/* Soft ambient mesh - bottom left */}
       <div
         className="sba-about-orb-b absolute will-change-transform"
         style={{
@@ -174,7 +173,7 @@ export default function TrustMetrics() {
         </motion.div>
 
         <ScrollStagger
-          className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"
           stagger={0.12}
           y={20}
         >

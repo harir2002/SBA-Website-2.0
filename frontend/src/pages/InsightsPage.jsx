@@ -1,5 +1,5 @@
-/**
- * InsightsPage — /insights (published blogs only).
+﻿/**
+ * InsightsPage - /insights (published blogs only).
  */
 
 import { useEffect, useMemo } from 'react'
@@ -94,7 +94,7 @@ export default function InsightsPage() {
               Engineering thinking from the field.
             </h1>
             <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-white/55 sm:text-lg">
-              Perspectives on modernization, security, data, and AI from SBA’s engineering teams — written to help enterprises make clearer technology decisions.
+              Perspectives on modernization, security, data, and AI from SBA’s engineering teams - written to help enterprises make clearer technology decisions.
             </p>
           </div>
         </section>

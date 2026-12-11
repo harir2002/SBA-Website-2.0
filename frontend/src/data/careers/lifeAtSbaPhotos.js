@@ -1,14 +1,16 @@
 /**
  * Life at SBA photo carousel assets.
  *
- * Active carousel uses only sources with intrinsic width ≥ 1200px.
- * life-at-sba-02.jpg (680×304) is excluded from the active set.
+ * Active carousel uses only sources with intrinsic width >= 1200px.
+ * life-at-sba-02.jpg (680x304) is excluded from the active set.
  */
 
-import lifeAtSba01 from '../../assets/images/careers/life-at-sba-01.webp'
+import lifeAtSba01 from '../../assets/images/careers/life-at-sba-01.jpg'
 import lifeAtSba03 from '../../assets/images/careers/life-at-sba-03.webp'
 import lifeAtSba04 from '../../assets/images/careers/life-at-sba-04.webp'
 import lifeAtSba05 from '../../assets/images/careers/life-at-sba-05.webp'
+import lifeAtSba06 from '../../assets/images/careers/life-at-sba-06.png'
+import lifeAtSba07 from '../../assets/images/careers/life-at-sba-07.jpg'
 
 export const lifeAtSbaPhotos = [
   {
@@ -32,6 +34,18 @@ export const lifeAtSbaPhotos = [
   {
     src: lifeAtSba05,
     alt: 'SBA colleagues together during an evening cultural celebration',
+    width: 1600,
+    height: 1200,
+  },
+  {
+    src: lifeAtSba06,
+    alt: 'SBA team members at a professional development and engagement event',
+    width: 1600,
+    height: 1200,
+  },
+  {
+    src: lifeAtSba07,
+    alt: 'SBA team members engaged in professional development activities',
     width: 1600,
     height: 1200,
   },

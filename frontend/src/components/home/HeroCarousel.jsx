@@ -1,5 +1,5 @@
-/**
- * HeroCarousel — homepage two-column hero OR full-bleed industry banner.
+﻿/**
+ * HeroCarousel - homepage two-column hero OR full-bleed industry banner.
  *
  * variant="split" (default): text left + image right (capabilities)
  * variant="fullBleed": full-width photo with left gradient + left text (BFSI-style)
@@ -181,7 +181,7 @@ export default function HeroCarousel({
       aria-label={ariaLabel}
     >
       <style>{`
-        /* ——— Full-bleed industry banner ——— */
+        /* --- Full-bleed industry banner --- */
         .hero-fullbleed {
           position: relative;
           width: 100%;
@@ -308,7 +308,7 @@ export default function HeroCarousel({
             filter: brightness(1.2);
             box-shadow: 0 0 24px rgba(231, 0, 11, 0.65);
           }
-        /* ——— Split (homepage capabilities) ——— */
+        /* --- Split (homepage capabilities) --- */
         .hero-cap {
           width: 100%;
           background-color: #000000;

@@ -1,5 +1,5 @@
-/**
- * CareersPage — /careers
+﻿/**
+ * CareersPage - /careers
  */
 
 import { useEffect, useState } from 'react'
@@ -29,7 +29,7 @@ import {
 const WHY_CARDS = [
   {
     title: 'Real enterprise complexity',
-    copy: 'Work on infrastructure, security, data, and AI problems that matter to large, regulated enterprises — not toy projects.',
+    copy: 'Work on infrastructure, security, data, and AI problems that matter to large, regulated enterprises - not toy projects.',
   },
   {
     title: 'Cross-domain exposure',
@@ -41,7 +41,7 @@ const WHY_CARDS = [
   },
   {
     title: 'Ownership, not tickets',
-    copy: 'Own outcomes end-to-end — design, build, secure, and operate — rather than working isolated tasks in a queue.',
+    copy: 'Own outcomes end-to-end - design, build, secure, and operate - rather than working isolated tasks in a queue.',
   },
 ]
 
@@ -251,7 +251,7 @@ function OpenRolesSection() {
           </div>
         ) : filtered.length === 0 ? (
           <p className="mt-8 font-body text-base leading-[1.6] text-white/55" role="status">
-            No open roles in this category right now — join our talent pool below.
+            No open roles in this category right now - join our talent pool below.
           </p>
         ) : (
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -335,7 +335,7 @@ function TalentPoolSection() {
 
     // No careers mailbox / ATS backend is connected on this site.
     setHint(
-      'Thank you — your interest has been noted. Our talent team will follow up. You can also reach us via Contact and mention that you want to join the talent pool.',
+      'Thank you - your interest has been noted. Our talent team will follow up. You can also reach us via Contact and mention that you want to join the talent pool.',
     )
   }
 
@@ -629,7 +629,7 @@ export default function CareersPage() {
 
         <OpenRolesSection />
 
-        {/* Employee voices omitted — no approved authentic quotes available */}
+        {/* Employee voices omitted - no approved authentic quotes available */}
 
         <section
           id="hiring-process"

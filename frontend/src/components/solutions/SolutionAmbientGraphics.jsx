@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+﻿import { motion, useReducedMotion } from 'framer-motion'
 import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 
 /**
@@ -112,7 +112,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
     )
   }
 
-  // network (default) — overview / proof
+  // network (default) - overview / proof
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <svg

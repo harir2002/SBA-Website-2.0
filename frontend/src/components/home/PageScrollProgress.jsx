@@ -1,5 +1,5 @@
-/**
- * PageScrollProgress — thin brand-red bar that tracks scroll depth.
+﻿/**
+ * PageScrollProgress - thin brand-red bar that tracks scroll depth.
  */
 
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Linkedin } from 'lucide-react'
 import { ABOUT_LEADERSHIP } from '../../data/aboutContent'
@@ -252,7 +252,7 @@ export default function AboutLeadership() {
           </p>
           <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
             Our leadership team brings together strategic direction, engineering
-            depth, global growth, and delivery discipline—working alongside clients
+            depth, global growth, and delivery discipline-working alongside clients
             from ambition to outcome.
           </p>
         </motion.div>

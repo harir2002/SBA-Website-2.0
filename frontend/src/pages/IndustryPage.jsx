@@ -1,5 +1,5 @@
-/**
- * Industry detail template — one reusable page for all industry slugs.
+﻿/**
+ * Industry detail template - one reusable page for all industry slugs.
  */
 
 import { useEffect, useMemo } from 'react'

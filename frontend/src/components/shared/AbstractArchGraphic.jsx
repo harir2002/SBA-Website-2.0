@@ -1,6 +1,6 @@
-/**
+﻿/**
  * Abstract dark architecture / red-line graphic for Careers & Insights.
- * Decorative only — no stock photography.
+ * Decorative only - no stock photography.
  */
 
 const VARIANTS = {

@@ -1,5 +1,5 @@
-/**
- * AnimatedBackground — CSS-only animated layer for major sections.
+﻿/**
+ * AnimatedBackground - CSS-only animated layer for major sections.
  * Uses only brand colours: #E7000B (red), #FFFFFF (white), #000000 (black).
  * Opacity is kept 10-20% so text is never affected.
  * Respects prefers-reduced-motion via CSS (see index.css).
@@ -117,7 +117,7 @@ export default function AnimatedBackground({ variant = 'default' }) {
     )
   }
 
-  /* default variant — subtle shapes + red pulse */
+  /* default variant - subtle shapes + red pulse */
   return (
     <div
       className="pointer-events-none absolute inset-0 overflow-hidden"

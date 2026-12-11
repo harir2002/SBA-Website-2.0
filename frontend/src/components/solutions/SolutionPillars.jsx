@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+﻿import { useEffect, useId, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 import ScrollReveal, { ScrollStagger } from '../home/ScrollReveal'
@@ -36,14 +36,14 @@ function PillarPanel({ pillar, open, onToggle, panelId, buttonId, reduceMotion }
           style={{ outlineColor: SOLUTION_ACCENT }}
         >
           <span className="min-w-0">
-            {/* Main heading — red (primary accent) */}
+            {/* Main heading - red (primary accent) */}
             <span
               className="block font-heading text-2xl font-extrabold leading-snug tracking-[-0.01em] sm:text-2xl"
               style={{ color: SOLUTION_ACCENT }}
             >
               {pillar.title}
             </span>
-            {/* Main description — muted supporting line */}
+            {/* Main description - muted supporting line */}
             <span className="mt-2.5 block font-body text-sm leading-relaxed text-[rgba(255,255,255,0.6)] sm:text-[0.95rem]">
               {pillar.summary}
             </span>
@@ -65,7 +65,7 @@ function PillarPanel({ pillar, open, onToggle, panelId, buttonId, reduceMotion }
           <ul className="flex flex-1 flex-col space-y-5 border-t border-white/[0.1] px-5 pt-5 pb-6">
             {(pillar.capabilities || []).map((cap) => (
               <li key={cap.title}>
-                {/* Sub-heading — white (colour contrast vs red main heading) */}
+                {/* Sub-heading - white (colour contrast vs red main heading) */}
                 <h4 className="m-0 font-heading text-base font-bold leading-snug tracking-normal text-white sm:text-lg">
                   {cap.title}
                 </h4>

@@ -1,5 +1,5 @@
-/**
- * Lightweight SEO helper — title, description, canonical, OG, JSON-LD.
+﻿/**
+ * Lightweight SEO helper - title, description, canonical, OG, JSON-LD.
  * Canonical uses current origin (no hardcoded production domain).
  */
 

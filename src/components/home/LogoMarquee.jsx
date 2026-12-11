@@ -1,5 +1,5 @@
-/**
- * LogoMarquee — horizontal auto-scrolling logo row (partners, customers, etc.).
+﻿/**
+ * LogoMarquee - horizontal auto-scrolling logo row (partners, customers, etc.).
  * Pass `logos` as { id, name|label, src? }[]; placeholders when src is absent.
  * `direction`: "forward" (left) | "reverse" (right).
  */
@@ -109,5 +109,5 @@ export default function LogoMarquee({
   )
 }
 
-/** @deprecated Prefer LogoMarquee — kept as alias for existing imports */
+/** @deprecated Prefer LogoMarquee - kept as alias for existing imports */
 export { LogoMarquee as VerticalLogoMarquee }

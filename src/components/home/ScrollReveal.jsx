@@ -1,5 +1,5 @@
-/**
- * ScrollReveal — fades/slides content in as it enters the viewport.
+﻿/**
+ * ScrollReveal - fades/slides content in as it enters the viewport.
  * Use on homepage sections for step-by-step scroll storytelling.
  */
 

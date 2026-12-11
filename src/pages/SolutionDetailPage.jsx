@@ -1,5 +1,5 @@
-/**
- * Solution detail page — /solutions/:slug
+﻿/**
+ * Solution detail page - /solutions/:slug
  * Shared structure for all solutions:
  * Hero → Overview → Pillars → Capabilities → Mid (zones + steps) → Why SBA → CTA
  */

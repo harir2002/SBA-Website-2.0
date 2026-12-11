@@ -1,5 +1,5 @@
-/**
- * ContactPage — minimal: hero + enquiry form. Address lives in shared Footer.
+﻿/**
+ * ContactPage - minimal: hero + enquiry form. Address lives in shared Footer.
  */
 
 import { useCallback, useEffect } from 'react'

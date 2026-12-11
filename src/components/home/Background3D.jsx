@@ -1,11 +1,11 @@
-/**
- * Background3D — Three.js 3D line network for the Hero section.
+﻿/**
+ * Background3D - Three.js 3D line network for the Hero section.
  * Colors: #E7000B (red), #FFFFFF (white), #000000 (black) only.
  * Respects prefers-reduced-motion.
  *
  * Performance notes:
  * - EffectComposer/Bloom removed: multi-pass postprocessing caused frame-drop flicker
- * - useIsMobile reads once on mount only — no resize listener to avoid Canvas remounts
+ * - useIsMobile reads once on mount only - no resize listener to avoid Canvas remounts
  * - Wrapped in React.memo so parent re-renders never hit the Canvas
  * - Mouse handler is passive to avoid blocking the render thread
  */
@@ -116,7 +116,7 @@ function NodeNetwork({ mobile, reduced }) {
   )
 }
 
-// ─── Scene — no postprocessing, single render pass ────────────────────────────
+// ─── Scene - no postprocessing, single render pass ────────────────────────────
 
 function Scene({ mobile, reduced }) {
   return (
@@ -127,7 +127,7 @@ function Scene({ mobile, reduced }) {
   )
 }
 
-// ─── Public component — memoized so Hero parent re-renders never touch Canvas ──
+// ─── Public component - memoized so Hero parent re-renders never touch Canvas ──
 
 const Background3D = memo(function Background3D() {
   const reduced = usePrefersReducedMotion()
@@ -157,7 +157,7 @@ const Background3D = memo(function Background3D() {
         </Canvas>
       </Suspense>
 
-      {/* Readability overlay — CSS, not postprocessing */}
+      {/* Readability overlay - CSS, not postprocessing */}
       <div
         style={{
           position:      'absolute',

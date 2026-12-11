@@ -1,5 +1,5 @@
-/**
- * Industries Overview page sections — /industries only.
+﻿/**
+ * Industries Overview page sections â€” /industries only.
  */
 
 import { Link } from 'react-router-dom'
@@ -13,7 +13,7 @@ const EASE = [0.16, 1, 0.3, 1]
 const RED = '#E7000B'
 const data = INDUSTRY_OVERVIEW
 
-/** Industries constellation — premium 2×2 signal hub (phone-first, not circular orbit). */
+/** Industries constellation â€” premium 2Ã-2 signal hub (phone-first, not circular orbit). */
 const INDUSTRY_NODES = [
   {
     slug: 'bfsi',
@@ -128,7 +128,7 @@ function OverviewHeroLandscape() {
         )}
       </svg>
 
-      {/* Equal 2×2 tiles — fixed cell size so IT/ITES matches the rest */}
+      {/* Equal 2Ã-2 tiles â€” fixed cell size so IT/ITES matches the rest */}
       <div className="relative z-[2] grid grid-cols-2 grid-rows-2 gap-3 sm:gap-3.5">
         {INDUSTRY_NODES.map((node, i) => (
           <motion.div
@@ -194,7 +194,7 @@ function OverviewHeroLandscape() {
         ))}
       </div>
 
-      {/* Center hub badge — sits over the 2×2 seam */}
+      {/* Center hub badge â€” sits over the 2Ã-2 seam */}
       <motion.div
         className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.82 }}
@@ -310,7 +310,7 @@ export function OverviewHero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
             >
-              {/* Explore Our Industries — neutral button */}
+              {/* Explore Our Industries â€” neutral button */}
               <a
                 href={hero.primaryCta.href}
                 className="inline-flex min-h-14 items-center justify-center rounded-lg border-2 border-[#777777] bg-transparent px-8 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase no-underline transition-colors duration-200 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:text-[#E7000B] active:border-[#E7000B] active:text-[#E7000B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7000B]"
@@ -318,7 +318,7 @@ export function OverviewHero() {
                 {hero.primaryCta.label}
               </a>
 
-                {/* Let's Connect — red button */}
+                {/* Let's Connect â€” red button */}
               <button
                 type="button"
                 onClick={() => scrollToContactForm()}
@@ -633,3 +633,4 @@ export function OverviewFinalCta() {
     </section>
   )
 }
+

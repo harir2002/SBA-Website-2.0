@@ -1,5 +1,5 @@
-/**
- * AboutPage — premium SBA corporate brand experience.
+﻿/**
+ * AboutPage - premium SBA corporate brand experience.
  */
 
 import { useEffect } from 'react'

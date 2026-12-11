@@ -1,5 +1,5 @@
-/**
- * Solution Page 6 — Accelerate Business AI
+﻿/**
+ * Solution Page 6 - Accelerate Business AI
  * Same structure/style template as Modernize the Core:
  * Hero → Overview → Pillars → Capabilities → Engagement Journey → Why SBA → CTA
  * Brand: red #E7000B · white #FFFFFF · black #000000
@@ -56,7 +56,7 @@ export const ACCELERATE_BUSINESS_AI = {
         painTitle: 'Data Leakage & Shadow AI Exposure',
         painCopy: 'Employees feed proprietary IP into unvetted public models.',
         resolution:
-          'SBA deploys Ethana—an ISO 27001-certified internal AI workspace with automated PII masking.',
+          'SBA deploys Ethana-an ISO 27001-certified internal AI workspace with automated PII masking.',
       },
       {
         painTitle: 'Hallucinations & Ungoverned Outputs',
@@ -77,7 +77,7 @@ export const ACCELERATE_BUSINESS_AI = {
         capabilities: [
           {
             title: 'Conversax.ai',
-            body: 'Omnichannel contact-center modernization across voice, WhatsApp, webchat, and email—utilizing Indian-accent speech AI, real-time intent detection, and automated conversation scoring.',
+            body: 'Omnichannel contact-center modernization across voice, WhatsApp, webchat, and email-utilizing Indian-accent speech AI, real-time intent detection, and automated conversation scoring.',
           },
           {
             title: 'Pravaah',
@@ -115,7 +115,7 @@ export const ACCELERATE_BUSINESS_AI = {
         capabilities: [
           {
             title: 'AI Security Services',
-            body: 'Comprehensive vulnerability assessment and red-team testing of LLMs, RAG systems, and AI supply chains—aligned with the OWASP Top 10 for LLMs to prevent prompt injection and data poisoning.',
+            body: 'Comprehensive vulnerability assessment and red-team testing of LLMs, RAG systems, and AI supply chains-aligned with the OWASP Top 10 for LLMs to prevent prompt injection and data poisoning.',
           },
           {
             title: 'Ethana (Internal AI Workspace & Control)',
@@ -135,7 +135,7 @@ export const ACCELERATE_BUSINESS_AI = {
     scenarios: [
       {
         title: 'Conversax.ai',
-        body: 'Omnichannel contact-center modernization across voice, WhatsApp, webchat, and email—utilizing Indian-accent speech AI, real-time intent detection, and automated conversation scoring',
+        body: 'Omnichannel contact-center modernization across voice, WhatsApp, webchat, and email-utilizing Indian-accent speech AI, real-time intent detection, and automated conversation scoring',
       },
       {
         title: 'Pravaah',

@@ -1,5 +1,5 @@
-/**
- * Customer logos — every image in /public/logos/customers/
+﻿/**
+ * Customer logos - every image in /public/logos/customers/
  * Drop a new file in that folder and add an entry here (or ask to resync).
  */
 

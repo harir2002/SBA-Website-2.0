@@ -28,7 +28,7 @@ const NODES = CAPABILITIES.map((cap, i) => {
 
 export default function CapabilityDiagram() {
   const reduceMotion = useReducedMotion()
-      const NODE_R = 12   // outer node radius — large enough for 2 lines of text
+      const NODE_R = 12   // outer node radius - large enough for 2 lines of text
 
   return (
     <div
@@ -84,7 +84,7 @@ export default function CapabilityDiagram() {
           )
         })}
 
-        {/* ── Center node — "SBA" ── */}
+        {/* ── Center node - "SBA" ── */}
         <motion.g
           initial={reduceMotion ? false : { opacity: 0, scale: 0.3 }}
           animate={{ opacity: 1, scale: 1 }}

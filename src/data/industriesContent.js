@@ -1,5 +1,5 @@
-/**
- * CMS-style industry content — single source for overview + detail templates.
+﻿/**
+ * CMS-style industry content - single source for overview + detail templates.
  * Capability ids match capabilities.js for RelatedCapabilities links.
  */
 
@@ -52,7 +52,7 @@ export const INDUSTRY_OVERVIEW = {
     headline: 'Industry knowledge changes the outcome.',
     body: [
       'Technology transformation cannot be separated from the way an organisation operates. The systems that matter, the risks that must be controlled, the data that drives decisions, and the workflows that shape customer experience are different in every sector.',
-      'SBA combines enterprise engineering depth with an understanding of sector-specific operating realities—helping clients modernise critical foundations, protect continuity, build connected experiences, and apply AI with purpose.',
+      'SBA combines enterprise engineering depth with an understanding of sector-specific operating realities-helping clients modernise critical foundations, protect continuity, build connected experiences, and apply AI with purpose.',
     ],
   },
   cards: [
@@ -190,7 +190,7 @@ export const INDUSTRY_PAGES = {
     },
     promise: {
       headline: 'Modernisation without compromising stability.',
-      body: 'SBA brings together the capabilities BFSI organisations need to change with confidence: digital core modernisation, secure hybrid cloud, zero-trust controls, cyber resilience, observability, and 24x7 managed operations.\n\nWe help strengthen every layer around critical financial services—so transformation improves performance without creating fragility.',
+      body: 'SBA brings together the capabilities BFSI organisations need to change with confidence: digital core modernisation, secure hybrid cloud, zero-trust controls, cyber resilience, observability, and 24x7 managed operations.\n\nWe help strengthen every layer around critical financial services-so transformation improves performance without creating fragility.',
       supportingLine: null,
       visualKey: 'bfsi-layers',
       layers: [
@@ -240,7 +240,7 @@ export const INDUSTRY_PAGES = {
     },
     whySba: {
       headline: 'One connected partner for critical financial technology.',
-      body: 'BFSI transformation cannot be divided between separate infrastructure, cloud, security, recovery, and operations vendors. SBA brings those disciplines together around one accountable engineering model—helping financial organisations modernise the core while maintaining the security, governance, and continuity their customers depend on.',
+      body: 'BFSI transformation cannot be divided between separate infrastructure, cloud, security, recovery, and operations vendors. SBA brings those disciplines together around one accountable engineering model-helping financial organisations modernise the core while maintaining the security, governance, and continuity their customers depend on.',
       proofStrip:
         'Core Modernisation · Secure Hybrid Cloud · Zero Trust · Cyber Recovery · 24x7 Operations',
     },
@@ -264,7 +264,7 @@ export const INDUSTRY_PAGES = {
       eyebrow: 'MANUFACTURING',
       headline: 'Keep production, supply chains, and operations moving as one',
       subheadline: 'Secure the plant. Modernise the core. Build operational resilience.',
-      body: 'SBA helps manufacturers connect and protect ERP, production, engineering, supply-chain, and operational environments—building a more resilient foundation for continuous performance.',
+      body: 'SBA helps manufacturers connect and protect ERP, production, engineering, supply-chain, and operational environments-building a more resilient foundation for continuous performance.',
       primaryCta: { label: "Let's Connect", href: '#contact' },
       visualKey: 'manufacturing',
       fullHeight: true,
@@ -296,7 +296,7 @@ export const INDUSTRY_PAGES = {
     },
     promise: {
       headline: 'Technology that understands the cost of interruption.',
-      body: 'SBA helps manufacturers strengthen the digital and operational foundations behind the plant. We modernise ERP and data-centre environments, secure networks and endpoints, improve visibility across critical systems, and maintain recovery readiness across the enterprise.\n\nThe result is a more resilient operational environment—built to support production, engineering, supply chain, and growth.',
+      body: 'SBA helps manufacturers strengthen the digital and operational foundations behind the plant. We modernise ERP and data-centre environments, secure networks and endpoints, improve visibility across critical systems, and maintain recovery readiness across the enterprise.\n\nThe result is a more resilient operational environment-built to support production, engineering, supply chain, and growth.',
       supportingLine: null,
       visualKey: 'manufacturing-layers',
       layers: [
@@ -387,7 +387,7 @@ export const INDUSTRY_PAGES = {
     },
     whySba: {
       headline: 'One view of the factory, the data centre, and the enterprise.',
-      body: 'SBA does not treat infrastructure, production systems, ERP, security, and operations as disconnected technology domains. We engineer them as one operational ecosystem—reducing risk, improving visibility, and supporting uninterrupted business performance.',
+      body: 'SBA does not treat infrastructure, production systems, ERP, security, and operations as disconnected technology domains. We engineer them as one operational ecosystem-reducing risk, improving visibility, and supporting uninterrupted business performance.',
       proofStrip:
         'ERP Modernisation · Production Network Security · Endpoint Protection · Cyber Resilience · 24x7 Observability',
     },
@@ -558,7 +558,7 @@ export const INDUSTRY_PAGES = {
       eyebrow: 'DIVERSIFIED ENTERPRISES',
       headline: 'Technology engineered around the way your organisation operates',
       subheadline: 'Modern infrastructure. Practical AI. Secure operations.',
-      body:'SBA brings infrastructure, practical AI, security, digital engineering, and managed operations together for diverse industries including media and entertainment, construction and infrastructure, real estate, research institutions, and medico-legal services—helping complex organisations stay secure, resilient, and ready to evolve.',
+      body:'SBA brings infrastructure, practical AI, security, digital engineering, and managed operations together for diverse industries including media and entertainment, construction and infrastructure, real estate, research institutions, and medico-legal services-helping complex organisations stay secure, resilient, and ready to evolve.',
       primaryCta: { label: "Let's Connect", href: '#contact' },
       visualKey: 'diversified',
       fullHeight: true,
@@ -594,7 +594,7 @@ export const INDUSTRY_PAGES = {
     },
     promise: {
       headline: 'A connected technology foundation for distinctive enterprise needs.',
-      body: 'SBA helps specialised organisations move beyond isolated technology investments. We bring together modern infrastructure, intelligent automation, secure digital workflows, resilient operations, and managed support—so technology becomes a dependable platform for growth rather than a source of friction.',
+      body: 'SBA helps specialised organisations move beyond isolated technology investments. We bring together modern infrastructure, intelligent automation, secure digital workflows, resilient operations, and managed support-so technology becomes a dependable platform for growth rather than a source of friction.',
       supportingLine: null,
       visualKey: 'diversified-layers',
       layers: [
@@ -702,7 +702,7 @@ export const INDUSTRY_PAGES = {
     },
     whySba: {
       headline: 'Start focused. Build value. Extend with confidence.',
-      body: 'SBA works well in environments where a standard technology approach is not enough. We can begin with a specific high-value need—such as an AI workflow, infrastructure upgrade, customer-operation improvement, or resilience requirement—and extend value through our connected capabilities.\n\nThis gives clients the flexibility to start where the need is greatest, while gaining access to a partner that can support the broader technology environment as requirements evolve.',
+      body: 'SBA works well in environments where a standard technology approach is not enough. We can begin with a specific high-value need-such as an AI workflow, infrastructure upgrade, customer-operation improvement, or resilience requirement-and extend value through our connected capabilities.\n\nThis gives clients the flexibility to start where the need is greatest, while gaining access to a partner that can support the broader technology environment as requirements evolve.',
       proofStrip:
         'Advanced Infrastructure · Practical AI · Connected Workflows · Cyber Resilience · Managed Operations',
     },

@@ -1,5 +1,5 @@
 /**
- * CapabilityCarousel — homepage hero; thin wrapper over shared HeroCarousel.
+ * CapabilityCarousel - homepage hero; thin wrapper over shared HeroCarousel.
  */
 
 import { CAPABILITIES } from '../../data/capabilities'

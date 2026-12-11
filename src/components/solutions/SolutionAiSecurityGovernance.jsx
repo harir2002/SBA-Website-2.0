@@ -1,4 +1,4 @@
-import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
+﻿import { SOLUTION_ACCENT } from '../../data/solutions/modernizeTheCore'
 import ScrollReveal, { ScrollStagger } from '../home/ScrollReveal'
 import SolutionJourney from './SolutionJourney'
 
@@ -12,7 +12,7 @@ const ASSURANCES_DEFAULT = [
 ]
 
 /**
- * AI Security & Governance — deployment journey + assurance panel.
+ * AI Security & Governance - deployment journey + assurance panel.
  * Journey visual matches other solution pages; assurance panel is additive.
  */
 export default function SolutionAiSecurityGovernance({ security, accent = SOLUTION_ACCENT }) {

@@ -1,6 +1,6 @@
 /**
- * LifeAtSbaCarousel — single-frame culture photo carousel for /careers.
- * Opacity crossfade only — no scale, blur, or CSS filters on photos.
+ * LifeAtSbaCarousel - single-frame culture photo carousel for /careers.
+ * Opacity crossfade only - no scale, blur, or CSS filters on photos.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'

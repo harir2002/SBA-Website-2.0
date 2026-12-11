@@ -1,5 +1,5 @@
-/**
- * Solution Page 5 — Operate with Assurance
+﻿/**
+ * Solution Page 5 - Operate with Assurance
  * Brand: red #E7000B · white #FFFFFF · black #000000
  * Matches shared solution-page format (compact hero + footer form CTA).
  */

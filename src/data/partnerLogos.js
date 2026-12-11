@@ -1,5 +1,5 @@
-/**
- * Partner logos — every image in /public/logos/partners/
+﻿/**
+ * Partner logos - every image in /public/logos/partners/
  * Drop a new file in that folder and add an entry here (or ask to resync).
  */
 

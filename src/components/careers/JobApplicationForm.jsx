@@ -1,5 +1,5 @@
 /**
- * JobApplicationForm — frontend-only application UI.
+ * JobApplicationForm - frontend-only application UI.
  * Does not upload files, send email, or call a fake API.
  */
 
@@ -230,7 +230,7 @@ export default function JobApplicationForm({ job }) {
   }
 
   const mailtoHref = `mailto:hr@sbainfo.in?subject=${encodeURIComponent(
-    `Application — ${job.title}`,
+    `Application - ${job.title}`,
   )}`
 
   if (submittedNotice) {

@@ -1,5 +1,5 @@
-/**
- * Careers job listings — CMS/ATS-ready shape.
+﻿/**
+ * Careers job listings - CMS/ATS-ready shape.
  * Replace this module later with Airtable / Notion / headless CMS / ATS feed.
  */
 

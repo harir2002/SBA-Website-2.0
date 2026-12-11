@@ -1,9 +1,9 @@
-/**
+﻿/**
  * Capability data for the CapabilityCarousel.
  *
  * Images are text-free visuals only (same filenames as before).
  * All eyebrow / heading / description / CTA copy is rendered by
- * CapabilityCarousel.jsx as DOM text — never baked into the image.
+ * CapabilityCarousel.jsx as DOM text - never baked into the image.
  */
 
 const imageModules = import.meta.glob(
@@ -35,7 +35,7 @@ export const CAPABILITIES = [
     description:
       "Legacy systems shouldn't hold back tomorrow's ambitions. We re-engineer your technology foundation for the speed, scale, and agility modern enterprises demand.",
     sectionDescription:
-      'Engineer a high-performance, resilient technology foundation — modernized around the workloads your business cannot afford to interrupt.',
+      'Engineer a high-performance, resilient technology foundation - modernized around the workloads your business cannot afford to interrupt.',
     ctaShort: 'Explore Modernization',
     link: '/solutions/modernize-the-core',
     image: getImage('Modernize the core-optimized','Modernize the core','Modernize the Core',),
@@ -105,7 +105,7 @@ export const CAPABILITIES = [
     image: getImage('Engineered-for-Your-Industry-optimized','Engineered for Your Industry',),
     alt: 'Operate with Assurance visual',
     objectPosition: 'right center',
-    /* Already balanced — keep near-native scale */
+    /* Already balanced - keep near-native scale */
     imageZoom: 1.04,
     imageOrigin: 'center center',
   },

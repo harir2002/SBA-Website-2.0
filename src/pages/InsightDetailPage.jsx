@@ -1,5 +1,5 @@
-/**
- * InsightDetailPage — /insights/:slug (case studies + blogs)
+﻿/**
+ * InsightDetailPage - /insights/:slug (case studies + blogs)
  */
 
 import { useEffect } from 'react'

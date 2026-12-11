@@ -1,5 +1,5 @@
-/**
- * SearchPage — local content search via ?q=
+﻿/**
+ * SearchPage - local content search via ?q=
  */
 
 import { useMemo } from 'react'

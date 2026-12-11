@@ -1,5 +1,5 @@
-/**
- * ProofStats — count-up metrics matching homepage TrustMetrics motion.
+﻿/**
+ * ProofStats - count-up metrics matching homepage TrustMetrics motion.
  */
 
 import { useEffect, useRef, useState } from 'react'

@@ -1,12 +1,12 @@
-/**
- * About page content — SBA brand narrative.
+﻿/**
+ * About page content - SBA brand narrative.
  * Leadership: names + roles only as approved. No invented bios.
  */
 
 export const ABOUT_PROOF = [
   { value: 30, suffix: '+', label: 'Years of Enterprise Trust' },
   { value: 300, suffix: '+', label: 'Enterprise Clients' },
-  { value: 'Enduring', label: 'Client Partnerships' },
+  { value: 'Enduring', label: 'Client and OEM Partnerships' },
 ]
 
 export const ABOUT_PILLARS = [
@@ -136,7 +136,7 @@ export const ABOUT_VALUES = [
     id: 'problem-solving',
     title: 'Problem Solving & Customer Centricity',
     description:
-      'We begin with the real business challenge—not a predetermined technology answer. We listen closely, think deeply, and design around what matters most to our clients.',
+      'We begin with the real business challenge-not a predetermined technology answer. We listen closely, think deeply, and design around what matters most to our clients.',
   },
   {
     id: 'adaptability',
@@ -148,7 +148,7 @@ export const ABOUT_VALUES = [
     id: 'teamwork',
     title: 'TeamWork',
     description:
-      'Complex outcomes require diverse expertise working as one. We collaborate across teams, partners, and client stakeholders to solve the whole problem—not just our part of it.',
+      'Complex outcomes require diverse expertise working as one. We collaborate across teams, partners, and client stakeholders to solve the whole problem-not just our part of it.',
   },
 ]
 
@@ -169,7 +169,7 @@ export const ABOUT_LEADERSHIP = [
     photo: '/images/leadership/Venkatesh A.jpg',
     linkedin: 'https://www.linkedin.com/in/venkatesh-anantha-narayanan-13321a393',
     profile:
-      "Leads SBA's growth agenda across markets and offerings—strengthening client relationships and expanding SBA's enterprise footprint.",
+      "Leads SBA's growth agenda across markets and offerings-strengthening client relationships and expanding SBA's enterprise footprint.",
   },
   {
     id: 'sathyanathan',

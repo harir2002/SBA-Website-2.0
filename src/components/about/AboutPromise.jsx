@@ -31,7 +31,7 @@ export default function AboutPromise() {
             transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
           >
             <p>
-              Every enterprise is under pressure to move faster—modernising core
+              Every enterprise is under pressure to move faster-modernising core
               systems, connecting new platforms, responding to threats, making data
               useful, and adopting AI.
             </p>

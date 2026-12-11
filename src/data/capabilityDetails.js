@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Detail-grid copy for each capability (text-only 3-column blocks).
  * Placeholder sub-items until final content is approved.
  */
@@ -326,7 +326,7 @@ export const CAPABILITY_DETAIL_GRIDS = {
         {
           title: 'Conversax.ai',
           description:
-            'Omnichannel contact-center modernization across voice, WhatsApp, webchat, and email — using Indian-accent speech AI, intent detection, and automated conversation scoring',
+            'Omnichannel contact-center modernization across voice, WhatsApp, webchat, and email - using Indian-accent speech AI, intent detection, and automated conversation scoring',
         },
         {
           title: 'Pravaah',
@@ -369,7 +369,7 @@ export const CAPABILITY_DETAIL_GRIDS = {
             'Assessment and protection of LLMs, RAG systems, and AI supply chains, including prompt-injection testing, OWASP-aligned assessments, and model-vulnerability scanning',
         },
         {
-          title: 'Ethana — Internal AI Workspace & Control',
+          title: 'Ethana - Internal AI Workspace & Control',
           description:
             'An ISO 27001-certified internal AI workspace and control suite for approved GenAI use, PII masking, and visibility into shadow-AI activity',
         },

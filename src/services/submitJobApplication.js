@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Job application submission boundary.
  *
- * TODO — Backend integration (do not implement in the frontend build yet):
+ * TODO - Backend integration (do not implement in the frontend build yet):
  * When connected, submitJobApplication must:
  * - Receive multipart/form-data securely.
  * - Require server-side auth for admin access only (not for public applicants).
@@ -32,7 +32,7 @@
  * @property {string} currentLocation
  * @property {string} yearsOfExperience
  * @property {string} linkedinUrl
- * @property {File|null} resumeFile — kept in memory only; not uploaded yet
+ * @property {File|null} resumeFile - kept in memory only; not uploaded yet
  * @property {string} [coverNote]
  * @property {boolean} consent
  */

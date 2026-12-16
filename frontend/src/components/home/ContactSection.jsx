@@ -340,14 +340,7 @@ export default function ContactSection({ variant = 'page' }) {
               Thank you - we have received your enquiry.
             </p>
             <p className="mt-2 font-body text-sm text-white/55">
-              Our team will follow up shortly. For a faster response, email{' '}
-              <a
-                href="mailto:hr@sbainfo.in"
-                className="font-semibold text-primary-red underline-offset-2 hover:underline"
-              >
-                hr@sbainfo.in
-              </a>
-              .
+              Our team will follow up shortly.
             </p>
             <button
               type="button"

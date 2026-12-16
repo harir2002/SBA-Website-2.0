@@ -1,6 +1,8 @@
 
 require('dotenv').config();
 
+const fs = require('node:fs');
+const path = require('node:path');
 const express = require('express');
 
 const {
@@ -42,6 +44,16 @@ const app = express();
 
 const PORT = Number(process.env.PORT || 5000);
 const HOST = process.env.HOST || '127.0.0.1';
+const frontendDist = path.resolve(
+  process.env.FRONTEND_DIST ||
+  path.join(__dirname, '../frontend/dist')
+);
+const frontendIndex = path.join(frontendDist, 'index.html');
+const serveFrontend = fs.existsSync(frontendIndex);
+
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 
 const allowedOrigins = (
   process.env.FRONTEND_ORIGINS || ''
@@ -105,6 +117,24 @@ app.use('/api/contact', contactRoutes);
 // Administrator session middleware and routes
 app.use('/api/admin', sessionMiddleware);
 app.use('/api/admin', adminRoutes);
+
+if (serveFrontend) {
+  app.use(express.static(frontendDist, {
+    index: false,
+    fallthrough: true
+  }));
+
+  app.use((req, res, next) => {
+    if (
+      (req.method !== 'GET' && req.method !== 'HEAD') ||
+      req.path.startsWith('/api')
+    ) {
+      return next();
+    }
+
+    res.sendFile(frontendIndex);
+  });
+}
 
 // Unknown routes
 app.use((req, res) => {

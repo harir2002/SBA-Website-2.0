@@ -27,7 +27,7 @@ ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=5173
 ENV FRONTEND_DIST=/app/frontend/dist
-ENV FRONTEND_ORIGINS=https://www.sbainfo.in,https://sbainfo.in
+ENV FRONTEND_ORIGINS=https://web.sbainfo.in
 
 COPY backend/ ./backend/
 COPY --from=backend /app/backend/node_modules ./backend/node_modules

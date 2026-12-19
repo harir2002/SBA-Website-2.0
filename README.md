@@ -183,7 +183,7 @@ npm --prefix backend run jobs:sync
 With the backend running:
 
 ```bash
-npm --prefix frontend run sitemap -- https://www.sbainfo.in
+npm --prefix frontend run sitemap -- https://web.sbainfo.in
 ```
 
 The sitemap includes active vacancies when regenerated.
@@ -631,16 +631,16 @@ The website includes Search Engine Optimization (SEO), Answer Engine Optimizatio
 
 ### Production Domain
 
-**Official Domain:** https://www.sbainfo.in/
+**Official Domain:** https://web.sbainfo.in/
 
-**Sitemap:** https://www.sbainfo.in/sitemap.xml
+**Sitemap:** https://web.sbainfo.in/sitemap.xml
 
-**Robots Configuration:** https://www.sbainfo.in/robots.txt
+**Robots Configuration:** https://web.sbainfo.in/robots.txt
 
 ### Sitemap Generation
 
 ```bash
-npm run sitemap -- https://www.sbainfo.in
+npm run sitemap -- https://web.sbainfo.in
 ```
 
 The sitemap is generated in `public/sitemap.xml` and included in the production build.
@@ -716,7 +716,7 @@ http://localhost:4173
 | `npm run lint` | Validate frontend and backend source code |
 | `npm run test` | Start automated test runner |
 | `npm run test -- --run` | Execute automated tests once |
-| `npm run sitemap -- https://www.sbainfo.in` | Generate the production XML sitemap |
+| `npm run sitemap -- https://web.sbainfo.in` | Generate the production XML sitemap |
 
 Vite automatically selects another available port if the default port is occupied.
 
@@ -1905,7 +1905,7 @@ The tested frontend functionality is operational. Backend-dependent functionalit
 
 **Project:** SBA Info Solutions — Website 2.0
 **Testing Environment:** Local Development and Production Preview
-**Production Domain:** [https://www.sbainfo.in/](https://www.sbainfo.in/)
+**Production Domain:** [https://web.sbainfo.in/](https://web.sbainfo.in/)
 **Last Updated:** 05 December 2026
 
 ### 1. Testing Objectives
@@ -2070,7 +2070,7 @@ The jsdom environment reported scrollTo implementation messages. These messages 
 ### 10. Production Domain and Sitemap Verification
 
 **Test Date:** 05 December 2026
-**Production Domain:** [https://www.sbainfo.in/](https://www.sbainfo.in/)
+**Production Domain:** [https://web.sbainfo.in/](https://web.sbainfo.in/)
 
 | Test Scenario                      | Actual Result                    | Status |
 | ---------------------------------- | -------------------------------- | ------ |
@@ -2100,7 +2100,7 @@ The jsdom environment reported scrollTo implementation messages. These messages 
 
 Internal search pages and duplicate home routes are excluded from the sitemap.
 
-**Sitemap URL:** [https://www.sbainfo.in/sitemap.xml](https://www.sbainfo.in/sitemap.xml)
+**Sitemap URL:** [https://web.sbainfo.in/sitemap.xml](https://web.sbainfo.in/sitemap.xml)
 
 #### robots.txt Configuration
 
@@ -2108,7 +2108,7 @@ Internal search pages and duplicate home routes are excluded from the sitemap.
 User-agent: *
 Disallow:
 
-Sitemap: https://www.sbainfo.in/sitemap.xml
+Sitemap: https://web.sbainfo.in/sitemap.xml
 ```
 
 The current robots.txt configuration permits crawler access at the robots.txt level. Any crawler-specific restrictions require company approval.

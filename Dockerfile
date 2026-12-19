@@ -25,7 +25,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
-ENV PORT=5173
+ENV PORT=5301
 ENV FRONTEND_DIST=/app/frontend/dist
 ENV FRONTEND_ORIGINS=https://web.sbainfo.in
 
@@ -36,6 +36,6 @@ COPY frontend/src/data/careers/jobs.js ./frontend/src/data/careers/jobs.js
 
 WORKDIR /app/backend
 
-EXPOSE 5173
+EXPOSE 5301
 
 CMD ["node", "server.js"]

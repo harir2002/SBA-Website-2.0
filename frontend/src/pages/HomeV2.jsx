@@ -21,7 +21,7 @@ export default function HomeV2() {
   })
 
   return (
-    <div className="home-v2 min-h-screen bg-black text-white">
+    <div className="home-v2 min-h-screen bg-white text-black">
       <PageScrollProgress />
       <Header />
 

@@ -43,7 +43,7 @@ export default function SolutionEngineeringBlueprint({
   return (
     <section
       id={sectionId}
-      className="solution-section relative overflow-x-hidden border-t border-white/[0.06] bg-black"
+      className="solution-section relative overflow-x-hidden border-t border-black/10 bg-white"
       aria-labelledby={headingId}
       style={{ scrollMarginTop: '140px' }}
     >
@@ -52,7 +52,7 @@ export default function SolutionEngineeringBlueprint({
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 50% 40% at 50% 15%, rgba(231,0,11,0.08) 0%, transparent 60%)',
+            'radial-gradient(ellipse 50% 40% at 50% 15%, rgba(231,0,11,0.03) 0%, transparent 60%)',
         }}
       />
 
@@ -66,7 +66,7 @@ export default function SolutionEngineeringBlueprint({
           </p>
           <h2
             id={headingId}
-            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-white sm:text-4xl"
+            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-black sm:text-4xl"
           >
             {engineering.headline}
           </h2>
@@ -76,11 +76,11 @@ export default function SolutionEngineeringBlueprint({
         {zones.length ? (
           <div className="mt-12" role="group" aria-label={mapLabel}>
             <div className="mb-6 flex flex-col items-center gap-3 sm:mb-8">
-              <p className="font-heading text-[0.65rem] font-bold tracking-[0.2em] text-white/50 uppercase">
+              <p className="font-heading text-[0.65rem] font-bold tracking-[0.2em] 	text-black/65 uppercase">
                 {mapLabel}
               </p>
               <div
-                className="hidden h-px w-full max-w-md bg-gradient-to-r from-transparent via-white/25 to-transparent sm:block"
+                className="hidden h-px w-full max-w-md bg-gradient-to-r from-transparent via-black/20 to-transparent sm:block"
                 aria-hidden="true"
               />
             </div>
@@ -98,7 +98,7 @@ export default function SolutionEngineeringBlueprint({
                 return (
                   <li
                     key={zone.id}
-                    className={`group relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#0A0A0A] p-5 text-left transition-[background-color,border-color,transform,box-shadow] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_14px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)] sm:p-6 ${fiveColSpan}`}
+                    className={`group relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-black/10 bg-white p-5 text-left transition-[background-color,border-color,transform,box-shadow] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#fff5f5] [@media(hover:hover)]:hover:shadow-[0_14px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#fff5f5] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)] sm:p-6 ${fiveColSpan}`}
                   >
                     <span
                       className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-active:opacity-100"
@@ -117,15 +117,15 @@ export default function SolutionEngineeringBlueprint({
                       </span>
                       {i < zoneCount - 1 ? (
                         <span
-                          className="hidden h-px flex-1 bg-white/10 lg:block"
+                          className="hidden h-px flex-1 bg-black/10 lg:block"
                           aria-hidden="true"
                         />
                       ) : null}
                     </div>
-                    <h3 className="mt-4 font-heading text-base font-bold leading-snug text-white sm:text-lg">
+                    <h3 className="mt-4 font-heading text-base font-bold leading-snug text-black sm:text-lg">
                       {zone.label}
                     </h3>
-                    <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-white/60">
+                    <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-black/70">
                       {zone.detail}
                     </p>
                   </li>
@@ -138,14 +138,14 @@ export default function SolutionEngineeringBlueprint({
         {/* Lifecycle steps - same visual language as other solution journeys */}
         {steps.length ? (
           <div className="mt-16">
-            <p className="font-heading text-[0.65rem] font-bold tracking-[0.2em] text-white/50 uppercase">
+            <p className="font-heading text-[0.65rem] font-bold tracking-[0.2em] 	text-black/65 uppercase">
               {cycleLabel}
             </p>
 
             <div className="mt-10 hidden lg:block" aria-live="polite">
               <ol className="relative grid grid-cols-4 gap-6 text-left">
                 <div
-                  className="pointer-events-none absolute top-5 right-8 left-8 h-px bg-white/15"
+                  className="pointer-events-none absolute top-5 right-8 left-8 h-px bg-black/15"
                   aria-hidden="true"
                 />
                 <motion.div
@@ -175,8 +175,9 @@ export default function SolutionEngineeringBlueprint({
                       <motion.span
                         className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full font-heading text-sm font-extrabold text-white"
                         style={{
-                          backgroundColor: passed ? accent : '#1a1a1a',
-                          border: passed ? 'none' : '1px solid rgba(255,255,255,0.2)',
+                          backgroundColor: passed ? accent : '#ffffff',
+                          color: passed ? '#ffffff' : '#000000',
+                          border: passed ? 'none' : '1px solid rgba(0,0,0,0.20)',
                         }}
                         animate={
                           !reduceMotion && isActive
@@ -206,14 +207,14 @@ export default function SolutionEngineeringBlueprint({
                       </motion.span>
                       <h3
                         className="mt-5 font-heading text-base font-bold"
-                        style={{ color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.45)' }}
+                        style={{ color: isActive ? '#000000' : 'rgba(0,0,0,0.65)' }}
                       >
                         {step.title}
                       </h3>
                       <p
                         className="mt-3 font-body text-sm leading-relaxed"
                         style={{
-                          color: isActive ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.28)',
+                          color: isActive ? '	rgba(0,0,0,0.80)' : 'rgba(0,0,0,0.60)',
                         }}
                       >
                         {step.body}
@@ -226,7 +227,7 @@ export default function SolutionEngineeringBlueprint({
 
             <ol className="relative mt-10 space-y-0 text-left lg:hidden" aria-live="polite">
               <div
-                className="pointer-events-none absolute top-3 bottom-3 left-[15px] w-px bg-white/15"
+                className="pointer-events-none absolute top-3 bottom-3 left-[15px] w-px bg-black/15"
                 aria-hidden="true"
               />
               <motion.div
@@ -250,7 +251,7 @@ export default function SolutionEngineeringBlueprint({
                       className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-heading text-xs font-extrabold text-white"
                       style={{
                         backgroundColor: passed ? accent : '#1a1a1a',
-                        border: passed ? 'none' : '1px solid rgba(255,255,255,0.2)',
+                        border: passed ? 'none' : '1px solid rgba(0,0,0,0.20)',
                         boxShadow: isActive ? '0 0 0 3px rgba(231,0,11,0.35)' : 'none',
                       }}
                       aria-hidden="true"
@@ -260,14 +261,14 @@ export default function SolutionEngineeringBlueprint({
                     <div className="min-w-0 flex-1">
                       <h3
                         className="font-heading text-base font-bold"
-                        style={{ color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.45)' }}
+                        style={{ color: isActive ? '#000000' : 'rgba(0,0,0,0.65)' }}
                       >
                         {step.title}
                       </h3>
                       <p
                         className="mt-2 font-body text-sm leading-relaxed"
                         style={{
-                          color: isActive ? 'rgba(255,255,255,0.72)' : 'rgba(255,255,255,0.3)',
+                          color: isActive ? 'rgba(0,0,0,0.80)' : '	rgba(0,0,0,0.60)',
                         }}
                       >
                         {step.body}

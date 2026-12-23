@@ -22,7 +22,7 @@ export default function CareersBanner() {
           min-height: 580px;
           overflow: hidden;
           isolation: isolate;
-          background: #000000;
+          background: #ffffff;
         }
 
         .join-team-image {
@@ -55,19 +55,14 @@ export default function CareersBanner() {
           position: absolute;
           inset: 0;
           z-index: -1;
-          background:
-            linear-gradient(
-              90deg,
-              rgba(5, 5, 5, 0.96) 0%,
-              rgba(5, 5, 5, 0.84) 38%,
-              rgba(5, 5, 5, 0.42) 65%,
-              rgba(5, 5, 5, 0.12) 100%
-            ),
-            linear-gradient(
-              180deg,
-              rgba(0, 0, 0, 0.18) 0%,
-              rgba(0, 0, 0, 0.42) 100%
-            );
+          background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 255, 255, 0.95) 30%,
+            rgba(255, 255, 255, 0.65) 48%,
+            rgba(255, 255, 255, 0.15) 70%,
+            transparent 100%
+          );
         }
 
         .join-team-content {
@@ -101,18 +96,12 @@ export default function CareersBanner() {
           }
 
           .join-team-overlay {
-            background:
-              linear-gradient(
-                90deg,
-                rgba(5, 5, 5, 0.94) 0%,
-                rgba(5, 5, 5, 0.80) 58%,
-                rgba(5, 5, 5, 0.38) 100%
-              ),
-              linear-gradient(
-                180deg,
-                rgba(0, 0, 0, 0.22) 0%,
-                rgba(0, 0, 0, 0.52) 100%
-              );
+            background: linear-gradient(
+              90deg,
+              rgba(255, 255, 255, 0.98) 0%,
+              rgba(255, 255, 255, 0.90) 58%,
+              rgba(255, 255, 255, 0.65) 100%
+            );
           }
 
           .join-team-content {
@@ -135,7 +124,7 @@ export default function CareersBanner() {
       <div className="join-team-content">
         <motion.h2
           id="careers-banner-heading"
-          className="font-heading text-[2.25rem] font-extrabold leading-tight text-white sm:text-5xl"
+          className="font-heading text-[2.25rem] font-extrabold leading-tight text-black sm:text-5xl"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -145,7 +134,7 @@ export default function CareersBanner() {
         </motion.h2>
 
         <motion.p
-          className="mt-3 font-body text-base text-white/65 sm:text-lg"
+          className="mt-3 font-body text-base text-black/75 sm:text-lg"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
@@ -162,7 +151,7 @@ export default function CareersBanner() {
         >
           <Link
             to="/careers"
-            className="group mt-5 inline-flex items-center justify-center gap-2 rounded-md border-[1.75px] border-primary-red bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 ease-out hover:scale-[1.03] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="group mt-5 inline-flex items-center justify-center gap-2 rounded-md border-[1.75px] border-primary-red bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 ease-out hover:scale-[1.03] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           >
             Join the SBA Team
             <span

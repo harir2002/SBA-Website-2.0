@@ -34,7 +34,7 @@ function LogoCard({ logo }) {
           decoding="async"
         />
       ) : (
-        <span className="font-body text-xs tracking-[0.18em] text-white/40 uppercase sm:text-sm">
+        <span className="font-body text-xs tracking-[0.18em] text-black/60 uppercase sm:text-sm">
           {label}
         </span>
       )}
@@ -46,7 +46,7 @@ export default function LogoMarquee({
   logos = DEFAULT_LOGOS,
   eyebrow = 'Our Partners',
   heading = 'Technology Partners We Work With',
-  headingClassName = 'text-white',
+  headingClassName = 'text-black',
   direction = 'forward',
   duration = 32,
   id = 'logo-marquee',
@@ -60,7 +60,7 @@ export default function LogoMarquee({
 
   return (
     <section
-      className="bg-black"
+      className="bg-white"
       aria-labelledby={headingId}
       data-placeholder={id}
     >

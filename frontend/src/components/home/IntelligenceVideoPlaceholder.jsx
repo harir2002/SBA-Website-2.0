@@ -168,7 +168,7 @@ export default function IntelligenceVideoPlaceholder() {
 }
 
   return (
-    <section ref={sectionRef} className="relative bg-black" aria-labelledby="intelligence-video-heading">
+    <section ref={sectionRef} className="relative bg-white" aria-labelledby="intelligence-video-heading">
       <div className="mx-auto max-w-[1440px] px-5 pt-12 pb-2 sm:px-6 sm:pt-16 sm:pb-4 lg:px-10 lg:pt-20">
         <ScrollReveal y={24}>
           <h2
@@ -176,7 +176,7 @@ export default function IntelligenceVideoPlaceholder() {
             className="mb-8 text-center font-heading text-2xl font-extrabold sm:text-3xl lg:text-4xl"
           >
             <span className="text-primary-red">Engineering</span>
-            <span className="text-white/70"> the modern, secure, and intelligent enterprise</span>
+            <span className="text-black"> the modern, secure, and intelligent enterprise</span>
           </h2>
         </ScrollReveal>
 

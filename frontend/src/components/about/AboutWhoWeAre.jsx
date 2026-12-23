@@ -8,7 +8,7 @@ export default function AboutWhoWeAre() {
 
   return (
     <section
-      className="relative bg-black text-white"
+      className="relative bg-white text-black"
       aria-labelledby="about-who-heading"
     >
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:py-16">
@@ -25,7 +25,7 @@ export default function AboutWhoWeAre() {
 
           <motion.h2
             id="about-who-heading"
-            className="mt-3 max-w-[18ch] font-heading text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.75rem]"
+            className="mt-3 max-w-[18ch] font-heading text-3xl font-extrabold leading-tight text-black sm:text-4xl lg:text-[2.75rem]"
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -35,7 +35,7 @@ export default function AboutWhoWeAre() {
           </motion.h2>
 
           <motion.div
-            className="mt-6 space-y-4 font-body text-sm leading-relaxed text-white/55 sm:text-base"
+            className="mt-6 space-y-4 font-body text-sm leading-relaxed text-black/70 sm:text-base"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -60,7 +60,7 @@ export default function AboutWhoWeAre() {
           </motion.div>
 
           <motion.blockquote
-            className="mt-8 border-l-[3px] border-primary-red pl-5 font-heading text-xl font-bold leading-snug text-white sm:text-2xl"
+            className="mt-8 border-l-[3px] border-primary-red pl-5 font-heading text-xl font-bold leading-snug text-black sm:text-2xl"
             initial={reduceMotion ? false : { opacity: 0, x: -12 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
             viewport={{ once: true }}

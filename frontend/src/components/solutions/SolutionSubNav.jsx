@@ -60,7 +60,7 @@ export default function SolutionSubNav({ anchors = [], accent = SOLUTION_ACCENT 
 
   return (
     <nav
-      className="solution-subnav sticky top-[var(--header-height,88px)] z-40 border-b border-white/[0.08] bg-black/95 backdrop-blur-md"
+      className="solution-subnav sticky top-[var(--header-height,88px)] z-40 border-b border-black/10 bg-white/95 backdrop-blur-md"
       aria-label="On this page"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
@@ -70,7 +70,7 @@ export default function SolutionSubNav({ anchors = [], accent = SOLUTION_ACCENT 
             return (
               <li key={item.id} className="flex shrink-0 items-center">
                 {i > 0 && (
-                  <span className="mx-2 text-white/25" aria-hidden="true">
+                  <span className="mx-2 text-black/30" aria-hidden="true">
                     ·
                   </span>
                 )}
@@ -78,16 +78,16 @@ export default function SolutionSubNav({ anchors = [], accent = SOLUTION_ACCENT 
                   href={`#${item.id}`}
                   className="solution-subnav__link whitespace-nowrap rounded-md px-2.5 py-2.5 font-heading text-sm font-semibold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:text-base"
                   style={{
-                    color: isActive ? accent : 'rgba(255,255,255,0.55)',
+                    color: isActive ? accent : '	rgba(0,0,0,0.70)',
                     outlineColor: accent,
                   }}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={() => setActive(item.id)}
                   onMouseEnter={(e) => {
-                    if (!isActive) e.currentTarget.style.color = '#FFFFFF'
+                    if (!isActive) e.currentTarget.style.color = accent
                   }}
                   onMouseLeave={(e) => {
-                    if (!isActive) e.currentTarget.style.color = 'rgba(255,255,255,0.55)'
+                    if (!isActive) e.currentTarget.style.color = '	rgba(0,0,0,0.70)'
                   }}
                 >
                   {item.label}

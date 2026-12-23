@@ -14,19 +14,18 @@ export default function AboutFinalCta() {
 
   return (
     <section
-      className="relative flex items-center overflow-hidden bg-black"
+      className="relative flex items-center overflow-hidden 	bg-white"
       aria-labelledby="about-final-heading"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div
           className="absolute inset-0"
           style={{
-            background:
-              'radial-gradient(ellipse 55% 45% at 50% 35%, rgba(231,0,11,0.14) 0%, transparent 58%), radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 50%)',
+            background: '#ffffff',
           }}
         />
         <div
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/15 to-transparent"
           aria-hidden="true"
         />
       </div>
@@ -44,7 +43,7 @@ export default function AboutFinalCta() {
 
         <motion.h2
           id="about-final-heading"
-          className="mt-5 font-heading text-[2.15rem] font-extrabold leading-[1.15] text-white sm:text-5xl lg:text-[3.15rem]"
+          className="mt-5 font-heading text-[2.15rem] font-extrabold leading-[1.15] text-black sm:text-5xl lg:text-[3.15rem]"
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -63,7 +62,7 @@ export default function AboutFinalCta() {
         />
 
         <motion.p
-          className="mx-auto mt-6 max-w-xl font-body text-sm leading-relaxed text-white/55 sm:text-base"
+          className="mx-auto mt-6 max-w-xl font-body text-sm leading-relaxed text-black/70 sm:text-base"
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -82,14 +81,14 @@ export default function AboutFinalCta() {
         >
           <Link
             to="/contact#enquiry"
-            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 	focus-visible:outline-primary-red"
           >
             Let's Connect
           </Link>
 
           <Link
             to="/solutions"
-            className="inline-flex items-center justify-center rounded-md border-2 border-white/40 bg-black px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red active:scale-[0.98] active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+            className="inline-flex items-center justify-center rounded-md border-2 border-black/30 	bg-white px-7 py-3.5 font-heading text-sm font-bold tracking-wide text-black uppercase transition-all duration-200 [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red active:scale-[0.98] active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           >
             EXPLORE OUR SOLUTIONS
           </Link>
@@ -98,7 +97,7 @@ export default function AboutFinalCta() {
 
         </motion.div>
 
-        <BrandMotto className="mt-16" />
+        <BrandMotto className="mt-16 [&>p]:text-black!" />
       </div>
     </section>
   )

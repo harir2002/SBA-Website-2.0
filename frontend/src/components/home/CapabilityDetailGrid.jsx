@@ -6,7 +6,7 @@ const EASE = [0.16, 1, 0.3, 1]
 function CapabilityCard({ item, index, columnIndex, reduceMotion }) {
   return (
     <motion.div
-      className="capability-card cap-detail-item min-h-[240px] w-full flex flex-col rounded-lg border border-primary-red bg-transparent p-5 text-left transition-colors duration-300 ease-out hover:border-[#ff2b35] active:border-[#ff2b35] hover:shadow-[0_0_20px_rgba(227,28,35,0.6),0_0_40px_rgba(227,28,35,0.3)] active:shadow-[0_0_20px_rgba(227,28,35,0.6),0_0_40px_rgba(227,28,35,0.3)]"
+      className="capability-card cap-detail-item min-h-[240px] w-full flex flex-col rounded-lg border border-primary-red bg-white p-5 text-left transition-colors duration-300 ease-out hover:border-[#ff2b35] active:border-[#ff2b35] hover:shadow-[0_0_20px_rgba(227,28,35,0.15),0_0_40px_rgba(227,28,35,0.08)] active:shadow-[0_0_20px_rgba(227,28,35,0.15),0_0_40px_rgba(227,28,35,0.08)]"
       initial={reduceMotion ? false : { opacity: 0, y: 10 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       whileHover={reduceMotion ? undefined : { y: -4 }}
@@ -22,7 +22,7 @@ function CapabilityCard({ item, index, columnIndex, reduceMotion }) {
         {item.title}
       </h5>
 
-      <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-white/[0.65]">
+      <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-black/70">
         {item.description}
       </p>
     </motion.div>
@@ -184,7 +184,7 @@ export default function CapabilityDetailGrid({ columns = [] }) {
                   ),
                 }}
               >
-                <h4 className="capability-aligned-heading font-heading text-[20px] font-bold leading-snug text-white sm:text-[22px]">
+                <h4 className="capability-aligned-heading font-heading text-[20px] font-bold leading-snug text-black sm:text-[22px]">
                   {column.heading}
                 </h4>
 

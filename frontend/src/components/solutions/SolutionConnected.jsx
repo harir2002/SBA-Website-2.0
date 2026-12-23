@@ -18,7 +18,7 @@ export default function SolutionConnected({ whySba }) {
   return (
     <section
       id="why-sba"
-      className="solution-section relative overflow-x-hidden border-t border-white/[0.06] bg-[#000000]"
+      className="solution-section relative overflow-x-hidden border-t border-black/10 bg-white"
       aria-labelledby="solution-why-heading"
       style={{ scrollMarginTop: '140px' }}
     >
@@ -34,7 +34,7 @@ export default function SolutionConnected({ whySba }) {
           </p>
           <h2
             id="solution-why-heading"
-            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-[#FFFFFF] sm:text-4xl"
+            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-black sm:text-4xl"
           >
             {whySba.headline}
           </h2>
@@ -43,21 +43,21 @@ export default function SolutionConnected({ whySba }) {
         <ScrollStagger className={gridClass} stagger={0.1} y={28}>
           {offerings.map((card) => {
             const className =
-              'group flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-all duration-200 ' +
+              'group flex h-full flex-col rounded-xl border border-black/10 bg-white p-6 transition-all duration-200 ' +
               '[@media(hover:hover)]:hover:-translate-y-0.5 ' +
               '[@media(hover:hover)]:hover:border-[rgba(231,0,11,0.7)] ' +
-              '[@media(hover:hover)]:hover:bg-[#180f13] ' +
+              '[@media(hover:hover)]:hover:	bg-[#fff5f5] ' +
               '[@media(hover:hover)]:hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] ' +
               'active:border-[rgba(231,0,11,0.7)] ' +
-              'active:bg-[#180f13] ' +
+              'active:	bg-[#fff5f5] ' +
               'active:shadow-[0_0_28px_rgba(231,0,11,0.10)] ' +
               'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2'
             const inner = (
               <>
-                <h3 className="min-h-[3.5rem] font-heading text-lg font-bold leading-snug text-[#FFFFFF]">
+                <h3 className="min-h-[3.5rem] font-heading text-lg font-bold leading-snug text-black">
                 {card.title}
                 </h3>
-                <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-[rgba(255,255,255,0.55)]">
+                <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-black/70">
                   {card.body}
                 </p>
                 {card.href ? (

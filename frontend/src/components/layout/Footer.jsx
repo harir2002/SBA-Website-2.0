@@ -53,7 +53,7 @@ function FooterNavLink({ to, children }) {
     'font-body text-sm transition-colors duration-200 max-lg:flex max-lg:min-h-[44px] max-lg:w-full max-lg:items-center',
     isPressed
       ? 'text-primary-red'
-      : 'text-white/55 [@media(hover:hover)]:hover:text-primary-red',
+      : 'text-black/70 [@media(hover:hover)]:hover:text-primary-red',
     'active:text-primary-red',
   ].join(' ')
 
@@ -81,7 +81,7 @@ export default function Footer({ hideContactForm = false }) {
   const reduceMotion = useReducedMotion()
 
   return (
-    <footer className="bg-black">
+    <footer className="bg-white">
       <motion.div
         className="mx-auto max-w-[1280px] px-5 pt-16 sm:px-6 sm:pt-20 lg:px-10"
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -128,10 +128,10 @@ export default function Footer({ hideContactForm = false }) {
                 <h3 className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
                   Chennai Office
                 </h3>
-                <p className="mt-5 font-heading text-lg font-bold text-white sm:text-xl">
+                <p className="mt-5 font-heading text-lg font-bold text-black sm:text-xl">
                   SBA Info Solutions
                 </p>
-                <address className="mt-3 font-body text-sm font-medium leading-relaxed text-white/65 not-italic sm:text-base">
+                <address className="mt-3 font-body text-sm font-medium leading-relaxed text-black/70 not-italic sm:text-base">
                   SBA House #19, (Old No. 17), 46th Street
                   <br />
                   Manthope Colony, Ashok Nagar
@@ -144,7 +144,7 @@ export default function Footer({ hideContactForm = false }) {
                   href="https://maps.app.goo.gl/7CezVRheio8reNnPA"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-white active:text-white focus:text-white"
+                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-black active:text-black focus:text-black"
                   aria-label="Get directions to SBA Info Solutions Chennai Office on Google Maps"
                 >
                   Get Directions
@@ -167,14 +167,14 @@ export default function Footer({ hideContactForm = false }) {
                     ))}
                   </ul>
 
-                  <div className="mt-8 border-t border-white/10 pt-6">
+                  <div className="mt-8 border-t border-black/10 pt-6">
                     <p className="font-heading text-xs font-bold tracking-[0.18em] text-primary-red uppercase">
                       Chennai Office
                     </p>
-                    <p className="mt-2.5 font-heading text-base font-bold text-white">
+                    <p className="mt-2.5 font-heading text-base font-bold text-black">
                       SBA Info Solutions
                     </p>
-                    <address className="mt-2.5 font-body text-sm font-medium leading-relaxed text-white/65 not-italic sm:text-[15px]">
+                    <address className="mt-2.5 font-body text-sm font-medium leading-relaxed text-black/70 not-italic sm:text-[15px]">
                       SBA House #19, (Old No. 17), 46th Street
                       <br />
                       Manthope Colony, Ashok Nagar
@@ -187,7 +187,7 @@ export default function Footer({ hideContactForm = false }) {
                       href="https://maps.app.goo.gl/7CezVRheio8reNnPA"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-white active:text-white focus:text-white"
+                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-heading text-xs font-bold tracking-[0.14em] text-primary-red uppercase no-underline transition-colors hover:text-black active:text-black focus:text-black"
                       aria-label="Get directions to SBA Info Solutions Chennai Office on Google Maps"
                     >
                       Get Directions
@@ -240,7 +240,7 @@ export default function Footer({ hideContactForm = false }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-white/45 transition-colors duration-200 [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/15 text-black/70 transition-colors duration-200 [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
@@ -250,7 +250,7 @@ export default function Footer({ hideContactForm = false }) {
         </div>
 
         <div className="py-8">
-          <p className="text-center font-body text-[13px] text-white/40 sm:text-sm">
+          <p className="text-center font-body text-[13px] text-black/60 sm:text-sm">
             © 1996 - 2026, SBA Info Solutions. All rights reserved.
           </p>
         </div>

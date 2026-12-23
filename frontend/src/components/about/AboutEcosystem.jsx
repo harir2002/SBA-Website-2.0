@@ -19,7 +19,7 @@ export default function AboutEcosystem() {
 
   return (
     <section
-      className="relative bg-black"
+      className="relative bg-white"
       aria-labelledby="about-ecosystem-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
@@ -32,11 +32,11 @@ export default function AboutEcosystem() {
         >
           <h2
             id="about-ecosystem-heading"
-            className="font-heading text-3xl font-extrabold text-white sm:text-4xl"
+            className="font-heading text-3xl font-extrabold text-black sm:text-4xl"
           >
             Stronger through the right ecosystem.
           </h2>
-          <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 font-body text-sm leading-relaxed text-black/70 sm:text-base">
             Complex enterprise challenges require the right combination of
             engineering expertise, technology platforms, and delivery partnerships.
             SBA works with a broad ecosystem of Tier-1 technology providers to
@@ -46,7 +46,7 @@ export default function AboutEcosystem() {
         </motion.div>
 
         <div
-          className="mt-10 flex flex-wrap gap-2 border-b border-white/10 pb-1"
+          className="mt-10 flex flex-wrap gap-2 border-b border-black/10 pb-1"
           role="tablist"
           aria-label="Partner categories"
         >
@@ -61,8 +61,8 @@ export default function AboutEcosystem() {
                 onClick={() => setActive(cat.id)}
                 className={`rounded-t-md px-3 py-2.5 font-heading text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
                   isActive
-                    ? 'border-b-2 border-primary-red text-white'
-                    : 'text-white/65 hover:text-white'
+                    ? 'border-b-2 border-primary-red text-black'
+                    : 'text-black/65 	hover:text-primary-red'
                 }`}
               >
                 {cat.label}
@@ -98,7 +98,7 @@ export default function AboutEcosystem() {
           })}
         </motion.div>
 
-        <p className="mt-10 font-heading text-sm font-semibold text-white/70">
+        <p className="mt-10 font-heading text-sm font-semibold text-black/80">
           Backed by 60+ Tier-1 OEM partnerships.
         </p>
       </div>

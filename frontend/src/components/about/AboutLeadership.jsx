@@ -21,7 +21,7 @@ function Portrait({ name, photo, isPressed }) {
 
   return (
     <div
-      className="relative w-full shrink-0 grow-0 overflow-hidden bg-[#1a1c22]"
+      className="relative w-full shrink-0 grow-0 overflow-hidden bg-white"
       style={{ aspectRatio: '4 / 5', height: 'auto' }}
     >
       {src && !failed ? (
@@ -42,12 +42,11 @@ function Portrait({ name, photo, isPressed }) {
           <div
             className="absolute inset-0"
             style={{
-              background:
-                'radial-gradient(ellipse 70% 60% at 50% 35%, rgba(180,180,190,0.35) 0%, transparent 60%), linear-gradient(180deg, #2a2d36 0%, #12141a 100%)',
+              background: '#f5f5f5',
             }}
             aria-hidden="true"
           />
-          <span className="absolute inset-0 flex items-center justify-center font-heading text-4xl font-extrabold tracking-widest text-white/25">
+          <span className="absolute inset-0 flex items-center justify-center font-heading text-4xl font-extrabold tracking-widest text-black/60">
             {initialsFor(name)}
           </span>
         </>
@@ -91,7 +90,7 @@ function LinkedInLink({ href, name, className = '', onPressStart, onPressEnd }) 
           onPressEnd?.()
         }, 800)
       }}
-      className={`inline-flex h-9 w-9 max-lg:h-11 max-lg:w-11 items-center justify-center rounded-full border border-white/20 text-white/55 transition-colors hover:border-primary-red/60 hover:text-primary-red active:border-primary-red active:text-primary-red active:bg-primary-red/10 ${className}`}
+      className={`inline-flex h-9 w-9 max-lg:h-11 max-lg:w-11 items-center justify-center rounded-full border border-black/20 text-black/70 transition-colors hover:border-primary-red/60 hover:text-primary-red active:border-primary-red active:text-primary-red active:bg-primary-red/10 ${className}`}
       aria-label={`Open ${name}'s LinkedIn profile`}
     >
       <Linkedin className="h-4 w-4 transition-colors group-active:text-primary-red" aria-hidden="true" />
@@ -160,7 +159,7 @@ function LeaderModal({ leader, onClose }) {
       onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
       <motion.div
-        className="relative w-full max-w-md max-h-[calc(100dvh-40px)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-[#12141a] p-7 shadow-2xl"
+        className="relative w-full max-w-md max-h-[calc(100dvh-40px)] overflow-y-auto overscroll-contain rounded-2xl border border-black/10 bg-white p-7 shadow-2xl"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 10 }}
@@ -170,7 +169,7 @@ function LeaderModal({ leader, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 max-lg:top-2 max-lg:right-2 max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:inline-flex max-lg:items-center max-lg:justify-center font-heading text-xs tracking-wide text-white/50 uppercase hover:text-white"
+          className="absolute top-4 right-4 max-lg:top-2 max-lg:right-2 max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:inline-flex max-lg:items-center max-lg:justify-center font-heading text-xs tracking-wide text-black/70 uppercase hover:text-primary-red"
           aria-label="Close leadership profile"
         >
           Close
@@ -178,18 +177,18 @@ function LeaderModal({ leader, onClose }) {
         <p className="font-heading text-xs font-bold tracking-[0.2em] text-primary-red uppercase">
           Leadership
         </p>
-        <h3 id="leader-modal-title" className="mt-2 font-heading text-2xl font-bold text-white">
+        <h3 id="leader-modal-title" className="mt-2 font-heading text-2xl font-bold text-black">
           {leader.name}
         </h3>
-        <p className="mt-1 font-body text-sm text-white/55">{leader.role}</p>
+        <p className="mt-1 font-body text-sm text-black/70">{leader.role}</p>
         <span className="mt-4 block h-px w-12 bg-primary-red" aria-hidden="true" />
-        <p className="mt-4 font-body text-sm leading-relaxed text-white/70">{leader.profile}</p>
+        <p className="mt-4 font-body text-sm leading-relaxed text-black/80">{leader.profile}</p>
         {leader.linkedin ? (
           <a
             href={leader.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-white/20 px-4 py-2.5 font-heading text-xs font-bold tracking-[0.14em] text-white uppercase no-underline transition-colors hover:border-primary-red hover:text-primary-red"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-black/20 px-4 py-2.5 font-heading text-xs font-bold tracking-[0.14em] text-black uppercase no-underline transition-colors hover:border-primary-red hover:text-primary-red"
             aria-label={`Open ${leader.name}'s LinkedIn profile`}
           >
             <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -224,7 +223,7 @@ export default function AboutLeadership() {
   return (
     <section
       id="leadership"
-      className="relative scroll-mt-[88px] bg-black"
+      className="relative scroll-mt-[88px] bg-white"
       aria-labelledby="about-leadership-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
@@ -240,17 +239,17 @@ export default function AboutLeadership() {
           </p>
           <h2
             id="about-leadership-heading"
-            className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl"
+            className="mt-3 font-heading text-3xl font-extrabold text-black sm:text-4xl"
           >
             Experience that stays accountable.
           </h2>
-          <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 font-body text-sm leading-relaxed text-black/70 sm:text-base">
             SBA is led by technology, delivery, and commercial leaders who
             understand that enterprise transformation is not complete at go-live.
             It requires deep context, practical execution, and accountability that
             lasts beyond the project.
           </p>
-          <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 font-body text-sm leading-relaxed text-black/70 sm:text-base">
             Our leadership team brings together strategic direction, engineering
             depth, global growth, and delivery discipline-working alongside clients
             from ambition to outcome.
@@ -280,18 +279,18 @@ export default function AboutLeadership() {
                 isPressed={pressedLeaderId === leader.id}
               />
               <div className="mt-4 flex flex-col">
-                <p className="font-heading text-[0.8125rem] font-bold leading-snug text-white sm:text-sm lg:text-[0.9375rem]">
+                <p className="font-heading text-[0.8125rem] font-bold leading-snug text-black sm:text-sm lg:text-[0.9375rem]">
                   <span className="inline-block whitespace-nowrap border-b-2 border-primary-red pb-0.5">
                     {leader.name}
                   </span>
                 </p>
-                <p className="mt-1.5 font-body text-sm text-white/50">{leader.role}</p>
+                <p className="mt-1.5 font-body text-sm text-black/70">{leader.role}</p>
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <span
                     className={`inline-flex items-center gap-1 font-heading text-[11px] font-bold tracking-[0.14em] uppercase transition-colors ${
                     pressedLeaderId === leader.id
                       ? 'text-primary-red'
-                      : 'text-white/45 [@media(hover:hover)]:group-hover:text-primary-red'
+                      : '	text-black/60 [@media(hover:hover)]:group-hover:text-primary-red'
                     }`}
                   >
                     View profile

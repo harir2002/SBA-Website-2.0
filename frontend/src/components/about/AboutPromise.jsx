@@ -8,13 +8,13 @@ export default function AboutPromise() {
 
   return (
     <section
-      className="relative overflow-hidden bg-black"
+      className="relative overflow-hidden 	bg-white"
       aria-labelledby="about-promise-heading">
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 py-12 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <motion.h2
             id="about-promise-heading"
-            className="max-w-[11ch] font-heading text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-[3.5rem]"
+            className="max-w-[11ch] font-heading text-4xl font-extrabold leading-[1.1] text-black sm:text-5xl lg:text-[3.5rem]"
             initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
@@ -24,7 +24,7 @@ export default function AboutPromise() {
           </motion.h2>
 
           <motion.div
-            className="space-y-5 font-body text-sm leading-relaxed text-white/60 sm:text-base"
+            className="space-y-5 font-body text-sm leading-relaxed text-black/70 sm:text-base"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -51,7 +51,7 @@ export default function AboutPromise() {
           {ABOUT_PILLARS.map((pillar, i) => (
             <motion.article
               key={pillar.id}
-              className="group relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#0d0f14] p-6 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] sm:p-7 active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
+              className="group relative overflow-hidden rounded-xl border border-black/10 bg-white p-6 transition-all duration-300 hover:border-primary-red/70 hover:bg-[	#fff5f5] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] sm:p-7 active:border-primary-red/70 active:bg-[	#fff5f5] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
               initial={reduceMotion ? false : { opacity: 0, y: 28 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
@@ -59,7 +59,7 @@ export default function AboutPromise() {
               whileHover={reduceMotion ? undefined : { y: -4 }}
               whileTap={{
                 borderColor: 'rgba(231, 0, 11, 0.7)',
-                backgroundColor: '#180f13',
+                backgroundColor: '	#fff5f5',
                 boxShadow: '0 0 28px rgba(231, 0, 11, 0.10)',
               }}
             >
@@ -70,10 +70,10 @@ export default function AboutPromise() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.15 + i * 0.1, ease: EASE }}
               />
-              <h3 className="font-heading text-lg font-bold text-white sm:text-xl">
+              <h3 className="font-heading text-lg font-bold text-black sm:text-xl">
                 {pillar.title}
               </h3>
-              <p className="mt-3 font-body text-sm leading-relaxed text-white/55">
+              <p className="mt-3 font-body text-sm leading-relaxed text-black/70">
                 {pillar.description}
               </p>
             </motion.article>

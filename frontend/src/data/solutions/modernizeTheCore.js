@@ -3,7 +3,7 @@
  * Content blueprint (exact copy). Routes for connected offerings only when they exist.
  */
 
-import heroImage from '../../assets/images/solutions/modernize-the-core-hero.webp'
+import heroImage from '../../assets/images/solutions/modernize-the-core-hero-white.webp'
 
 export const SOLUTION_ACCENT = '#E7000B'
 

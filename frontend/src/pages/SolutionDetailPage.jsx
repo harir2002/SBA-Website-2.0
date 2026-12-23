@@ -75,11 +75,11 @@ export default function SolutionDetailPage() {
 
   if (!solution) {
     return (
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-white text-black">
         <Header />
         <main className="mx-auto max-w-[960px] px-5 py-28 text-center sm:px-6 lg:px-10">
           <h1 className="font-heading text-3xl font-extrabold">Solution not found</h1>
-          <p className="mt-3 font-body text-white/55">That solution page does not exist yet.</p>
+          <p className="mt-3 font-body text-black/70">That solution page does not exist yet.</p>
           <Link
             to="/"
             className="mt-8 inline-flex font-heading text-sm font-bold tracking-wide uppercase"
@@ -94,7 +94,7 @@ export default function SolutionDetailPage() {
   }
 
   return (
-    <div className="solution-detail-page relative min-h-screen bg-black text-white">
+    <div className="solution-detail-page relative min-h-screen bg-white text-black">
       <SolutionScrollProgress accent={accent} />
       <Header />
 

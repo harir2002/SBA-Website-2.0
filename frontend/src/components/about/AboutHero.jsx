@@ -15,15 +15,14 @@ export default function AboutHero() {
 
   return (
     <section
-      className="page-hero relative flex items-center overflow-hidden bg-black"
+      className="page-hero relative flex items-center overflow-hidden bg-white"
       aria-labelledby="about-hero-heading"
     >
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
         style={{
-          background:
-            'radial-gradient(ellipse 55% 50% at 15% 30%, rgba(231,0,11,0.12) 0%, transparent 55%), radial-gradient(ellipse 40% 45% at 85% 70%, rgba(255,255,255,0.03) 0%, transparent 50%)',
+          background: '#ffffff',
         }}
       />
 
@@ -40,7 +39,7 @@ export default function AboutHero() {
 
           <motion.h1
             id="about-hero-heading"
-            className="mt-4 max-w-[16ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] text-white sm:text-5xl lg:text-[3.35rem]"
+            className="mt-4 max-w-[16ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] text-black sm:text-5xl lg:text-[3.35rem]"
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.06, ease: EASE }}
@@ -51,7 +50,7 @@ export default function AboutHero() {
           <BrandMotto className="mt-4" align="left" showRule={false} delay={0.14} />
 
           <motion.p
-            className="mt-5 max-w-xl font-body text-sm leading-relaxed text-white/55 sm:text-base"
+            className="mt-5 max-w-xl font-body text-sm leading-relaxed text-black/70 sm:text-base"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.2, ease: EASE }}
@@ -81,10 +80,10 @@ export default function AboutHero() {
               navigate('/solutions')
               }, 200)
             }}
-            className={`inline-flex items-center justify-center rounded-md border-2 bg-black px-6 py-3 font-heading text-sm font-semibold uppercase transition-colors duration-150 ${
+            className={`inline-flex items-center justify-center rounded-md border-2 bg-white px-6 py-3 font-heading text-sm font-semibold uppercase transition-colors duration-150 ${
               solutionsPressed
               ? 'border-primary-red text-primary-red'
-              : 'border-white/40 text-white [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red'
+              : 'border-black/30 text-black [@media(hover:hover)]:hover:border-primary-red [@media(hover:hover)]:hover:text-primary-red'
             }`}
           >
             Explore our Solutions
@@ -93,7 +92,7 @@ export default function AboutHero() {
 
             <Link
               to="/contact#enquiry"
-              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[1.02] active:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[1.02] active:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             >
               Let's Connect
             </Link>

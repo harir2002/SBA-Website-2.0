@@ -14,7 +14,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
         <div
           className="absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30"
           style={{
-            background: `radial-gradient(circle, rgba(231,0,11,0.18) 0%, transparent 65%)`,
+            background: `radial-gradient(circle, rgba(231,0,11,0.05) 0%, transparent 65%)`,
           }}
         />
         <svg
@@ -39,7 +39,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
           ))}
           {!reduceMotion ? (
             <>
-              <circle r="2.2" fill="#FFFFFF" opacity="0.9">
+              <circle r="2.2" fill="#000000" opacity="0.9">
                 <animateMotion
                   dur="10s"
                   repeatCount="indefinite"
@@ -95,7 +95,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
                   cx={x}
                   cy={200}
                   r="3"
-                  fill="#FFFFFF"
+                  fill="#000000"
                   initial={{ opacity: 0.2, cy: 190 }}
                   animate={{ opacity: [0.2, 0.85, 0.2], cy: [190, 210, 190] }}
                   transition={{
@@ -122,7 +122,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
       >
         <motion.path
           d="M80 120 L220 80 L360 140 L480 60 L580 160"
-          stroke="rgba(255,255,255,0.35)"
+          stroke="rgba(0,0,0,0.20)"
           strokeWidth="1"
           fill="none"
           initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
@@ -155,7 +155,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
             cx={x}
             cy={y}
             r={i % 2 === 0 ? 3.5 : 2.5}
-            fill={i % 3 === 0 ? SOLUTION_ACCENT : '#FFFFFF'}
+            fill={i % 3 === 0 ? SOLUTION_ACCENT : '#000000'}
             initial={reduceMotion ? false : { opacity: 0, scale: 0 }}
             whileInView={reduceMotion ? undefined : { opacity: 0.85, scale: 1 }}
             viewport={{ once: true }}
@@ -163,7 +163,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
           />
         ))}
         {!reduceMotion ? (
-          <circle r="2.5" fill="#FFFFFF">
+          <circle r="2.5" fill="#000000">
             <animateMotion
               dur="9s"
               repeatCount="indefinite"
@@ -175,7 +175,7 @@ export default function SolutionAmbientGraphics({ variant = 'network', id = 'sol
       <div
         className="absolute bottom-0 left-0 h-48 w-48 opacity-40"
         style={{
-          background: 'radial-gradient(circle at bottom left, rgba(231,0,11,0.12), transparent 70%)',
+          background: 'radial-gradient(circle at bottom left, rgba(231,0,11,0.04), transparent 70%)',
         }}
       />
     </div>

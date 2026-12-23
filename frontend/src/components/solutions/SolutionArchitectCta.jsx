@@ -16,7 +16,7 @@ export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-arch
   return (
     <section
       id={sectionId}
-      className="solution-section relative overflow-hidden bg-black"
+      className="solution-section relative overflow-hidden bg-white"
       aria-labelledby="solution-cta-heading"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -24,7 +24,7 @@ export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-arch
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 55% 45% at 50% 35%, rgba(231,0,11,0.1) 0%, transparent 58%), radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 50%)',
+              'radial-gradient(ellipse 55% 45% at 50% 35%, rgba(231,0,11,0.03) 0%, transparent 58%), radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 50%)',
           }}
         />
         <IndustryCtaCentreMotion idPrefix="solution-cta-centre" />
@@ -32,10 +32,10 @@ export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-arch
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 58% 52% at 50% 45%, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.42) 48%, transparent 75%)',
+              'radial-gradient(ellipse 58% 52% at 50% 45%, 	rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 48%, transparent 75%)',
           }}
         />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/15 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[820px] px-5 py-14 text-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
@@ -52,7 +52,7 @@ export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-arch
 
         <motion.h2
           id="solution-cta-heading"
-          className="mt-5 font-heading text-[2rem] font-extrabold leading-[1.15] tracking-[-0.01em] text-white sm:text-5xl"
+          className="mt-5 font-heading text-[2rem] font-extrabold leading-[1.15] tracking-[-0.01em] 	text-black sm:text-5xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -72,7 +72,7 @@ export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-arch
         />
 
         <motion.p
-          className="mx-auto mt-6 max-w-xl font-body text-sm font-medium leading-relaxed text-white/75 sm:text-base"
+          className="mx-auto mt-6 max-w-xl font-body text-sm font-medium leading-relaxed text-black/75 sm:text-base"
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -91,14 +91,14 @@ export default function SolutionArchitectCta({ cta, sectionId = 'talk-to-an-arch
           <button
             type="button"
             onClick={() => scrollToContactForm()}
-            className="inline-flex min-h-11 items-center justify-center rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             style={{ backgroundColor: SOLUTION_ACCENT }}
           >
             Let's Connect
           </button>
         </motion.div>
 
-        {cta.tagline ? <BrandMotto className="mt-16" /> : null}
+        {cta.tagline ? <BrandMotto className="mt-16 [&>p]:text-black!" /> : null}
       </div>
     </section>
   )

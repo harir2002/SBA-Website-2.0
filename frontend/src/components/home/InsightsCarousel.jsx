@@ -29,9 +29,9 @@ function HomeInsightCard({ item }) {
 
   return (
     <article
-      className="insight-card group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-2 hover:border-primary-red/30 hover:shadow-[0_24px_48px_rgba(0,0,0,0.45),0_0_28px_rgba(231,0,11,0.12)]"
+      className="insight-card group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-2 hover:border-primary-red/30 hover:shadow-[0_24px_48px_rgba(0,0,0,0.10),0_0_28px_rgba(231,0,11,0.12)]"
       style={{
-        background: 'linear-gradient(145deg, #0d0f14 0%, #16181f 100%)',
+        background: '#ffffff',
       }}
     >
       <Link
@@ -55,17 +55,17 @@ function HomeInsightCard({ item }) {
               {typeLabel(item.type)}
             </span>
             {topic ? (
-              <span className="font-heading text-[10px] font-bold tracking-[0.16em] text-white/45 uppercase sm:text-[11px]">
+              <span className="font-heading text-[10px] font-bold tracking-[0.16em] text-black/60 uppercase sm:text-[11px]">
                 {topic}
               </span>
             ) : null}
           </div>
 
-          <h3 className="insight-title mt-3 font-heading text-lg font-bold leading-snug text-white sm:text-xl">
+          <h3 className="insight-title mt-3 font-heading text-lg font-bold leading-snug text-black sm:text-xl">
             {item.title}
           </h3>
 
-          <p className="insight-desc mt-2.5 flex-1 font-body text-sm leading-relaxed text-white/55">
+          <p className="insight-desc mt-2.5 flex-1 font-body text-sm leading-relaxed text-black/70">
             {item.dek}
           </p>
 
@@ -95,7 +95,7 @@ export default function InsightsCarousel() {
 
   return (
     <section
-      className="bg-black"
+      className="bg-whiteS"
       aria-labelledby="insights-heading"
       id="insights"
     >
@@ -114,9 +114,9 @@ export default function InsightsCarousel() {
           width: 44px;
           height: 44px;
           border-radius: 9999px;
-          border: 1px solid rgba(255,255,255,0.18);
-          background: #12141a;
-          color: #fff;
+          border: 1px solid rgba(0,0,0,0.18);
+          background: #ffffff;
+          color: #000000;
           transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
         @media (hover: hover) and (pointer: fine) {
@@ -129,13 +129,13 @@ export default function InsightsCarousel() {
           transform: translateY(-8px);
           border-color: rgba(231, 0, 11, 0.7);
           box-shadow:
-            0 24px 48px rgba(0, 0, 0, 0.45),
+            0 24px 48px rgba(0, 0, 0, 0.10),
             0 0 28px rgba(231, 0, 11, 0.2);
         }
 
         .insights-nav-btn:active {
           border-color: #E7000B;
-          background: #180f13;
+          background: rgba(231, 0, 11, 0.05);
           color: #E7000B;
           box-shadow: 0 0 18px rgba(231, 0, 11, 0.2);
         }
@@ -150,7 +150,7 @@ export default function InsightsCarousel() {
           border-radius: 12px 12px 0 0;
           overflow: hidden;
           margin-bottom: 0;
-          background: #12141a;
+          background: #ffffff;
         }
         .insight-card__image {
           display: block;
@@ -187,11 +187,11 @@ export default function InsightsCarousel() {
           </p>
           <h2
             id="insights-heading"
-            className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl"
+            className="mt-3 font-heading text-3xl font-extrabold text-black sm:text-4xl"
           >
             Insights & Success Stories
           </h2>
-          <p className="mt-3 font-body text-sm text-white/55 sm:text-base">
+          <p className="mt-3 font-body text-sm text-black/70 sm:text-base">
             Explore ideas, expertise, and real-world outcomes from SBA.
           </p>
         </ScrollReveal>

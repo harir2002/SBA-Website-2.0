@@ -33,14 +33,14 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
         </p>
       )}
       <HeadingTag
-        className="font-heading font-extrabold leading-[1.12] text-white"
+        className="font-heading font-extrabold leading-[1.12] text-black"
         style={{ fontSize: 'clamp(1.5rem, 3.2vw, 3rem)' }}
       >
         {title}
       </HeadingTag>
       {description && (
         <p
-          className="mt-4 font-body leading-relaxed text-white/75"
+          className="mt-4 font-body leading-relaxed text-black/75"
           style={{
             fontSize: 'clamp(0.9rem, 1.15vw, 1.0625rem)',
             maxWidth: '100%',
@@ -79,7 +79,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
         </motion.p>
       )}
       <MotionHeadingTag
-        className="font-heading font-extrabold leading-[1.12] text-white"
+        className="font-heading font-extrabold leading-[1.12] text-black"
         style={{ fontSize: 'clamp(1.5rem, 3.2vw, 3rem)' }}
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -89,7 +89,7 @@ function HeroTextBlock({ slide, reduceMotion, isActive, headingLevel = 'h2' }) {
       </MotionHeadingTag>
       {description && (
         <motion.p
-          className="mt-4 font-body leading-relaxed text-white/75"
+          className="mt-4 font-body leading-relaxed text-black/75"
           style={{
             fontSize: 'clamp(0.9rem, 1.15vw, 1.0625rem)',
             maxWidth: '100%',
@@ -311,7 +311,7 @@ export default function HeroCarousel({
         /* --- Split (homepage capabilities) --- */
         .hero-cap {
           width: 100%;
-          background-color: #000000;
+          background-color: #ffffff;
         }
         .hero-cap,
         .hero-cap .swiper,
@@ -320,7 +320,7 @@ export default function HeroCarousel({
         .hero-slide {
           height: auto;
           min-height: 0;
-          background-color: #000000;
+          background-color: #ffffff;
         }
         .hero-slide {
           display: flex;
@@ -356,9 +356,9 @@ export default function HeroCarousel({
           margin: 0;
           background: linear-gradient(
             90deg,
-            #000 0%,
-            #000 72%,
-            rgba(0, 0, 0, 0.55) 88%,
+            #fff 0%,
+            #fff 72%,
+            rgba(255, 255, 255, 0.55) 88%,
             transparent 100%
           );
         }
@@ -370,10 +370,10 @@ export default function HeroCarousel({
             padding: calc(var(--header-height, 88px) + 8px) 16px 48px 40px;
             background: linear-gradient(
               90deg,
-              #000 0%,
-              #000 58%,
-              rgba(0, 0, 0, 0.85) 78%,
-              rgba(0, 0, 0, 0.35) 92%,
+              #fff 0%,
+              #fff 58%,
+              rgba(255, 255, 255, 0.85) 78%,
+              rgba(255, 255, 255, 0.35) 92%,
               transparent 100%
             );
           }
@@ -391,7 +391,7 @@ export default function HeroCarousel({
           padding: 0;
           margin: 0;
           overflow: hidden;
-          background: #000000;
+          background: #ffffff;
         }
         @media (min-width: 768px) {
           .hero-image-col {
@@ -412,9 +412,9 @@ export default function HeroCarousel({
           pointer-events: none;
           background: linear-gradient(
             90deg,
-            #000 0%,
-            rgba(0, 0, 0, 0.75) 35%,
-            rgba(0, 0, 0, 0.25) 70%,
+            #fff 0%,
+            rgba(255, 255, 255, 0.75) 35%,
+            rgba(255, 255, 255, 0.25) 70%,
             transparent 100%
           );
         }
@@ -432,7 +432,7 @@ export default function HeroCarousel({
           object-fit: cover;
           object-position: center center;
           border-radius: 0;
-          background: #000000;
+          background: #ffffff;
           transform: scale(var(--hero-img-zoom, 1.14));
           transform-origin: var(--hero-img-origin, right center);
         }
@@ -454,7 +454,7 @@ export default function HeroCarousel({
           width: 28px;
           height: 3px;
           border-radius: 999px;
-          background: rgba(255,255,255,0.28);
+          background: rgba(0,0,0,0.28);
           overflow: hidden;
         }
         .hero-dot-track.is-active {
@@ -604,10 +604,10 @@ export default function HeroCarousel({
                     />
                   ) : (
                     <div
-                      className="hero-cap-img bg-black"
+                      className="hero-cap-img bg-white"
                       style={{
                         background:
-                          'linear-gradient(135deg, rgba(231,0,11,0.15) 0%, rgba(0,0,0,0.95) 70%)',
+                          'linear-gradient(135deg, rgba(231,0,11,0.15) 0%, #ffffff 70%)',
                       }}
                       role="img"
                       aria-label={slide.alt || title}

@@ -28,7 +28,7 @@ const INSIGHTS_MENU = [
 ]
 
 const navLinkClass =
-  'whitespace-nowrap font-heading text-sm font-semibold tracking-normal text-white/80 transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red'
+  'whitespace-nowrap font-heading text-sm font-semibold tracking-normal text-black transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red'
 
 function scrollToId(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -88,7 +88,7 @@ function NavDropdown({
         }`}
       >
         <ul
-          className={`min-w-[280px] origin-top rounded-lg border border-white/10 bg-[#0d0f14] py-2 shadow-[0_16px_40px_rgba(0,0,0,0.55)] transition-[transform,opacity] duration-200 ease-out ${
+          className={`min-w-[280px] origin-top rounded-lg border border-black/10 bg-white py-2 shadow-[0_16px_40px_rgba(0,0,0,0.12)] transition-[transform,opacity] duration-200 ease-out ${
             open ? 'translate-y-0 scale-100 opacity-100' : '-translate-y-1 scale-[0.98] opacity-0'
           }`}
           role="menu"
@@ -99,7 +99,7 @@ function NavDropdown({
                 type="button"
                 role="menuitem"
                 onClick={() => onSelect(item)}
-                className="w-full px-4 py-2.5 text-left font-heading text-sm font-semibold tracking-normal text-white/80 transition-colors [@media(hover:hover)]:hover:bg-white/5 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="w-full px-4 py-2.5 text-left font-heading text-sm font-semibold tracking-normal text-black transition-colors [@media(hover:hover)]:hover:bg-black/5 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 {item.label}
               </button>
@@ -314,12 +314,12 @@ export default function Header() {
                       setQuery('')
                     }
                   }}
-                  className="w-36 rounded-md border border-white/15 bg-[#16181f] px-2.5 py-1.5 font-body text-sm text-white outline-none placeholder:text-white/40 focus:border-primary-red lg:w-44"
+                  className="w-36 rounded-md border border-black/15 bg-white px-2.5 py-1.5 font-body text-sm text-black outline-none placeholder:text-black/50 focus:border-primary-red lg:w-44"
                 />
                 <button
                   type="button"
                   onClick={() => { setSearchOpen(false); setQuery('') }}
-                  className="p-1.5 text-white/70 hover:text-white"
+                  className="p-1.5 text-black/70 hover:text-black"
                   aria-label="Close search"
                 >
                   <X className="h-4 w-4" />
@@ -329,7 +329,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center justify-center p-1.5 text-white/80 transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="inline-flex items-center justify-center p-1.5 text-black transition-colors [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                 aria-label="Open search"
               >
                 <Search className="h-5 w-5" />
@@ -343,7 +343,7 @@ export default function Header() {
               closeMenus()
               scrollToContactForm()
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary-red px-4 py-2 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter,transform] hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md bg-primary-red px-4 py-2 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[filter,transform] hover:scale-[1.02] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           >
             Let's Connect
           </button>
@@ -351,7 +351,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-white lg:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-black lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -373,7 +373,7 @@ export default function Header() {
                   closeMenus()
                   navigate('/about')
                 }}
-                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-black transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 About SBA
               </button>
@@ -384,7 +384,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileCapabilitiesOpen((v) => !v)}
                 aria-expanded={mobileCapabilitiesOpen}
-                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-black transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Solutions
                 <ChevronDown
@@ -393,13 +393,13 @@ export default function Header() {
                 />
               </button>
               {mobileCapabilitiesOpen && (
-                <ul className="mt-2 space-y-1 border-l border-white/15 pl-4">
+                <ul className="mt-2 space-y-1 border-l border-black/15 pl-4">
                   {CAPABILITIES.map((item) => (
                     <li key={item.label}>
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-black/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -414,7 +414,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileIndustriesOpen((v) => !v)}
                 aria-expanded={mobileIndustriesOpen}
-                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-black transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Industries
                 <ChevronDown
@@ -423,13 +423,13 @@ export default function Header() {
                 />
               </button>
               {mobileIndustriesOpen && (
-                <ul className="mt-2 space-y-1 border-l border-white/15 pl-4">
+                <ul className="mt-2 space-y-1 border-l border-black/15 pl-4">
                   {INDUSTRIES.map((item) => (
                     <li key={item.label}>
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-black/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -444,7 +444,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMobileInsightsOpen((v) => !v)}
                 aria-expanded={mobileInsightsOpen}
-                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center justify-between font-heading text-base font-semibold text-black transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Insights
                 <ChevronDown
@@ -453,13 +453,13 @@ export default function Header() {
                 />
               </button>
               {mobileInsightsOpen && (
-                <ul className="mt-2 space-y-1 border-l border-white/15 pl-4">
+                <ul className="mt-2 space-y-1 border-l border-black/15 pl-4">
                   {INSIGHTS_MENU.map((item) => (
                     <li key={item.label}>
                       <button
                         type="button"
                         onClick={() => goTo(item)}
-                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-white/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                        className="flex min-h-[44px] w-full items-center py-2 text-left font-body text-sm text-black/70 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
                       >
                         {item.label}
                       </button>
@@ -473,7 +473,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => goTo({ id: 'careers', label: 'Careers', path: '/careers' })}
-                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-black transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Careers
               </button>
@@ -486,7 +486,7 @@ export default function Header() {
                   closeMenus()
                   navigate('/contact')
                 }}
-                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-white/80 transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
+                className="flex min-h-[44px] w-full items-center text-left font-heading text-base font-semibold text-black transition-colors duration-200 [@media(hover:hover)]:hover:text-primary-red active:text-primary-red"
               >
                 Contact
               </button>
@@ -506,7 +506,7 @@ export default function Header() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search…"
-                  className="min-h-[44px] min-w-0 flex-1 rounded-md border border-white/15 bg-[#16181f] px-3 py-2 font-body text-sm text-white outline-none placeholder:text-white/40 focus:border-primary-red"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-md border border-black/15 bg-[#16181f] px-3 py-2 font-body text-sm text-black outline-none placeholder:text-black/50 focus:border-primary-red"
                 />
                 <button
                   type="submit"

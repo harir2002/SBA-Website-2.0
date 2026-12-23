@@ -21,21 +21,21 @@ export function ConnectedEngineeringModel() {
 
   return (
     <div
-      className="relative bg-black"
+      className="relative bg-white"
       aria-label="SBA connected engineering model"
     >
       {/* Soft red atmosphere only - no grey panel */}
       <div
         className="pointer-events-none absolute -top-24 right-[-20%] h-56 w-56 rounded-full opacity-80"
         style={{
-          background: 'radial-gradient(circle, rgba(231,0,11,0.22) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(231,0,11,0.05) 0%, transparent 70%)',
         }}
       />
 
       <p className="relative z-10 font-heading text-[10px] font-bold tracking-[0.22em] text-primary-red uppercase">
         Connected model
       </p>
-      <p className="relative z-10 mt-2 max-w-[18ch] font-heading text-xl font-extrabold leading-snug text-white sm:text-2xl">
+      <p className="relative z-10 mt-2 max-w-[18ch] font-heading text-xl font-extrabold leading-snug text-black sm:text-2xl">
         One accountable path from challenge to continuity.
       </p>
 
@@ -43,7 +43,7 @@ export function ConnectedEngineeringModel() {
       <ol className="relative z-10 mt-9 ml-1">
         {/* Spine */}
         <span
-          className="pointer-events-none absolute top-3 bottom-3 left-[15px] w-px bg-white/10"
+          className="pointer-events-none absolute top-3 bottom-3 left-[15px] w-px 	bg-black/10"
           aria-hidden="true"
         />
         {!reduceMotion && (
@@ -68,29 +68,29 @@ export function ConnectedEngineeringModel() {
             transition={{ duration: 0.45, delay: 0.1 + i * 0.1, ease: EASE }}
           >
             <span className="relative z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center">
-              <span className="absolute inset-0 rounded-full border border-white/15 bg-black transition-colors duration-300 group-hover:border-primary-red/50 group-hover:bg-primary-red/10 group-active:border-primary-red/50 group-active:bg-primary-red/10" />
-              <span className="relative font-heading text-[10px] font-bold tracking-wide text-white/50 transition-colors duration-300 group-hover:text-primary-red group-active:text-primary-red">
+              <span className="absolute inset-0 rounded-full border border-black/20 bg-white transition-colors duration-300 group-hover:border-primary-red/50 group-hover:bg-primary-red/10 group-active:border-primary-red/50 group-active:bg-primary-red/10" />
+              <span className="relative font-heading text-[10px] font-bold tracking-wide text-black/70 transition-colors duration-300 group-hover:text-primary-red group-active:text-primary-red">
                 {String(i + 1).padStart(2, '0')}
               </span>
             </span>
 
-            <div className="min-w-0 flex-1 border-b border-white/[0.08] pb-3.5 transition-colors duration-300 group-hover:border-primary-red/35 group-active:border-primary-red/35 last:border-b-0 last:pb-0">
+            <div className="min-w-0 flex-1 border-b border-black/10 pb-3.5 transition-colors duration-300 group-hover:border-primary-red/35 group-active:border-primary-red/35 last:border-b-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-3">
-                <p className="font-heading text-base font-bold text-white transition-colors duration-300 group-hover:text-primary-red group-active:text-primary-red sm:text-lg">
+                <p className="font-heading text-base font-bold text-black transition-colors duration-300 group-hover:text-primary-red group-active:text-primary-red sm:text-lg">
                   {stage.label}
                 </p>
                 <span
-                  className="h-px flex-1 max-w-[4rem] bg-white/10 transition-[background-color,max-width] duration-300 group-hover:max-w-[5.5rem] group-hover:bg-primary-red/60 group-active:max-w-[5.5rem] group-active:bg-primary-red/60"
+                  className="h-px flex-1 max-w-[4rem] 	bg-black/10 transition-[background-color,max-width] duration-300 group-hover:max-w-[5.5rem] group-hover:bg-primary-red/60 group-active:max-w-[5.5rem] group-active:bg-primary-red/60"
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-1 font-body text-sm text-white/45">{stage.detail}</p>
+              <p className="mt-1 font-body text-sm text-black/70">{stage.detail}</p>
             </div>
           </motion.li>
         ))}
       </ol>
 
-      <p className="relative z-10 mt-6 font-heading text-[10px] tracking-[0.2em] text-white/65 uppercase">
+      <p className="relative z-10 mt-6 font-heading text-[10px] tracking-[0.2em] text-black/75 uppercase">
         Challenge → continuity
       </p>
     </div>
@@ -115,16 +115,16 @@ export function ComplexityLayers() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <div className="relative bg-black" aria-hidden="true">
-      {/* Soft red atmosphere only - sits on page black */}
+          <div className="relative bg-white" aria-hidden="true">
+      {/* Soft red atmosphere only - sits on page white */}
       <div
         className="pointer-events-none absolute -top-10 right-0 h-48 w-48 rounded-full opacity-70"
         style={{
-          background: 'radial-gradient(circle, rgba(231,0,11,0.2) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(231,0,11,0.05) 0%, transparent 70%)',
         }}
       />
 
-      <p className="relative z-10 max-w-[18ch] font-heading text-base font-semibold leading-snug text-white sm:text-lg">
+      <p className="relative z-10 max-w-[18ch] font-heading text-base font-semibold leading-snug text-black sm:text-lg">
         26 layers of enterprise complexity.
         <span className="mt-1.5 block text-primary-red">One unified backbone.</span>
       </p>
@@ -132,7 +132,7 @@ export function ComplexityLayers() {
       <ul className="relative z-10 mt-9 space-y-0">
         {/* Vertical backbone */}
         <span
-          className="pointer-events-none absolute top-2 bottom-2 left-[11px] w-px bg-white/15"
+          className="pointer-events-none absolute top-2 bottom-2 left-[11px] w-px bg-black/15"
           aria-hidden="true"
         />
         {!reduceMotion && (
@@ -153,19 +153,19 @@ export function ComplexityLayers() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.4, delay: 0.06 + i * 0.06, ease: EASE }}
           >
-            <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black">
-              <span className="font-heading text-[9px] font-bold text-white/55">
+            <span className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/20 bg-white">
+              <span className="font-heading text-[9px] font-bold text-black/70">
                 {String(i + 1).padStart(2, '0')}
               </span>
             </span>
 
             <div className="min-w-0 flex-1">
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <span className="font-heading text-sm font-semibold text-white">
+                <span className="font-heading text-sm font-semibold text-black">
                   {layer.label}
                 </span>
               </div>
-              <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-[3px] w-full overflow-hidden rounded-full 	bg-black/10">
                 <motion.span
                   className="block h-full rounded-full bg-primary-red"
                   style={{

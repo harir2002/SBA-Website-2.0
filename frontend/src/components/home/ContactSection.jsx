@@ -176,7 +176,7 @@ export default function ContactSection({ variant = 'page' }) {
           margin-bottom: 6px;
           font-family: var(--font-body);
           font-size: 0.8125rem;
-          color: rgba(255, 255, 255, 0.55);
+          color: rgba(0, 0, 0, 0.75);
           transition: color 200ms ease;
         }
 
@@ -198,11 +198,11 @@ export default function ContactSection({ variant = 'page' }) {
           box-sizing: border-box;
           padding: 10px 4px 12px;
           border: 0;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+          border-bottom: 1px solid rgba(0, 0, 0, 0.45);
           border-radius: 0;
           outline: none;
           background: transparent;
-          color: #ffffff;
+          color: #000000;
           font-family: var(--font-body);
           font-size: 1rem;
           line-height: 1.4;
@@ -211,15 +211,15 @@ export default function ContactSection({ variant = 'page' }) {
 
         .sba-form-control input::placeholder,
         .sba-form-control textarea::placeholder {
-          color: rgba(255, 255, 255, 0.55);
+          color: rgba(0, 0, 0, 0.55);
           opacity: 1;
         }
 
         .sba-form-control select {
-          color: rgba(255, 255, 255, 0.75);
+          color: rgba(0, 0, 0, 0.75);
           cursor: pointer;
           padding-right: 28px;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='rgba(255,255,255,0.55)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='rgba(0,0,0,0.65)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
           background-repeat: no-repeat;
           background-position: right 2px center;
         }
@@ -313,14 +313,14 @@ export default function ContactSection({ variant = 'page' }) {
         >
           <h2
             id="contact-heading"
-            className={`font-heading font-extrabold text-white ${
+            className={`font-heading font-extrabold text-black ${
               isFooter ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'
             }`}
           >
             Let&apos;s Connect
           </h2>
           <p
-            className={`mt-2 font-body text-white/55 ${
+            className={`mt-2 font-body text-black/70 ${
               isFooter ? 'text-sm' : 'mt-3 text-sm sm:text-base'
             }`}
           >
@@ -336,10 +336,10 @@ export default function ContactSection({ variant = 'page' }) {
             transition={{ duration: 0.4, ease: EASE }}
             role="status"
           >
-            <p className="font-heading text-lg font-bold text-white">
+                        <p className="font-heading text-lg font-bold text-black">
               Thank you - we have received your enquiry.
             </p>
-            <p className="mt-2 font-body text-sm text-white/55">
+            <p className="mt-2 font-body text-sm text-black/70">
               Our team will follow up shortly.
             </p>
             <button
@@ -453,7 +453,7 @@ export default function ContactSection({ variant = 'page' }) {
               </FormField>
             </div>
             
-            <p className="mt-5 font-body text-xs leading-relaxed text-white/55">
+            <p className="mt-5 font-body text-xs leading-relaxed text-black/70">
               Your submitted information will be used to process your
               enquiry and retained in our database for 90 days,
               after which it is scheduled for automatic deletion.
@@ -469,7 +469,7 @@ export default function ContactSection({ variant = 'page' }) {
                 type="submit"
                 disabled={status === 'submitting'}
                 aria-busy={status === 'submitting'}
-                className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 active:scale-[0.98] active:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 {status === 'submitting' ? 'Submitting...' : 'Submit'}
                 <span

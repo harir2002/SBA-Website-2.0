@@ -10,7 +10,7 @@ export default function AboutComplexity() {
 
   return (
     <section
-      className="relative overflow-hidden bg-black"
+      className="relative overflow-hidden 	bg-white"
       aria-labelledby="about-complexity-heading"
     >
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:py-16">
@@ -27,7 +27,7 @@ export default function AboutComplexity() {
 
           <motion.h2
             id="about-complexity-heading"
-            className="mt-3 max-w-[16ch] font-heading text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.65rem]"
+            className="mt-3 max-w-[16ch] font-heading text-3xl font-extrabold leading-tight 	text-black sm:text-4xl lg:text-[2.65rem]"
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -37,7 +37,7 @@ export default function AboutComplexity() {
           </motion.h2>
 
           <motion.div
-            className="mt-6 space-y-4 font-body text-sm leading-relaxed text-white/55 sm:text-base"
+            className="mt-6 space-y-4 font-body text-sm leading-relaxed text-black/70 sm:text-base"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -60,7 +60,7 @@ export default function AboutComplexity() {
             {ABOUT_COMPLEXITY_POINTS.map((point, i) => (
               <motion.li
                 key={point}
-                className="flex gap-3 font-body text-sm text-white/70"
+                className="flex gap-3 font-body text-sm text-black/80"
                 initial={reduceMotion ? false : { opacity: 0, x: -10 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
                 viewport={{ once: true }}

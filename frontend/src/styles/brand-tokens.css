@@ -21,8 +21,8 @@
 .home-v2 {
   font-family: var(--font-body);
   font-weight: 400;
-  background-color: var(--color-black);
-  color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-black);
 }
 
 .home-v2 h1,
@@ -83,7 +83,7 @@
   height: 8px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: var(--color-white);
+  background: var(--color-black);
   opacity: 0.35;
 }
 

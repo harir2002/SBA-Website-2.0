@@ -8,7 +8,7 @@ export default function SolutionProof({ capabilities }) {
   return (
     <section
       id="capabilities"
-      className="solution-section relative overflow-x-hidden border-t border-white/[0.06] bg-[#000000]"
+      className="solution-section relative overflow-x-hidden border-t 	border-black/10 bg-white"
       aria-labelledby="solution-capabilities-heading"
       style={{ scrollMarginTop: '140px' }}
     >
@@ -24,7 +24,7 @@ export default function SolutionProof({ capabilities }) {
           </p>
           <h2
             id="solution-capabilities-heading"
-            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-[#FFFFFF] sm:text-4xl"
+            className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-black sm:text-4xl"
           >
             {capabilities.headline}
           </h2>
@@ -34,7 +34,7 @@ export default function SolutionProof({ capabilities }) {
           {(capabilities.scenarios || []).map((scenario) => (
             <article
               key={scenario.title}
-              className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#0A0A0A] p-6 transition-[background-color,box-shadow,border-color,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#180F13] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#180F13] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)]"
+              className="flex h-full flex-col rounded-xl border 	border-black/10 bg-white p-6 transition-[background-color,box-shadow,border-color,transform] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[#E7000B] [@media(hover:hover)]:hover:bg-[#fff5f5] [@media(hover:hover)]:hover:shadow-[0_12px_40px_rgba(231,0,11,0.12)] active:border-[#E7000B] active:bg-[#fff5f5] active:shadow-[0_8px_30px_rgba(231,0,11,0.18)]"
             >
               <h3
                 className="font-heading text-lg font-bold sm:text-xl"
@@ -42,7 +42,7 @@ export default function SolutionProof({ capabilities }) {
               >
                 {scenario.title}
               </h3>
-              <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-[rgba(255,255,255,0.55)] sm:text-[0.95rem]">
+              <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-black/70 sm:text-[0.95rem]">
                 {scenario.body}
               </p>
             </article>

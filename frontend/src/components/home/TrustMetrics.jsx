@@ -52,10 +52,10 @@ function StatCard({ stat, inView, reduceMotion }) {
       onTouchEnd={() => setPressed(false)}
       onTouchCancel={() => setPressed(false)}
     >
-      <p className="font-heading text-3xl font-extrabold text-white transition-colors duration-300 group-hover/stat:text-primary-red group-[.stat-touched]/stat:text-primary-red sm:text-4xl">
+      <p className="font-heading text-3xl font-extrabold text-black transition-colors duration-300 group-hover/stat:text-primary-red group-[.stat-touched]/stat:text-primary-red sm:text-4xl">
         {display}
       </p>
-      <p className="mt-2 font-body text-sm text-white/70">{stat.label}</p>
+      <p className="mt-2 font-body text-sm text-black/70">{stat.label}</p>
       <motion.span
         className="mt-3 block h-px origin-left bg-primary-red"
         aria-hidden="true"
@@ -68,78 +68,6 @@ function StatCard({ stat, inView, reduceMotion }) {
   )
 }
 
-function AboutGlowBackground({ reduceMotion }) {
-  const bgRef = useRef(null)
-
-  useEffect(() => {
-    const el = bgRef.current
-    if (!el || reduceMotion) return
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        el.classList.toggle('is-paused', !entry.isIntersecting)
-      },
-      { threshold: 0.05 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [reduceMotion])
-
-  return (
-    <div
-      ref={bgRef}
-      className="sba-about-bg pointer-events-none absolute inset-0 z-0 overflow-hidden"
-      aria-hidden="true"
-    >
-      {/* Soft ambient mesh - top right */}
-      <div
-        className="sba-about-orb-a absolute will-change-transform"
-        style={{
-          top: '-12%',
-          right: '-8%',
-          width: 'min(520px, 70vw)',
-          height: 'min(520px, 70vw)',
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(220,38,38,0.14) 0%, rgba(127,29,29,0.08) 40%, transparent 70%)',
-          filter: 'blur(100px)',
-          opacity: 0.9,
-        }}
-      />
-      {/* Soft ambient mesh - bottom left */}
-      <div
-        className="sba-about-orb-b absolute will-change-transform"
-        style={{
-          bottom: '-18%',
-          left: '-10%',
-          width: 'min(460px, 65vw)',
-          height: 'min(460px, 65vw)',
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(231,0,11,0.12) 0%, rgba(80,10,10,0.1) 45%, transparent 70%)',
-          filter: 'blur(110px)',
-          opacity: 0.85,
-        }}
-      />
-      {/* Center-faint accent */}
-      <div
-        className="sba-about-orb-c absolute will-change-transform"
-        style={{
-          top: '28%',
-          left: '38%',
-          width: 'min(380px, 50vw)',
-          height: 'min(380px, 50vw)',
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(220,38,38,0.08) 0%, transparent 68%)',
-          filter: 'blur(90px)',
-          opacity: 0.7,
-        }}
-      />
-    </div>
-  )
-}
-
 export default function TrustMetrics() {
   const reduceMotion = useReducedMotion()
   const ref = useRef(null)
@@ -149,10 +77,9 @@ export default function TrustMetrics() {
     <section
       ref={ref}
       id="about"
-      className="relative scroll-mt-[72px] overflow-hidden bg-black"
+      className="relative scroll-mt-[72px] overflow-hidden bg-white"
       aria-labelledby="about-sba-heading"
     >
-      <AboutGlowBackground reduceMotion={reduceMotion} />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-10 pb-16 sm:px-6 sm:pt-12 sm:pb-20 lg:px-10 lg:pt-14 lg:pb-24">
         <motion.div
@@ -164,7 +91,7 @@ export default function TrustMetrics() {
         >
           <h2
             id="about-sba-heading"
-            className="font-heading text-[22px] font-extrabold leading-[1.35] text-white/70 sm:text-[28px] lg:text-[34px]"
+            className="font-heading text-[22px] font-extrabold leading-[1.35] text-black sm:text-[28px] lg:text-[34px]"
           >
             We partner with industry leaders to modernize core systems, protect
             business continuity, and activate AI-driven intelligence so they can{' '}

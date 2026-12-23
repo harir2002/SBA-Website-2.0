@@ -68,7 +68,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
       <div className={`relative z-[2] flex ${RAIL_W} shrink-0 justify-center self-start`}>
         <motion.div
           id={`cap-badge-${n}`}
-          className={`capability-badge relative z-[2] ${BADGE} shrink-0 rounded-full border border-primary-red/40 bg-[#12141a]`}
+          className={`capability-badge relative z-[2] ${BADGE} shrink-0 rounded-full border border-primary-red/40 bg-white`}
           style={{
             boxShadow:
               '0 0 0 1px rgba(231,0,11,0.15), 0 0 22px rgba(231,0,11,0.28)',
@@ -85,7 +85,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
               aria-hidden="true"
             />
           )}
-          <span className="absolute inset-[2%] overflow-hidden rounded-full bg-black">
+          <span className="absolute inset-[2%] overflow-hidden rounded-full bg-white">
             {icon ? (
               <img
                 src={icon.src}
@@ -95,7 +95,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
                 decoding="async"
               />
             ) : (
-              <span className="flex h-full w-full items-center justify-center font-heading text-sm font-bold text-white sm:text-base">
+              <span className="flex h-full w-full items-center justify-center font-heading text-sm font-bold text-black sm:text-base">
                 {n}
               </span>
             )}
@@ -104,11 +104,10 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
       </div>
 
       <motion.div
-        className="group/cap relative min-w-0 overflow-hidden rounded-2xl border border-white/[0.06] transition-[border-color,box-shadow] duration-300 ease-out hover:border-primary-red/35 active:border-primary-red/35 hover:shadow-[0_24px_56px_rgba(0,0,0,0.5),0_0_40px_rgba(231,0,11,0.08)] active:shadow-[0_24px_56px_rgba(0,0,0,0.5),0_0_40px_rgba(231,0,11,0.08)]"
+        className="group/cap relative min-w-0 overflow-hidden rounded-2xl border border-black/10 transition-[border-color,box-shadow] duration-300 ease-out hover:border-primary-red/35 active:border-primary-red/35 hover:shadow-[0_24px_56px_rgba(0,0,0,0.12),0_0_40px_rgba(231,0,11,0.08)] active:shadow-[0_24px_56px_rgba(0,0,0,0.12),0_0_40px_rgba(231,0,11,0.08)]"
         style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 0% 0%, rgba(231,0,11,0.07) 0%, transparent 55%), linear-gradient(145deg, #0d0f14 0%, #16181f 100%)',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
+          background: '#ffffff',
+          boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
         }}
         initial={reduceMotion ? false : { opacity: 0, y: 22 }}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -130,7 +129,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
             <span className="tracking-[0.14em] text-primary-red uppercase">
               {accent}
             </span>
-            {rest ? <span className="text-white"> {rest}</span> : null}
+            {rest ? <span className="text-black"> {rest}</span> : null}
           </h3>
 
           <motion.span
@@ -144,7 +143,7 @@ function CapabilityBlock({ cap, index, reduceMotion }) {
           />
 
           {(cap.sectionDescription || cap.description) ? (
-            <p className="mt-4 w-full max-w-4xl font-body text-sm leading-7 text-white/60 sm:text-base">
+            <p className="mt-4 w-full max-w-4xl font-body text-sm leading-7 text-black/70 sm:text-base">
               {cap.sectionDescription || cap.description}
             </p>
           ) : null}
@@ -207,7 +206,7 @@ export default function CapabilitiesShowcase() {
   return (
     <section
       id="industries"
-      className="relative scroll-mt-[72px] overflow-visible bg-black"
+      className="relative scroll-mt-[72px] overflow-visible bg-white"
       aria-label="Capabilities"
       data-placeholder="capabilities-showcase"
     >

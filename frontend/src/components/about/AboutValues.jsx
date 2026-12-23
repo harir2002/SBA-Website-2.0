@@ -6,7 +6,7 @@ const EASE = [0.16, 1, 0.3, 1]
 function ValueIcon({ id }) {
   const common = {
     viewBox: '0 0 40 40',
-    className: 'h-8 w-8 stroke-white/80',
+    className: 'h-8 w-8 	stroke-black/80',
     fill: 'none',
     strokeWidth: '1.5',
     'aria-hidden': true,
@@ -58,7 +58,7 @@ export default function AboutValues() {
 
   return (
     <section
-      className="relative overflow-hidden bg-black"
+      className="relative overflow-hidden bg-white"
       aria-labelledby="about-values-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-12 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
@@ -74,11 +74,11 @@ export default function AboutValues() {
           </p>
           <h2
             id="about-values-heading"
-            className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl"
+            className="mt-3 font-heading text-3xl font-extrabold text-black sm:text-4xl"
           >
             The values behind every commitment.
           </h2>
-          <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 font-body text-sm leading-relaxed text-black/70 sm:text-base">
             Technology changes quickly. Trust is built over time. Our values guide
             how we solve problems, work with clients, support each other, and stay
             accountable for outcomes.
@@ -110,10 +110,10 @@ export default function AboutValues() {
           {ABOUT_VALUES.map((value, i) => (
           <motion.article
             key={value.id}
-            className="group relative z-10 w-[calc(78vw-31.2px)] shrink-0 rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-6 transition-all duration-300 active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
+            className="group relative z-10 w-[calc(78vw-31.2px)] shrink-0 rounded-xl border border-black/10 bg-white p-6 transition-all duration-300 active:border-primary-red/70 active:bg-[#fff5f5] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
             whileTap={{
               borderColor: 'rgba(231, 0, 11, 0.7)',
-              backgroundColor: '#180f13',
+              backgroundColor: '#fff5f5',
               boxShadow: '0 0 28px rgba(231,0,11,0.10)',
               transition: {
                 duration: 0.12,
@@ -124,7 +124,7 @@ export default function AboutValues() {
           >
             <ValueIcon id={value.id} />
 
-            <h3 className="mt-5 font-heading text-lg font-bold text-white">
+            <h3 className="mt-5 font-heading text-lg font-bold text-black">
               {value.title}
             </h3>
 
@@ -133,11 +133,11 @@ export default function AboutValues() {
               aria-hidden="true"
             />
 
-            <p className="mt-4 font-body text-sm leading-relaxed text-white/55">
+            <p className="mt-4 font-body text-sm leading-relaxed text-black/70">
               {value.description}
             </p>
 
-            <p className="mt-4 font-heading text-[10px] tracking-[0.18em] text-white/30 uppercase">
+            <p className="mt-4 font-heading text-[10px] tracking-[0.18em] text-black/60 uppercase">
               {String(i + 1).padStart(2, '0')}
             </p>
           </motion.article>
@@ -165,7 +165,7 @@ export default function AboutValues() {
             {ABOUT_VALUES.map((value, i) => (
               <motion.article
                 key={value.id}
-                className="group relative min-w-0 rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-5 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] active:border-primary-red/70 active:bg-[#180f13] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
+                className="group relative min-w-0 rounded-xl border border-black/10 bg-white p-5 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#fff5f5] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)] active:border-primary-red/70 active:bg-[#fff5f5] active:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -177,7 +177,7 @@ export default function AboutValues() {
               >
                 <ValueIcon id={value.id} />
 
-              <h3 className="mt-4 font-heading text-base font-bold leading-snug text-white">
+              <h3 className="mt-4 font-heading text-base font-bold leading-snug text-black">
                 {value.title}
               </h3>
 
@@ -186,7 +186,7 @@ export default function AboutValues() {
                 aria-hidden="true"
               />
 
-              <p className="mt-3 font-body text-sm leading-relaxed text-white/50">
+              <p className="mt-3 font-body text-sm leading-relaxed text-black/70">
                 {value.description}
               </p>
               </motion.article>
@@ -218,7 +218,7 @@ export default function AboutValues() {
             {ABOUT_VALUES.map((value, i) => (
               <motion.article
                 key={value.id}
-                className="group relative rounded-xl border border-white/[0.08] bg-[#12141a]/90 p-5 pt-6 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#180f13] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
+                className="group relative rounded-xl border border-black/10 bg-white p-5 pt-6 transition-all duration-300 hover:border-primary-red/70 hover:bg-[#fff5f5] hover:shadow-[0_0_28px_rgba(231,0,11,0.10)]"
                 style={{ marginTop: i % 2 === 0 ? 0 : 40 }}
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -226,11 +226,11 @@ export default function AboutValues() {
                 transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
               >
                 <ValueIcon id={value.id} />
-                <h3 className="mt-4 font-heading text-sm font-bold leading-snug text-white lg:text-base">
+                <h3 className="mt-4 font-heading text-sm font-bold leading-snug text-black lg:text-base">
                   {value.title}
                 </h3>
                 <span className="mt-3 block h-px w-0 bg-primary-red transition-[width] duration-300 group-hover:w-10" aria-hidden="true" />
-                <p className="mt-3 font-body text-xs leading-relaxed text-white/50 lg:text-[13px]">
+                <p className="mt-3 font-body text-xs leading-relaxed text-black/70 lg:text-[13px]">
                   {value.description}
                 </p>
               </motion.article>
@@ -239,7 +239,7 @@ export default function AboutValues() {
         </div>
 
         <motion.p
-          className="mt-10 font-heading text-lg font-bold text-white sm:text-xl"
+          className="mt-10 font-heading text-lg font-bold text-black sm:text-xl"
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}

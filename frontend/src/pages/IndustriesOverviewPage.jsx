@@ -36,7 +36,7 @@ export default function IndustriesOverviewPage() {
   })
 
   return (
-    <div className="industries-page relative min-h-screen bg-black text-white">
+    <div className="industries-page relative min-h-screen bg-white 	text-black">
       <Header />
       <main>
         <OverviewHero />

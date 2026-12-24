@@ -20,12 +20,12 @@ const INITIAL = {
 }
 
 const lineClass =
-  'w-full max-lg:min-h-[44px] appearance-none border-0 border-b border-white/35 bg-transparent px-0.5 py-2.5 font-body text-sm text-white outline-none transition-[border-color,box-shadow] placeholder:text-white/35 focus:border-transparent focus:shadow-[0_2px_0_0_#E7000B,0_6px_16px_-4px_rgba(231,0,11,0.45)]'
+  'w-full max-lg:min-h-[44px] appearance-none border-0 border-b border-black/35 bg-transparent px-0.5 py-2.5 font-body text-sm text-black outline-none transition-[border-color,box-shadow] placeholder:text-black/55 focus:border-transparent focus:shadow-[0_2px_0_0_#E7000B,0_6px_16px_-4px_rgba(231,0,11,0.45)]'
 
 function Field({ id, label, required, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block font-body text-sm text-white/80">
+      <label htmlFor={id} className="mb-2 block font-body text-sm text-black/80">
         {label}
         {required ? <span className="text-primary-red"> *</span> : null}
       </label>
@@ -124,7 +124,7 @@ export default function ContactEnquiryForm() {
     return (
       <section
         id="enquiry"
-        className="relative scroll-mt-[100px] bg-black"
+        className="relative scroll-mt-[100px] bg-white"
         aria-labelledby="contact-success-heading"
       >
         <div className="mx-auto max-w-[820px] px-5 py-20 text-center sm:px-6 sm:py-24 lg:px-10">
@@ -133,11 +133,11 @@ export default function ContactEnquiryForm() {
           </p>
           <h2
             id="contact-success-heading"
-            className="mt-4 font-heading text-3xl font-extrabold text-white sm:text-4xl"
+            className="mt-4 font-heading text-3xl font-extrabold text-black sm:text-4xl"
           >
             Thank you - we have received your enquiry.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl font-body text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl font-body text-sm leading-relaxed text-black/70 sm:text-base">
             Our team will review your message and get back to you shortly. Prefer
             email? Reach us at{' '}
             <a
@@ -151,13 +151,13 @@ export default function ContactEnquiryForm() {
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               to="/solutions"
-              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-[transform,filter] duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             >
               Explore our Solutions
             </Link>
             <Link
               to="/case-studies"
-              className="inline-flex items-center justify-center rounded-md border border-white/20 bg-transparent px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors duration-200 hover:border-primary-red hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+              className="inline-flex items-center justify-center rounded-md border border-black/20 bg-transparent px-6 py-3 font-heading text-sm font-bold tracking-wide text-black uppercase transition-colors duration-200 hover:border-primary-red hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             >
               View Case Studies
             </Link>
@@ -170,7 +170,7 @@ export default function ContactEnquiryForm() {
   return (
     <section
       id="enquiry"
-      className="relative scroll-mt-[100px] bg-black"
+      className="relative scroll-mt-[100px] bg-white"
       aria-labelledby="enquiry-heading"
     >
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-10 lg:py-20">
@@ -185,18 +185,18 @@ export default function ContactEnquiryForm() {
           </p>
           <h2
             id="enquiry-heading"
-            className="mt-3 max-w-[16ch] font-heading text-3xl font-extrabold text-white sm:text-4xl"
+            className="mt-3 max-w-[16ch] font-heading text-3xl font-extrabold text-black sm:text-4xl"
           >
             Tell us what you are working toward.
           </h2>
-          <p className="mt-4 font-body text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mt-4 font-body text-sm leading-relaxed text-black/70 sm:text-base">
             Share a few details and your message. A member of the SBA team will
             review your enquiry and connect you with the right specialist.
           </p>
         </motion.div>
 
         <motion.div
-          className="border border-white/15 bg-black p-5 sm:p-8"
+          className="border border-black/15 bg-white p-5 sm:p-8"
           initial={reduceMotion ? false : { opacity: 0, y: 32 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -234,7 +234,7 @@ export default function ContactEnquiryForm() {
                     aria-label="Country code"
                     value={form.phoneCode}
                     onChange={update}
-                    className="w-[4.75rem] max-lg:min-h-[44px] shrink-0 border-0 border-b border-white/35 bg-transparent py-2.5 font-body text-sm text-white outline-none focus:border-primary-red"
+                    className="w-[4.75rem] max-lg:min-h-[44px] shrink-0 border-0 border-b border-black/35 bg-transparent py-2.5 font-body text-sm text-black outline-none focus:border-primary-red"
                   >
                     {PHONE_CODES.map((c) => (
                       <option key={c.code} value={c.code} className="text-black">
@@ -281,7 +281,7 @@ export default function ContactEnquiryForm() {
               />
             </div>
 
-            <p className="font-body text-xs leading-relaxed text-white/55">
+            <p className="font-body text-xs leading-relaxed text-black/70">
               Your submitted information will be used to process your
               enquiry and retained in our database for 90 days,
               after which it is scheduled for automatic deletion.
@@ -296,7 +296,7 @@ export default function ContactEnquiryForm() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60 sm:w-auto"
+              className="mt-2 inline-flex w-full items-center justify-center rounded-md bg-primary-red px-6 py-3.5 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red disabled:opacity-60 sm:w-auto"
             >
               {status === 'submitting' ? 'Sending…' : "Let's Connect"}
             </button>

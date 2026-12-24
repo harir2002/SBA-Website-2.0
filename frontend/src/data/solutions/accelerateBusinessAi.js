@@ -5,7 +5,7 @@
  * Brand: red #E7000B · white #FFFFFF · black #000000
  */
 
-import heroImage from '../../assets/images/solutions/accelerate-business-ai-hero.webp'
+import heroImage from '../../assets/images/solutions/accelerate-business-ai-hero-white.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const ACCELERATE_ACCENT = SOLUTION_ACCENT

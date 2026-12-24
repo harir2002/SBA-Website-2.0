@@ -26,14 +26,14 @@ function RedPath({ d, reduceMotion, delay = 0, color = RED }) {
 function Frame({ children, className = '' }) {
   return (
     <div
-      className={`relative aspect-square w-full max-w-[520px] overflow-hidden rounded-2xl border border-white/[0.08] bg-black ${className}`}
+      className={`relative aspect-square w-full max-w-[520px] overflow-hidden rounded-2xl border border-black/[0.12] bg-white ${className}`}
       aria-hidden="true"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+            'linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
         }}
       />
@@ -48,28 +48,28 @@ function BfsiHeroVisual({ reduceMotion }) {
     <Frame>
       <svg viewBox="0 0 420 420" className="absolute inset-0 h-full w-full p-5 sm:p-7">
         {/* Core systems */}
-        <rect x="28" y="150" width="70" height="120" rx="5" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <path d="M42 175 H84 M42 200 H78 M42 225 H84" stroke="rgba(245,245,242,0.2)" strokeWidth="1" />
+        <rect x="28" y="150" width="70" height="120" rx="5" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <path d="M42 175 H84 M42 200 H78 M42 225 H84" stroke="rgba(30,30,30,0.2)" strokeWidth="1" />
 
         {/* Identity controls */}
-        <rect x="118" y="110" width="64" height="64" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <circle cx="150" cy="142" r="14" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
-        <path d="M150 156 V168 M142 168 H158" stroke="rgba(245,245,242,0.25)" strokeWidth="1.2" />
+        <rect x="118" y="110" width="64" height="64" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <circle cx="150" cy="142" r="14" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
+        <path d="M150 156 V168 M142 168 H158" stroke="rgba(30,30,30,0.25)" strokeWidth="1.2" />
 
         {/* Cloud layers */}
-        <ellipse cx="250" cy="100" rx="42" ry="16" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <ellipse cx="250" cy="128" rx="52" ry="18" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.2" />
-        <ellipse cx="250" cy="156" rx="40" ry="14" fill="none" stroke="rgba(245,245,242,0.16)" strokeWidth="1.2" />
+        <ellipse cx="250" cy="100" rx="42" ry="16" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <ellipse cx="250" cy="128" rx="52" ry="18" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.2" />
+        <ellipse cx="250" cy="156" rx="40" ry="14" fill="none" stroke="rgba(30,30,30,0.16)" strokeWidth="1.2" />
 
         {/* Security boundaries */}
-        <rect x="300" y="180" width="88" height="88" rx="6" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <rect x="314" y="194" width="60" height="60" rx="4" fill="none" stroke="rgba(245,245,242,0.16)" strokeWidth="1" />
-        <path d="M330 224 H358 M344 210 V238" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
+        <rect x="300" y="180" width="88" height="88" rx="6" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <rect x="314" y="194" width="60" height="60" rx="4" fill="none" stroke="rgba(30,30,30,0.16)" strokeWidth="1" />
+        <path d="M330 224 H358 M344 210 V238" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
 
         {/* Resilient recovery architecture */}
-        <rect x="160" y="280" width="140" height="70" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <path d="M180 305 H280 M180 325 H250" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
-        <circle cx="270" cy="325" r="8" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
+        <rect x="160" y="280" width="140" height="70" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <path d="M180 305 H280 M180 325 H250" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
+        <circle cx="270" cy="325" r="8" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
 
         {/* Uninterrupted transaction path */}
         <RedPath
@@ -108,15 +108,15 @@ function ManufacturingHeroVisual({ reduceMotion }) {
     <Frame>
       <svg viewBox="0 0 420 420" className="absolute inset-0 h-full w-full p-5 sm:p-7">
         {/* ERP backbone */}
-        <rect x="28" y="160" width="78" height="140" rx="5" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <path d="M42 185 H92 M42 210 H86 M42 235 H92 M42 260 H80" stroke="rgba(245,245,242,0.2)" strokeWidth="1" />
+        <rect x="28" y="160" width="78" height="140" rx="5" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <path d="M42 185 H92 M42 210 H86 M42 235 H92 M42 260 H80" stroke="rgba(30,30,30,0.2)" strokeWidth="1" />
 
         {/* Engineering / design application layers */}
-        <rect x="126" y="70" width="100" height="72" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <path d="M142 92 H210 M142 112 H198 M142 132 H206" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
+        <rect x="126" y="70" width="100" height="72" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <path d="M142 92 H210 M142 112 H198 M142 132 H206" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
 
         {/* Secured production zones */}
-        <rect x="126" y="170" width="100" height="100" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
+        <rect x="126" y="170" width="100" height="100" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
         {[0, 1].map((r) =>
           [0, 1].map((c) => (
             <rect
@@ -127,21 +127,21 @@ function ManufacturingHeroVisual({ reduceMotion }) {
               height={28}
               rx="2"
               fill="none"
-              stroke="rgba(245,245,242,0.16)"
+              stroke="rgba(30,30,30,0.16)"
               strokeWidth="1"
             />
           )),
         )}
 
         {/* Remote sites */}
-        <rect x="250" y="90" width="54" height="54" rx="4" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.2" />
-        <rect x="320" y="110" width="54" height="54" rx="4" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.2" />
-        <rect x="280" y="180" width="54" height="54" rx="4" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.2" />
+        <rect x="250" y="90" width="54" height="54" rx="4" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.2" />
+        <rect x="320" y="110" width="54" height="54" rx="4" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.2" />
+        <rect x="280" y="180" width="54" height="54" rx="4" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.2" />
 
         {/* Central monitoring */}
-        <rect x="250" y="270" width="124" height="70" rx="5" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <path d="M268 295 H356 M268 315 H330" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
-        <circle cx="350" cy="315" r="7" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
+        <rect x="250" y="270" width="124" height="70" rx="5" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <path d="M268 295 H356 M268 315 H330" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
+        <circle cx="350" cy="315" r="7" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
 
         {/* Continuous planning → production → fulfilment line */}
         <RedPath
@@ -180,33 +180,33 @@ function ItItesHeroVisual({ reduceMotion }) {
     <Frame>
       <svg viewBox="0 0 420 420" className="absolute inset-0 h-full w-full p-5 sm:p-7">
         {/* Legacy stack (left) */}
-        <rect x="28" y="220" width="72" height="36" rx="3" fill="none" stroke="rgba(245,245,242,0.16)" strokeWidth="1.1" />
-        <rect x="28" y="178" width="72" height="36" rx="3" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.1" />
-        <rect x="28" y="136" width="72" height="36" rx="3" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.1" />
+        <rect x="28" y="220" width="72" height="36" rx="3" fill="none" stroke="rgba(30,30,30,0.16)" strokeWidth="1.1" />
+        <rect x="28" y="178" width="72" height="36" rx="3" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.1" />
+        <rect x="28" y="136" width="72" height="36" rx="3" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.1" />
 
         {/* Application / service layers */}
-        <rect x="120" y="80" width="90" height="56" rx="4" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <path d="M134 98 H194 M134 116 H186" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
+        <rect x="120" y="80" width="90" height="56" rx="4" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <path d="M134 98 H194 M134 116 H186" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
 
         {/* Cloud + data platforms */}
-        <ellipse cx="260" cy="100" rx="36" ry="14" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <ellipse cx="260" cy="128" rx="46" ry="16" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.2" />
-        <rect x="230" y="152" width="60" height="28" rx="3" fill="none" stroke="rgba(245,245,242,0.16)" strokeWidth="1" />
+        <ellipse cx="260" cy="100" rx="36" ry="14" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <ellipse cx="260" cy="128" rx="46" ry="16" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.2" />
+        <rect x="230" y="152" width="60" height="28" rx="3" fill="none" stroke="rgba(30,30,30,0.16)" strokeWidth="1" />
 
         {/* DevOps / container pipeline */}
-        <rect x="140" y="200" width="48" height="36" rx="3" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.1" />
-        <rect x="200" y="200" width="48" height="36" rx="3" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.1" />
-        <rect x="260" y="200" width="48" height="36" rx="3" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.1" />
-        <path d="M188 218 H200 M248 218 H260" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
+        <rect x="140" y="200" width="48" height="36" rx="3" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.1" />
+        <rect x="200" y="200" width="48" height="36" rx="3" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.1" />
+        <rect x="260" y="200" width="48" height="36" rx="3" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.1" />
+        <path d="M188 218 H200 M248 218 H260" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
 
         {/* Observability */}
-        <rect x="320" y="170" width="72" height="80" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <path d="M334 195 H378 M334 215 H370 M334 235 H378" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
+        <rect x="320" y="170" width="72" height="80" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <path d="M334 195 H378 M334 215 H370 M334 235 H378" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
 
         {/* Security operations */}
-        <rect x="200" y="280" width="140" height="64" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <circle cx="230" cy="312" r="12" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
-        <path d="M255 300 H320 M255 320 H300" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
+        <rect x="200" y="280" width="140" height="64" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <circle cx="230" cy="312" r="12" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
+        <path d="M255 300 H320 M255 320 H300" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
 
         {/* Legacy → modern release path */}
         <RedPath
@@ -246,34 +246,34 @@ function DiversifiedHeroVisual({ reduceMotion }) {
     <Frame>
       <svg viewBox="0 0 420 420" className="absolute inset-0 h-full w-full p-5 sm:p-7">
         {/* High-performance compute zones */}
-        <rect x="28" y="70" width="70" height="90" rx="5" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <rect x="40" y="86" width="22" height="58" rx="2" fill="none" stroke="rgba(245,245,242,0.16)" strokeWidth="1" />
-        <rect x="68" y="86" width="22" height="58" rx="2" fill="none" stroke="rgba(245,245,242,0.16)" strokeWidth="1" />
+        <rect x="28" y="70" width="70" height="90" rx="5" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <rect x="40" y="86" width="22" height="58" rx="2" fill="none" stroke="rgba(30,30,30,0.16)" strokeWidth="1" />
+        <rect x="68" y="86" width="22" height="58" rx="2" fill="none" stroke="rgba(30,30,30,0.16)" strokeWidth="1" />
 
         {/* Document / workflow streams */}
-        <rect x="120" y="50" width="100" height="70" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <path d="M136 72 H204 M136 90 H190 M136 108 H198" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
+        <rect x="120" y="50" width="100" height="70" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <path d="M136 72 H204 M136 90 H190 M136 108 H198" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
 
         {/* Customer communication pathways */}
         <path
           d="M250 70 C270 90, 300 90, 320 70 S360 50, 380 80"
           fill="none"
-          stroke="rgba(245,245,242,0.2)"
+          stroke="rgba(30,30,30,0.2)"
           strokeWidth="1.2"
         />
-        <circle cx="250" cy="70" r="5" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.1" />
-        <circle cx="320" cy="70" r="5" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.1" />
-        <circle cx="380" cy="80" r="5" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.1" />
+        <circle cx="250" cy="70" r="5" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.1" />
+        <circle cx="320" cy="70" r="5" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.1" />
+        <circle cx="380" cy="80" r="5" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.1" />
 
         {/* Project / planning layers */}
-        <rect x="120" y="150" width="120" height="100" rx="5" fill="none" stroke="rgba(245,245,242,0.2)" strokeWidth="1.2" />
-        <path d="M138 175 H220 M138 198 H210 M138 221 H226" stroke="rgba(245,245,242,0.16)" strokeWidth="1" />
-        <rect x="260" y="160" width="70" height="80" rx="4" fill="none" stroke="rgba(245,245,242,0.18)" strokeWidth="1.1" />
+        <rect x="120" y="150" width="120" height="100" rx="5" fill="none" stroke="rgba(30,30,30,0.2)" strokeWidth="1.2" />
+        <path d="M138 175 H220 M138 198 H210 M138 221 H226" stroke="rgba(30,30,30,0.16)" strokeWidth="1" />
+        <rect x="260" y="160" width="70" height="80" rx="4" fill="none" stroke="rgba(30,30,30,0.18)" strokeWidth="1.1" />
 
         {/* Secure managed operations */}
-        <rect x="150" y="290" width="180" height="70" rx="5" fill="none" stroke="rgba(245,245,242,0.22)" strokeWidth="1.2" />
-        <circle cx="180" cy="325" r="12" fill="none" stroke="rgba(245,245,242,0.28)" strokeWidth="1.2" />
-        <path d="M205 312 H300 M205 332 H280" stroke="rgba(245,245,242,0.18)" strokeWidth="1" />
+        <rect x="150" y="290" width="180" height="70" rx="5" fill="none" stroke="rgba(30,30,30,0.22)" strokeWidth="1.2" />
+        <circle cx="180" cy="325" r="12" fill="none" stroke="rgba(30,30,30,0.28)" strokeWidth="1.2" />
+        <path d="M205 312 H300 M205 332 H280" stroke="rgba(30,30,30,0.18)" strokeWidth="1" />
 
         {/* Connecting enterprise momentum line */}
         <RedPath
@@ -338,7 +338,7 @@ export default function IndustryHeroVisual({ visualKey = 'overview' }) {
               height={220}
               rx="6"
               fill="none"
-              stroke="rgba(245,245,242,0.18)"
+              stroke="rgba(30,30,30,0.18)"
               strokeWidth="1.25"
             />
           ))}
@@ -366,7 +366,7 @@ export default function IndustryHeroVisual({ visualKey = 'overview' }) {
             height={40}
             rx="4"
             fill="none"
-            stroke="rgba(245,245,242,0.16)"
+            stroke="rgba(30,30,30,0.16)"
             strokeWidth="1.2"
           />
         ))}

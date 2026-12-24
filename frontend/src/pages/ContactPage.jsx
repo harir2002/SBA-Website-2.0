@@ -38,7 +38,7 @@ export default function ContactPage() {
   }, [])
 
   return (
-    <div className="contact-page relative min-h-screen overflow-x-clip bg-black text-white">
+    <div className="contact-page relative min-h-screen overflow-x-clip bg-white text-black">
       <Header />
 
       <main>

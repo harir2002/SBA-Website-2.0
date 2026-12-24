@@ -34,7 +34,7 @@ export default function BrandMotto({
         />
       ) : null}
       <p
-        className={`max-w-xl font-heading text-base font-semibold leading-snug tracking-[-0.01em] text-white/88 sm:text-lg ${
+        className={`max-w-xl font-heading text-base font-semibold leading-snug tracking-[-0.01em] text-black/88 sm:text-lg ${
           isLeft ? 'text-left' : 'text-center'
         }`}
       >

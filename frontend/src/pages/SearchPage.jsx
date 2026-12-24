@@ -65,24 +65,24 @@ usePageMeta({
 })
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-white text-black">
       <Header />
       <main className="page-hero mx-auto max-w-[800px] px-5 pb-20 sm:px-6 lg:px-10">
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white">
+        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-black">
           Search
         </h1>
         {q ? (
-          <p className="mt-3 font-body text-sm text-white/55">
+          <p className="mt-3 font-body text-sm text-black/70">
             Results for “{q}”
           </p>
         ) : (
-          <p className="mt-3 font-body text-sm text-white/55">
+          <p className="mt-3 font-body text-sm text-black/70">
             Enter a search term in the header to find solutions, industries, careers, and insights.
           </p>
         )}
 
         {loading ? (
-          <p className="mt-6 text-white/70" role="status">
+          <p className="mt-6 text-black/70" role="status">
             Checking current vacancies...
           </p>
         ) : null}
@@ -104,7 +104,7 @@ usePageMeta({
         ) : null}
 
         {q && !loading && !jobError && results.length === 0 ? (
-          <p className="mt-10 font-body text-base text-white/55" role="status">
+          <p className="mt-10 font-body text-base text-black/70" role="status">
             No results found for “{q}”.
           </p>
         ) : null}
@@ -112,11 +112,11 @@ usePageMeta({
         {results.length > 0 ? (
           <ul className="mt-10 space-y-6">
             {results.map((item) => (
-              <li key={item.href} className="border-b border-white/15 pb-6">
+              <li key={item.href} className="border-b border-black/15 pb-6">
                 <p className="font-heading text-[10px] font-bold tracking-[0.2em] text-primary-red uppercase">
                   {item.type}
                 </p>
-                <h2 className="mt-2 font-heading text-xl font-bold text-white">
+                <h2 className="mt-2 font-heading text-xl font-bold text-black">
                   <Link
                     to={item.href}
                     className="hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
@@ -125,7 +125,7 @@ usePageMeta({
                   </Link>
                 </h2>
                 {item.dek ? (
-                  <p className="mt-2 font-body text-sm leading-relaxed text-white/55">{item.dek}</p>
+                  <p className="mt-2 font-body text-sm leading-relaxed text-black/70">{item.dek}</p>
                 ) : null}
               </li>
             ))}

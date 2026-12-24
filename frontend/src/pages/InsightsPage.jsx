@@ -68,7 +68,7 @@ export default function InsightsPage() {
   )
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-white text-black">
       <Header />
       <main>
         <section
@@ -89,23 +89,23 @@ export default function InsightsPage() {
             </p>
             <h1
               id="insights-hero-heading"
-              className="mt-4 max-w-[18ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]"
+              className="mt-4 max-w-[18ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl lg:text-[3.2rem]"
             >
               Engineering thinking from the field.
             </h1>
-            <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-white/55 sm:text-lg">
+            <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-black/70 sm:text-lg">
               Perspectives on modernization, security, data, and AI from SBA’s engineering teams - written to help enterprises make clearer technology decisions.
             </p>
           </div>
         </section>
 
-        <section className="bg-black py-12 sm:py-16 lg:py-20" aria-labelledby="insights-library-heading">
+        <section className="bg-white py-12 sm:py-16 lg:py-20" aria-labelledby="insights-library-heading">
           <h2 id="insights-library-heading" className="sr-only">
             Insights Library
           </h2>
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
-            <div className="border-b border-white/15 pb-10">
-              <p className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <div className="border-b border-black/15 pb-10">
+              <p className="font-heading text-xs font-bold tracking-wide text-black uppercase">
                 Topic
               </p>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
@@ -125,7 +125,7 @@ export default function InsightsPage() {
             </div>
 
             {filtered.length === 0 ? (
-              <p className="mt-12 font-body text-base text-white/55" role="status">
+              <p className="mt-12 font-body text-base text-black/70" role="status">
                 No published insights match this topic.
               </p>
             ) : (

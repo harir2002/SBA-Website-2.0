@@ -506,7 +506,7 @@ export default function Header() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search…"
-                  className="min-h-[44px] min-w-0 flex-1 rounded-md border border-black/15 bg-[#16181f] px-3 py-2 font-body text-sm text-black outline-none placeholder:text-black/50 focus:border-primary-red"
+                  className="min-h-[44px] min-w-0 flex-1 rounded-md border border-black/15 bg-white px-3 py-2 font-body text-sm text-black outline-none placeholder:text-black/50 focus:border-primary-red"
                 />
                 <button
                   type="submit"

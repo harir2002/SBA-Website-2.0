@@ -203,18 +203,11 @@
 
 .cert-badge-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.14);
-}
-
-.cert-badge-img {
-  width: 115px;
-  height: 110px;
-  object-fit: contain;
-  display: block;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 .cert-badge-name {
-  color: #ffffff;
+  color: #000000;
   font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
@@ -222,10 +215,35 @@
 }
 
 .cert-badge-sub {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(0, 0, 0, 0.65);
   font-family: var(--font-body);
   font-size: 11px;
   text-align: center;
+}.cert-badge-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.cert-badge-name {
+  color: #000000;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cert-badge-sub {
+  color: rgba(0, 0, 0, 0.65);
+  font-family: var(--font-body);
+  font-size: 11px;
+  text-align: center;
+}
+
+.cert-badge-img {
+  width: 115px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
 }
 
 @media (max-width: 640px) {

@@ -13,11 +13,11 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.error) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-black px-6 text-center">
+        <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-white px-6 text-center">
           <p className="font-heading text-lg font-bold text-primary-red">
             Something went wrong
           </p>
-          <p className="max-w-2xl text-sm text-white/80">
+          <p className="max-w-2xl text-sm text-black/80">
             An unexpected error occurred. Please try again.
           </p>
           <button

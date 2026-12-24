@@ -19,7 +19,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'))
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-black text-black" role="status">
+    <div className="flex min-h-screen items-center justify-center bg-white text-black" role="status">
       <p className="font-heading text-sm font-bold tracking-wide text-black/70 uppercase">Loading</p>
     </div>
   )

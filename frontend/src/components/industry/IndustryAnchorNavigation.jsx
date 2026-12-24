@@ -74,7 +74,7 @@ export default function IndustryAnchorNavigation() {
 
   return (
     <nav
-      className="industry-subnav sticky top-[var(--header-height,88px)] z-40 border-b border-white/10 bg-black/95 backdrop-blur-md"
+      className="industry-subnav sticky top-[var(--header-height,88px)] z-40 border-b border-black/10 bg-white/95 backdrop-blur-md"
       aria-label="On this page"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
@@ -84,14 +84,14 @@ export default function IndustryAnchorNavigation() {
             return (
               <li key={item.id} className="flex shrink-0 items-center">
                 {i > 0 && (
-                  <span className="mx-2 text-white/25" aria-hidden="true">
+                  <span className="mx-2 text-black/25" aria-hidden="true">
                     ·
                   </span>
                 )}
                 <a
                   href={`#${item.id}`}
                   className={`industry-subnav__link whitespace-nowrap rounded-md px-2.5 py-1.5 font-heading text-xs font-semibold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red sm:text-sm ${
-                    isActive ? 'is-active text-primary-red' : 'text-white/60 hover:text-white'
+                    isActive ? 'is-active text-primary-red' : 'text-black/70 hover:text-black'
                   }`}
                   aria-current={isActive ? 'location' : undefined}
                   onClick={() => setActive(item.id)}

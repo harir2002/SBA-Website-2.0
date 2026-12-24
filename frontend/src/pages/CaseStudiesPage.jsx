@@ -48,7 +48,7 @@ export default function CaseStudiesPage() {
   )
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-white text-black">
       <Header />
       <main>
         <section
@@ -79,10 +79,10 @@ export default function CaseStudiesPage() {
           </div>
         </section>
 
-        <section className="bg-black py-12 sm:py-16 lg:py-20" aria-label="Case studies">
+        <section className="bg-white py-12 sm:py-16 lg:py-20" aria-label="Case studies">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
-            <div className="border-b border-white/15 pb-10">
-              <p className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <div className="border-b border-black/15 pb-10">
+              <p className="font-heading text-xs font-bold tracking-wide text-black uppercase">
                 Industry
               </p>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by industry">
@@ -102,7 +102,7 @@ export default function CaseStudiesPage() {
             </div>
 
             {filtered.length === 0 ? (
-              <p className="mt-12 font-body text-base text-white/55" role="status">
+              <p className="mt-12 font-body text-base text-black/60" role="status">
                 No published case studies match this industry.
               </p>
             ) : (

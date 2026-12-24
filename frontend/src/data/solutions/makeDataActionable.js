@@ -4,7 +4,7 @@
  * Hero/CTA follow shared solution-page pattern (compact hero + footer form).
  */
 
-import heroImage from '../../assets/images/solutions/make-data-actionable-hero.webp'
+import heroImage from '../../assets/images/solutions/make-data-actionable-hero-white.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const MAKE_DATA_ACCENT = SOLUTION_ACCENT

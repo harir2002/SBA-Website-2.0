@@ -88,13 +88,13 @@ export default function BfsiOperationsPillars() {
   return (
     <section
       id="solution-areas"
-      className="industry-solution-areas bfsi-operations relative bg-black"
+      className="industry-solution-areas bfsi-operations relative bg-white"
       aria-labelledby="solution-areas-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-14 text-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <motion.h2
           id="solution-areas-heading"
-          className="mx-auto max-w-4xl font-heading text-3xl font-extrabold leading-tight text-balance text-white sm:text-4xl"
+          className="mx-auto max-w-4xl font-heading text-3xl font-extrabold leading-tight text-balance text-black sm:text-4xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -111,13 +111,13 @@ export default function BfsiOperationsPillars() {
               initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               whileHover={{
-                backgroundColor: '#180F13',
+                backgroundColor: '#fff5f5',
                 borderColor: '#E7000B',
                 boxShadow: '0 0 28px rgba(231, 0, 11, 0.12)',
                 y: -2,
               }}
               whileTap={{
-                backgroundColor: '#180F13',
+                backgroundColor: '#fff5f5',
                 borderColor: '#E7000B',
                 boxShadow: '0 0 28px rgba(231, 0, 11, 0.12)',
               }}
@@ -168,9 +168,9 @@ export default function BfsiOperationsPillars() {
           display: flex;
           flex-direction: column;
           height: 100%;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(0, 0, 0, 0.12);
           border-radius: 16px;
-          background: #0A0A0A;
+          background: #ffffff;
           padding: 28px 24px 30px;
           transition: background-color 200ms ease,
               border-color 200ms ease,
@@ -181,7 +181,7 @@ export default function BfsiOperationsPillars() {
         @media (hover: hover) {
          .bfsi-pillar-card:hover {
             border-color: #E7000B;
-            background: #180F13;
+            background: #fff5f5;
             box-shadow: 0 0 28px rgba(231, 0, 11, 0.12);
             transform: translateY(-2px);
           }
@@ -189,7 +189,7 @@ export default function BfsiOperationsPillars() {
 
         .bfsi-pillar-card:active {
           border-color: #E7000B;
-          background: #180F13;
+          background: #fff5f5;
           box-shadow: 0 0 28px rgba(231, 0, 11, 0.12);
         }
 
@@ -251,9 +251,9 @@ export default function BfsiOperationsPillars() {
           font-size: 0.98rem;
           font-weight: 700;
           line-height: 1.35;
-          color: #ffffff;
+          color: #000000;
           text-decoration: underline;
-          text-decoration-color: rgba(255, 255, 255, 0.35);
+          text-decoration-color:rgba(0, 0, 0, 0.35);
           text-underline-offset: 3px;
         }
 
@@ -262,7 +262,7 @@ export default function BfsiOperationsPillars() {
           font-family: var(--font-body);
           font-size: 0.9rem;
           line-height: 1.55;
-          color: rgba(255, 255, 255, 0.62);
+          color: rgba(0, 0, 0, 0.70)
         }
 
         @media (max-width: 1024px) {

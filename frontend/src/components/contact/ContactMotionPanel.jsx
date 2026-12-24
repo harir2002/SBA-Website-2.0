@@ -24,14 +24,14 @@ export default function ContactMotionPanel({ className = '' }) {
 
   return (
     <div
-      className={`relative bg-black ${className}`}
+      className={`relative bg-white ${className}`}
       aria-hidden="true"
     >
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(160deg, rgba(231,0,11,0.12) 0%, transparent 42%, rgba(231,0,11,0.08) 100%)',
+            'linear-gradient(160deg, rgba(231,0,11,0.03) 0%, transparent 42%, rgba(231,0,11,0.08) 100%)',
         }}
       />
 
@@ -47,7 +47,7 @@ export default function ContactMotionPanel({ className = '' }) {
         <p className="font-heading text-[10px] font-bold tracking-[0.22em] text-primary-red uppercase">
           A clearer first step
         </p>
-        <p className="mt-1.5 max-w-[16ch] font-heading text-sm font-extrabold leading-snug text-white sm:text-base">
+        <p className="mt-1.5 max-w-[16ch] font-heading text-sm font-extrabold leading-snug text-black sm:text-base">
           From first conversation to practical direction.
         </p>
 
@@ -59,12 +59,12 @@ export default function ContactMotionPanel({ className = '' }) {
             return (
               <motion.div
                 key={s.n}
-                className={`relative overflow-hidden border bg-black px-3 py-2.5 sm:px-4 sm:py-3.5 ${
+                className={`relative overflow-hidden border bg-white px-3 py-2.5 sm:px-4 sm:py-3.5 ${
                   isActive
                     ? 'border-primary-red/70'
                     : isPast
                       ? 'border-primary-red/25'
-                      : 'border-white/12'
+                      : 'border-black/15'
                 }`}
                 animate={
                   reduceMotion
@@ -86,7 +86,7 @@ export default function ContactMotionPanel({ className = '' }) {
 
                 {isActive && !reduceMotion && (
                   <motion.span
-                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-primary-red/10 to-transparent"
                     animate={{ left: ['-35%', '110%'] }}
                     transition={{
                       duration: 1.8,
@@ -100,7 +100,7 @@ export default function ContactMotionPanel({ className = '' }) {
                 <div className="relative flex gap-3">
                   <motion.span
                     className={`mt-0.5 shrink-0 font-heading text-xl font-extrabold leading-none tracking-tight sm:text-2xl ${
-                      isActive ? 'text-primary-red' : 'text-white/20'
+                      isActive ? 'text-primary-red' : 'text-black/55'
                     }`}
                     animate={
                       isActive && !reduceMotion
@@ -115,20 +115,20 @@ export default function ContactMotionPanel({ className = '' }) {
                   <div className="min-w-0 flex-1">
                     <p
                       className={`font-heading text-sm font-bold leading-snug ${
-                        isActive ? 'text-white' : 'text-white/70'
+                        isActive ? 'text-black' : 'text-black/75'
                       }`}
                     >
                       {s.title}
                     </p>
                     <p
                       className={`mt-1.5 font-body text-[11px] leading-snug sm:text-xs ${
-                        isActive ? 'text-white/60' : 'text-white/40'
+                        isActive ? 'text-black/70' : 'text-black/60'
                       }`}
                     >
                       {s.copy}
                     </p>
 
-                    <div className="mt-2.5 h-[2px] w-full overflow-hidden bg-white/10">
+                    <div className="mt-2.5 h-[2px] w-full overflow-hidden bg-black/10">
                       <motion.div
                         className="h-full bg-primary-red"
                         initial={false}

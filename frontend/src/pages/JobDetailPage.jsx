@@ -82,7 +82,7 @@ export default function JobDetailPage() {
 
   if (loading || error || !job) {
     return (
-      <div className="relative min-h-screen bg-black text-white">
+      <div className="relative min-h-screen bg-white text-black">
         <Header />
         <main className="page-hero mx-auto max-w-[800px] px-5 pb-16">
           {loading ? (
@@ -123,26 +123,26 @@ export default function JobDetailPage() {
   ]
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-white text-black">
       <Header />
       <main>
-        <article className="page-hero bg-black pb-12 sm:pb-16">
+        <article className="page-hero bg-white pb-12 sm:pb-16">
           <div className="mx-auto max-w-[800px] px-5 sm:px-6 lg:px-10">
             <p className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
               {job.department}
             </p>
-            <h1 className="mt-4 font-heading text-[1.85rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-4 font-heading text-[1.85rem] font-extrabold leading-[1.15] tracking-tight text-black sm:text-4xl">
               {job.title}
             </h1>
-            <p className="mt-4 font-body text-base leading-[1.6] text-white/70">{job.summary}</p>
+            <p className="mt-4 font-body text-base leading-[1.6] text-black/70">{job.summary}</p>
 
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               {metaItems.map((item) => (
-                <div key={item.label} className="border border-white/10 px-4 py-3">
-                  <dt className="font-heading text-[11px] font-bold tracking-wide text-white/45 uppercase">
+                <div key={item.label} className="border border-black/15 px-4 py-3">
+                  <dt className="font-heading text-[11px] font-bold tracking-wide text-black/60 uppercase">
                     {item.label}
                   </dt>
-                  <dd className="mt-1 flex items-center gap-1.5 font-body text-sm text-white">
+                  <dd className="mt-1 flex items-center gap-1.5 font-body text-sm text-black">
                     {item.label === 'Location' ? (
                       <MapPin className="h-3.5 w-3.5 text-primary-red" aria-hidden="true" />
                     ) : null}
@@ -155,13 +155,13 @@ export default function JobDetailPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#apply"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:bg-[#ff1a24] hover:shadow-[0_0_24px_rgba(231,0,11,0.3)] active:scale-[0.98] active:bg-[#b90009] active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:bg-[#ff1a24] hover:shadow-[0_0_24px_rgba(231,0,11,0.3)] active:scale-[0.98] active:bg-[#b90009] active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 Apply for this Role
               </a>
               <Link
                 to="/careers#open-roles"
-                className="relative inline-flex max-lg:min-h-[44px] items-center font-heading text-sm font-semibold text-white transition-colors duration-200 hover:text-primary-red active:text-primary-red focus-visible:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
+                className="relative inline-flex max-lg:min-h-[44px] items-center font-heading text-sm font-semibold text-black transition-colors duration-200 hover:text-primary-red active:text-primary-red focus-visible:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red after:absolute after:bottom-[-3px] after:left-0 after:h-[2px] after:w-0 after:bg-primary-red after:transition-all after:duration-200 hover:after:w-full active:after:w-full focus-visible:after:w-full"
               >
                   ← Back to open roles
               </Link>
@@ -173,11 +173,11 @@ export default function JobDetailPage() {
           <section aria-labelledby="responsibilities-heading">
             <h2
               id="responsibilities-heading"
-              className="font-heading text-xl font-extrabold tracking-tight text-white"
+              className="font-heading text-xl font-extrabold tracking-tight text-black"
             >
               Key responsibilities
             </h2>
-            <ul className="mt-4 list-disc space-y-2.5 pl-5 font-body text-base leading-[1.6] text-white/80">
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 font-body text-base leading-[1.6] text-black/80">
               {job.responsibilities.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -187,11 +187,11 @@ export default function JobDetailPage() {
           <section aria-labelledby="skills-heading">
             <h2
               id="skills-heading"
-              className="font-heading text-xl font-extrabold tracking-tight text-white"
+              className="font-heading text-xl font-extrabold tracking-tight text-black"
             >
               Preferred skills
             </h2>
-            <ul className="mt-4 list-disc space-y-2.5 pl-5 font-body text-base leading-[1.6] text-white/80">
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 font-body text-base leading-[1.6] text-black/80">
               {job.preferredSkills.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -201,26 +201,26 @@ export default function JobDetailPage() {
           <section aria-labelledby="education-heading">
             <h2
               id="education-heading"
-              className="font-heading text-xl font-extrabold tracking-tight text-white"
+              className="font-heading text-xl font-extrabold tracking-tight text-black"
             >
               Education / certification
             </h2>
-            <p className="mt-4 font-body text-base leading-[1.6] text-white/80">{job.education}</p>
+            <p className="mt-4 font-body text-base leading-[1.6] text-black/80">{job.education}</p>
           </section>
 
           <section aria-labelledby="benefits-heading">
             <h2
               id="benefits-heading"
-              className="font-heading text-xl font-extrabold tracking-tight text-white"
+              className="font-heading text-xl font-extrabold tracking-tight text-black"
             >
               Benefits
             </h2>
-            <p className="mt-4 font-body text-base leading-[1.6] text-white/80">{job.benefits}</p>
+            <p className="mt-4 font-body text-base leading-[1.6] text-black/80">{job.benefits}</p>
           </section>
 
           <section
             id="apply"
-            className="scroll-mt-28 border border-white/15 p-5 sm:p-8"
+            className="scroll-mt-28 border border-black/15 p-5 sm:p-8"
             aria-label="Application form"
           >
             <JobApplicationForm key={job.id} job={job} />

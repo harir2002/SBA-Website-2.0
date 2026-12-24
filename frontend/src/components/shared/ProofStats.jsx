@@ -41,7 +41,7 @@ function ProofStat({ stat, inView, reduceMotion, delay }) {
       whileHover={reduceMotion ? undefined : { y: -3 }}
     >
       <p
-        className={`font-heading font-extrabold leading-none whitespace-nowrap text-white transition-colors duration-300 group-hover/stat:text-primary-red group-active/stat:text-primary-red ${
+        className={`font-heading font-extrabold leading-none whitespace-nowrap text-black transition-colors duration-300 group-hover/stat:text-primary-red group-active/stat:text-primary-red ${
           numeric
             ? 'text-2xl sm:text-3xl lg:text-[2.15rem]'
             : 'text-lg sm:text-xl lg:text-2xl'
@@ -49,7 +49,7 @@ function ProofStat({ stat, inView, reduceMotion, delay }) {
       >
         {display}
       </p>
-      <p className="mt-2 max-w-[12ch] font-body text-[11px] leading-snug text-white/55 sm:text-xs lg:text-sm">
+      <p className="mt-2 max-w-[12ch] font-body text-[11px] leading-snug text-black/70 sm:text-xs lg:text-sm">
         {stat.label}
       </p>
       <motion.span
@@ -72,7 +72,7 @@ export default function ProofStats({ items, className = '' }) {
   return (
     <ul
       ref={ref}
-      className={`grid grid-cols-3 gap-x-4 gap-y-8 border-t border-white/10 pt-8 sm:gap-x-6 lg:gap-x-10 ${className}`}
+      className={`grid grid-cols-3 gap-x-4 gap-y-8 border-t border-black/15 pt-8 sm:gap-x-6 lg:gap-x-10 ${className}`}
     >
       {items.map((stat, i) => (
         <ProofStat

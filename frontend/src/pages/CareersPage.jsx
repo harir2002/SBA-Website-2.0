@@ -160,26 +160,26 @@ function OpenRolesSection() {
   })
 
   const selectClass =
-    'mt-1.5 w-full rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
+    'mt-1.5 w-full rounded-md border border-black/20 bg-white px-3 py-2.5 font-body text-sm text-black outline-none focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
 
   return (
-    <section id="open-roles" className="scroll-mt-28 bg-black py-12 sm:py-14 lg:py-16" aria-labelledby="open-roles-heading">
+    <section id="open-roles" className="scroll-mt-28 bg-white py-12 sm:py-14 lg:py-16" aria-labelledby="open-roles-heading">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
         <ScrollReveal>
           <h2
             id="open-roles-heading"
-            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="font-heading text-3xl font-extrabold tracking-tight text-black sm:text-4xl"
           >
             Open positions
           </h2>
-          <p className="mt-3 max-w-2xl font-body text-base leading-[1.6] text-white/55">
+          <p className="mt-3 max-w-2xl font-body text-base leading-[1.6] text-black/70">
             Find a role where you can build technology that matters.
           </p>
         </ScrollReveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
           <div>
-            <label htmlFor="filter-department" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="filter-department" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               Department
             </label>
             <select
@@ -195,7 +195,7 @@ function OpenRolesSection() {
             </select>
           </div>
           <div>
-            <label htmlFor="filter-location" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="filter-location" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               Location
             </label>
             <select
@@ -211,7 +211,7 @@ function OpenRolesSection() {
             </select>
           </div>
           <div>
-            <label htmlFor="filter-experience" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="filter-experience" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               Experience
             </label>
             <select
@@ -229,12 +229,12 @@ function OpenRolesSection() {
         </div>
 
         {loading ? (
-          <p className="mt-8 text-white/70" role="status">
+          <p className="mt-8 text-black/70" role="status">
             Loading available vacancies...
           </p>
         ) : error ? (
           <div className="mt-8 rounded-md border border-primary-red/40 p-5">
-            <p className="text-white" role="alert">
+            <p className="text-black" role="alert">
               Unable to load vacancies. {error}
             </p>
             <button
@@ -250,7 +250,7 @@ function OpenRolesSection() {
             </button>
           </div>
         ) : filtered.length === 0 ? (
-          <p className="mt-8 font-body text-base leading-[1.6] text-white/55" role="status">
+          <p className="mt-8 font-body text-base leading-[1.6] text-black/70" role="status">
             No open roles in this category right now - join our talent pool below.
           </p>
         ) : (
@@ -260,18 +260,18 @@ function OpenRolesSection() {
             <Link
               key={job.id}
               to={`/careers/${job.slug}`}
-              /*className="group flex h-full flex-col border border-white/15 bg-black p-6 no-underline transition-all duration-300 hover:border-primary-red hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] active:border-primary-red active:bg-[rgba(231,0,11,0.06)] active:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"*/
-              className="group flex h-full flex-col border border-white/15 bg-black p-6 no-underline transition-all duration-300 hover:border-primary-red hover:bg-[rgba(231,0,11,0.06)] hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] active:border-primary-red active:bg-[rgba(231,0,11,0.06)] active:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+              /*className="group flex h-full flex-col border border-black/15 bg-white p-6 no-underline transition-all duration-300 hover:border-primary-red hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] active:border-primary-red active:bg-[rgba(231,0,11,0.06)] active:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"*/
+              className="group flex h-full flex-col border border-black/15 bg-white p-6 no-underline transition-all duration-300 hover:border-primary-red hover:bg-[rgba(231,0,11,0.06)] hover:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] active:border-primary-red active:bg-[rgba(231,0,11,0.06)] active:shadow-[0_0_0_1px_rgba(231,0,11,0.45),0_12px_32px_-12px_rgba(231,0,11,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             >
             <span className="inline-flex w-fit rounded-sm border border-primary-red/40 px-2 py-0.5 font-heading text-[11px] font-bold tracking-wide text-primary-red uppercase">
               {job.department}
             </span>
 
-            <h3 className="mt-3 font-heading text-lg font-bold tracking-tight text-white">
+            <h3 className="mt-3 font-heading text-lg font-bold tracking-tight text-black">
               {job.title}
             </h3>
 
-            <ul className="mt-3 space-y-1.5 font-body text-sm text-white/55">
+            <ul className="mt-3 space-y-1.5 font-body text-sm text-black/70">
               <li className="flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-primary-red" aria-hidden="true" />
                 <span>{job.location}</span>
@@ -279,16 +279,16 @@ function OpenRolesSection() {
               <li>{job.workMode}</li>
               <li>{job.experience}</li>
               <li>{job.employmentType}</li>
-              <li className="text-white/80">
+              <li className="text-black/80">
                 {formatOpenings(job.openings)}
               </li>
             </ul>
 
-            <p className="mt-4 flex-1 font-body text-sm leading-[1.55] text-white/65">
+            <p className="mt-4 flex-1 font-body text-sm leading-[1.55] text-black/70">
               {job.summary}
             </p>
 
-            <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-primary-red transition-colors group-hover:text-white group-active:text-white">
+            <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold text-primary-red transition-colors group-hover:text-primary-red group-active:text-primary-red">
               View Role
               <Briefcase className="h-4 w-4" aria-hidden="true" />
             </span>
@@ -340,30 +340,30 @@ function TalentPoolSection() {
   }
 
   const fieldClass =
-    'mt-1.5 w-full rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none placeholder:text-white/35 focus:border-primary-red focus:ring-2 focus:ring-primary-red/40'
+    'mt-1.5 w-full rounded-md border border-black/20 bg-white px-3 py-2.5 font-body text-sm text-black outline-none placeholder:text-black/50 focus:border-primary-red focus:ring-2 focus:ring-primary-red/40'
 
   return (
     <section
       id="talent-pool"
-      className="bg-black py-12 sm:py-14 lg:py-16"
+      className="bg-white py-12 sm:py-14 lg:py-16"
       aria-labelledby="talent-pool-heading"
     >
       <div className="mx-auto max-w-xl px-5 text-center sm:px-6">
         <ScrollReveal>
           <h2
             id="talent-pool-heading"
-            className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+            className="font-heading text-3xl font-extrabold tracking-tight text-black sm:text-4xl"
           >
             Don&apos;t see the right role today?
           </h2>
-          <p className="mt-4 font-body text-base leading-[1.6] text-white/55">
+          <p className="mt-4 font-body text-base leading-[1.6] text-black/70">
             Join our talent pool and we&apos;ll reach out when a relevant opening comes up.
           </p>
         </ScrollReveal>
 
         <form onSubmit={onSubmit} noValidate className="mt-10 space-y-5 text-left">
           <div>
-            <label htmlFor="tp-name" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="tp-name" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               Name <span className="text-primary-red">*</span>
             </label>
             <input
@@ -378,7 +378,7 @@ function TalentPoolSection() {
             {errors.name ? <p className="mt-1 text-xs text-primary-red">{errors.name}</p> : null}
           </div>
           <div>
-            <label htmlFor="tp-email" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="tp-email" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               Email <span className="text-primary-red">*</span>
             </label>
             <input
@@ -394,7 +394,7 @@ function TalentPoolSection() {
             {errors.email ? <p className="mt-1 text-xs text-primary-red">{errors.email}</p> : null}
           </div>
           <div>
-            <label htmlFor="tp-linkedin" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="tp-linkedin" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               LinkedIn / Profile URL <span className="text-primary-red">*</span>
             </label>
             <input
@@ -411,7 +411,7 @@ function TalentPoolSection() {
             {errors.linkedin ? <p className="mt-1 text-xs text-primary-red">{errors.linkedin}</p> : null}
           </div>
           <div>
-            <label htmlFor="tp-interest" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
+            <label htmlFor="tp-interest" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
               Area of Interest <span className="text-primary-red">*</span>
             </label>
             <select
@@ -430,8 +430,8 @@ function TalentPoolSection() {
             {errors.interest ? <p className="mt-1 text-xs text-primary-red">{errors.interest}</p> : null}
           </div>
           <div>
-            <label htmlFor="tp-message" className="font-heading text-xs font-bold tracking-wide text-white uppercase">
-              Message <span className="font-body font-normal normal-case text-white/55">(optional)</span>
+            <label htmlFor="tp-message" className="font-heading text-xs font-bold tracking-wide text-black uppercase">
+              Message <span className="font-body font-normal normal-case text-black/70">(optional)</span>
             </label>
             <textarea
               id="tp-message"
@@ -446,7 +446,7 @@ function TalentPoolSection() {
           <div className="flex flex-col items-center pt-2">
             <button
   type="submit"
-  className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
+  className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red sm:w-auto"
 >
   Join Talent Pool
 </button>
@@ -454,7 +454,7 @@ function TalentPoolSection() {
           </div>
 
           {hint ? (
-            <p className="text-center font-body text-sm leading-[1.6] text-white/55" role="status">
+            <p className="text-center font-body text-sm leading-[1.6] text-black/70" role="status">
               {hint}{' '}
               <Link to="/contact" className="text-primary-red underline-offset-2 hover:underline">
                 Go to Contact
@@ -487,7 +487,7 @@ export default function CareersPage() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-white text-black">
       <Header />
       <main>
         <section
@@ -541,14 +541,14 @@ export default function CareersPage() {
 
         <section
           id="why-sba-careers"
-          className="bg-black py-12 sm:py-14 lg:py-16"
+          className="bg-white py-12 sm:py-14 lg:py-16"
           aria-labelledby="why-sba-heading"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
             <ScrollReveal>
               <h2
                 id="why-sba-heading"
-                className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+                className="font-heading text-3xl font-extrabold tracking-tight text-black sm:text-4xl"
               >
                 Why build your career at SBA?
               </h2>
@@ -556,10 +556,10 @@ export default function CareersPage() {
             <ScrollStagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {WHY_CARDS.map((card) => (
                 <article key={card.title} className="border-t-2 border-primary-red pt-5">
-                  <h3 className="font-heading text-lg font-bold tracking-tight text-white">
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-black">
                     {card.title}
                   </h3>
-                  <p className="mt-3 font-body text-sm leading-[1.6] text-white/55">{card.copy}</p>
+                  <p className="mt-3 font-body text-sm leading-[1.6] text-black/70">{card.copy}</p>
                 </article>
               ))}
             </ScrollStagger>
@@ -568,7 +568,7 @@ export default function CareersPage() {
 
         <section
           id="life-at-sba"
-          className="bg-black py-12 sm:py-14 lg:py-16"
+          className="bg-white py-12 sm:py-14 lg:py-16"
           aria-labelledby="life-at-sba-heading"
         >
           <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
@@ -578,18 +578,18 @@ export default function CareersPage() {
             <ScrollReveal>
               <h2
                 id="life-at-sba-heading"
-                className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+                className="font-heading text-3xl font-extrabold tracking-tight text-black sm:text-4xl"
               >
                 Engineering culture, not just a job.
               </h2>
-              <p className="mt-5 font-body text-base leading-[1.6] text-white/80">
+              <p className="mt-5 font-body text-base leading-[1.6] text-black/80">
                 At SBA, engineers work close to real infrastructure, real client environments, and real outcomes. We value depth over buzzwords, ownership over hierarchy, and calm execution over noise.
               </p>
               <ul className="mt-8 flex flex-wrap gap-3" aria-label="Culture values">
                 {['Ownership', 'Curiosity', 'Reliability'].map((chip) => (
                   <li
                     key={chip}
-                    className="rounded-sm border border-primary-red/40 bg-black px-3 py-1.5 font-heading text-xs font-bold tracking-wide text-white uppercase"
+                    className="rounded-sm border border-primary-red/40 bg-white px-3 py-1.5 font-heading text-xs font-bold tracking-wide text-black uppercase"
                   >
                     {chip}
                   </li>
@@ -601,14 +601,14 @@ export default function CareersPage() {
 
         <section
           id="growth-learning"
-          className="bg-black py-12 sm:py-14 lg:py-16"
+          className="bg-white py-12 sm:py-14 lg:py-16"
           aria-labelledby="growth-heading"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
             <ScrollReveal>
               <h2
                 id="growth-heading"
-                className="max-w-[22ch] font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+                className="max-w-[22ch] font-heading text-3xl font-extrabold tracking-tight text-black sm:text-4xl"
               >
                 Grow from engineer to enterprise architect.
               </h2>
@@ -617,10 +617,10 @@ export default function CareersPage() {
               {GROWTH.map(({ icon: Icon, title, copy }) => (
                 <div key={title}>
                   <Icon className="h-7 w-7 text-primary-red" aria-hidden="true" />
-                  <h3 className="mt-4 font-heading text-lg font-bold tracking-tight text-white">
+                  <h3 className="mt-4 font-heading text-lg font-bold tracking-tight text-black">
                     {title}
                   </h3>
-                  <p className="mt-3 font-body text-sm leading-[1.6] text-white/55">{copy}</p>
+                  <p className="mt-3 font-body text-sm leading-[1.6] text-black/70">{copy}</p>
                 </div>
               ))}
             </ScrollStagger>
@@ -633,14 +633,14 @@ export default function CareersPage() {
 
         <section
           id="hiring-process"
-          className="bg-black py-12 sm:py-14 lg:py-16"
+          className="bg-white py-12 sm:py-14 lg:py-16"
           aria-labelledby="hiring-heading"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-10">
             <ScrollReveal>
               <h2
                 id="hiring-heading"
-                className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+                className="font-heading text-3xl font-extrabold tracking-tight text-black sm:text-4xl"
               >
                 A clear hiring process.
               </h2>
@@ -653,13 +653,13 @@ export default function CareersPage() {
               />
               {HIRING_STEPS.map((step) => (
                 <li key={step.n} className="relative pl-10 lg:pl-0 lg:pt-10">
-                  <span className="absolute top-0 left-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary-red bg-black font-heading text-xs font-bold text-primary-red lg:left-0">
+                  <span className="absolute top-0 left-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-primary-red bg-white font-heading text-xs font-bold text-primary-red lg:left-0">
                     {step.n}
                   </span>
-                  <h3 className="font-heading text-lg font-bold tracking-tight text-white">
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-black">
                     {step.title}
                   </h3>
-                  <p className="mt-2 font-body text-sm leading-[1.6] text-white/55">{step.copy}</p>
+                  <p className="mt-2 font-body text-sm leading-[1.6] text-black/70">{step.copy}</p>
                 </li>
               ))}
             </ol>

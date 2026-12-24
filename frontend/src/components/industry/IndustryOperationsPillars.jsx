@@ -32,13 +32,13 @@ export default function IndustryOperationsPillars({ headline, pillars }) {
   return (
     <section
       id="solution-areas"
-      className="industry-solution-areas ops-pillars-section relative bg-black"
+      className="industry-solution-areas ops-pillars-section relative bg-white"
       aria-labelledby={headingId}
     >
       <div className="container mx-auto max-w-[1280px] px-5 py-14 text-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <motion.h2
           id={headingId}
-          className="mx-auto max-w-4xl font-heading text-3xl font-extrabold leading-tight text-balance text-white sm:text-4xl"
+          className="mx-auto max-w-4xl font-heading text-3xl font-extrabold leading-tight text-balance text-black sm:text-4xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -100,19 +100,27 @@ export default function IndustryOperationsPillars({ headline, pillars }) {
           display: flex;
           flex-direction: column;
           height: 100%;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(0, 0, 0, 0.12);
           border-radius: 16px;
           background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.015) 100%);
+            linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
           padding: 28px 24px 30px;
           transition: border-color 220ms ease, transform 220ms ease;
         }
 
-        .ops-pillar-card:hover {
-          border-color: rgba(231, 0, 11, 0.45);
-          transform: translateY(-2px);
+        @media (hover: hover) {
+          .ops-pillar-card:hover {
+            border-color: #E7000B;
+            background: #fff5f5;
+            box-shadow: 0 0 28px rgba(231, 0, 11, 0.12);
+            transform: translateY(-2px);
+          }
         }
-
+        .ops-pillar-card:active {
+          border-color: #E7000B;
+          background: #fff5f5;
+          box-shadow: 0 0 28px rgba(231, 0, 11, 0.12);
+        }
         .ops-pillar-card__icon {
           display: inline-flex;
           align-items: center;
@@ -171,9 +179,9 @@ export default function IndustryOperationsPillars({ headline, pillars }) {
           font-size: 0.98rem;
           font-weight: 700;
           line-height: 1.35;
-          color: #ffffff;
+          color: #000000;
           text-decoration: underline;
-          text-decoration-color: rgba(255, 255, 255, 0.35);
+          text-decoration-color: rgba(0, 0, 0, 0.35);
           text-underline-offset: 3px;
         }
 
@@ -182,7 +190,7 @@ export default function IndustryOperationsPillars({ headline, pillars }) {
           font-family: var(--font-body);
           font-size: 0.9rem;
           line-height: 1.55;
-          color: rgba(255, 255, 255, 0.62);
+          color: rgba(0, 0, 0, 0.70);
         }
 
         @media (max-width: 1024px) {

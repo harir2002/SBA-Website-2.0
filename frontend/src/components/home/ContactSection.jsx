@@ -136,7 +136,7 @@ export default function ContactSection({ variant = 'page' }) {
     <section
       id="contact"
       className={`relative scroll-mt-[var(--header-height,88px)] overflow-hidden ${
-        isFooter ? 'bg-transparent' : 'bg-black'
+        isFooter ? 'bg-transparent' : 'bg-white'
       }`}
       aria-labelledby="contact-heading"
     >

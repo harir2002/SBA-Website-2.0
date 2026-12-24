@@ -3,7 +3,7 @@
  * Brand colours: red #E7000B · white #FFFFFF · black #000000
  */
 
-import heroImage from '../../assets/images/solutions/protect-and-recover-hero.webp'
+import heroImage from '../../assets/images/solutions/protect-and-recover-hero-white.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const PROTECT_ACCENT = SOLUTION_ACCENT // #E7000B

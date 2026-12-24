@@ -15,13 +15,13 @@ export default function IndustrySolutionAreas({
   return (
     <section
       id="solution-areas"
-      className="relative bg-black"
+      className="relative bg-white"
       aria-labelledby="industry-solutions-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <motion.h2
           id="industry-solutions-heading"
-          className={`max-w-3xl font-heading text-3xl font-extrabold leading-tight text-[#F5F5F2] sm:text-4xl ${
+          className={`max-w-3xl font-heading text-3xl font-extrabold leading-tight text-black sm:text-4xl ${
             solutions.headline ? '' : 'sr-only'
           }`}
           initial={reduceMotion || !solutions.headline ? false : { opacity: 0, y: 16 }}
@@ -45,13 +45,13 @@ export default function IndustrySolutionAreas({
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
               >
-                <button
+                <motion.button
                   type="button"
                   whileTap={
                     reduceMotion
                       ? undefined
                       : {
-                        backgroundColor: '#241014',
+                        backgroundColor: '#fff5f5',
                         borderColor: `${accent}B3`,
                         boxShadow: '0 12px 36px rgba(231,0,11,0.12)',
                         scale: 0.99,
@@ -61,7 +61,7 @@ export default function IndustrySolutionAreas({
                   onClick={() => setOpen(isOpen ? null : i)}
                   onFocus={() => setOpen(i)}
                   aria-expanded={isOpen || mobileDetailsAlways}
-                  className="group w-full rounded-xl border border-white/[0.08] bg-white/[0.025] px-5 py-5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-primary-red/70 hover:bg-[#241014] hover:shadow-[0_12px_36px_rgba(231,0,11,0.12)] active:border-primary-red/70 active:bg-[#241014] active:shadow-[0_12px_36px_rgba(231,0,11,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-7 sm:py-6"
+                  className="group w-full rounded-xl border border-black/10 bg-white px-5 py-5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-primary-red/70 hover:bg-[#fff5f5] hover:shadow-[0_12px_36px_rgba(231,0,11,0.12)] active:border-primary-red/70 active:bg-[#fff5f5] active:shadow-[0_12px_36px_rgba(231,0,11,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-7 sm:py-6"
 
                   style={{
                     outlineColor: accent,
@@ -77,16 +77,16 @@ export default function IndustrySolutionAreas({
                     className="block h-[2px] w-10 origin-left transition-transform duration-500 group-hover:scale-x-150 group-focus-visible:scale-x-150"
                     style={{ backgroundColor: accent }}
                   />
-                  <h3 className="mt-4 font-heading text-xl font-bold text-[#F5F5F2] sm:text-2xl">
+                  <h3 className="mt-4 font-heading text-xl font-bold text-black sm:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="mt-2 max-w-3xl font-body text-sm leading-relaxed text-[#8E8E8E] sm:text-base">
+                  <p className="mt-2 max-w-3xl font-body text-sm leading-relaxed text-black/70 sm:text-base">
                     {item.summary}
                   </p>
 
                   {/* Mobile: always show details when requested (BFSI) */}
                   {mobileDetailsAlways && (
-                    <p className="mt-4 border-t border-white/10 pt-4 font-body text-sm leading-relaxed text-white/70 md:hidden">
+                    <p className="mt-4 border-t border-black/10 pt-4 font-body text-sm leading-relaxed text-black/70 md:hidden">
                       {item.details}
                     </p>
                   )}
@@ -97,12 +97,12 @@ export default function IndustrySolutionAreas({
                     } ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
                   >
                     <div className="overflow-hidden">
-                      <p className="mt-4 border-t border-white/10 pt-4 font-body text-sm leading-relaxed text-white/70">
+                      <p className="mt-4 border-t border-black/10 pt-4 font-body text-sm leading-relaxed text-black/70">
                         {item.details}
                       </p>
                     </div>
                   </div>
-                </button>
+                </motion.button>
               </motion.li>
             )
           })}

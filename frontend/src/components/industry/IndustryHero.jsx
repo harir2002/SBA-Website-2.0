@@ -9,8 +9,8 @@ const EASE = [0.16, 1, 0.3, 1]
 function CtaLink({ cta, primary, accent, withArrow = false }) {
   if (!cta) return null
   const className = primary
-    ? 'inline-flex items-center justify-center gap-2 rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter,box-shadow] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 [@media(hover:hover)]:hover:shadow-[0_0_25px_rgba(231,0,11,0.35)] active:scale-[0.98] active:brightness-125 active:shadow-[0_0_25px_rgba(231,0,11,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-    : 'inline-flex items-center justify-center rounded-md border border-white/30 px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+    ? 'inline-flex items-center justify-center gap-2 rounded-md px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-[transform,filter,box-shadow] duration-200 [@media(hover:hover)]:hover:scale-[1.02] [@media(hover:hover)]:hover:brightness-110 [@media(hover:hover)]:hover:shadow-[0_0_25px_rgba(231,0,11,0.35)] active:scale-[0.98] active:brightness-125 active:shadow-[0_0_25px_rgba(231,0,11,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 	focus-visible:outline-primary-red'
+    : 'inline-flex items-center justify-center rounded-md border border-black/30 px-6 py-3 font-heading text-sm font-bold tracking-wide text-black uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 	focus-visible:outline-primary-red'
 
   const secondaryClass = !primary ? `${className} hover:opacity-90` : className
   const label = (
@@ -103,7 +103,7 @@ function HeroCopyCompact({ hero, accent, reduceMotion }) {
 
       <motion.h1
         id="industry-hero-heading"
-        className="industry-hero__title font-heading text-[1.625rem] font-extrabold leading-[1.18] tracking-[-0.02em] text-white sm:text-[1.75rem] md:text-[2.125rem] lg:text-[2.5rem]"
+        className="industry-hero__title font-heading text-[1.625rem] font-extrabold leading-[1.18] tracking-[-0.02em] text-black sm:text-[1.75rem] md:text-[2.125rem] lg:text-[2.5rem]"
         initial={false}
       >
         {hero.headline}
@@ -138,7 +138,7 @@ function HeroCopy({ hero, accent, reduceMotion }) {
 
       <motion.h1
         id="industry-hero-heading"
-        className="industry-hero__title font-heading text-[2.1rem] font-black leading-[1.12] text-white sm:text-5xl lg:text-[3.2rem]"
+        className="industry-hero__title font-heading text-[2.1rem] font-black leading-[1.12] text-black sm:text-5xl lg:text-[3.2rem]"
         initial={false}
       >
         {hero.headline}
@@ -156,7 +156,7 @@ function HeroCopy({ hero, accent, reduceMotion }) {
         </motion.p>
       )}
 
-      <div className="industry-hero__body text-white">
+      <div className="industry-hero__body text-black">
         {paragraphs.map((p) => (
           <motion.p
             key={p.slice(0, 32)}
@@ -266,7 +266,7 @@ export default function IndustryHero({ hero, id = 'overview', accent = '#E7000B'
   return (
     <section
       id={id}
-      className="page-hero relative flex min-h-[min(100svh,900px)] items-center overflow-hidden bg-black"
+      className="page-hero relative flex min-h-[min(100svh,900px)] items-center overflow-hidden bg-white"
       aria-labelledby="industry-hero-heading"
       style={{ scrollMarginTop: '100px' }}
     >
@@ -274,7 +274,7 @@ export default function IndustryHero({ hero, id = 'overview', accent = '#E7000B'
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
         style={{
-          background: `radial-gradient(ellipse 55% 50% at 12% 28%, ${accent}1F 0%, transparent 55%), radial-gradient(ellipse 40% 45% at 88% 70%, rgba(255,255,255,0.03) 0%, transparent 50%)`,
+          background: `radial-gradient(ellipse 55% 50% at 12% 28%, ${accent}1F 0%, transparent 55%), radial-gradient(ellipse 40% 45% at 88% 70%, rgba(0,0,0,0.03) 0%, transparent 50%)`,
         }}
       />
 

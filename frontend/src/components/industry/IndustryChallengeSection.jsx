@@ -13,7 +13,7 @@ export default function IndustryChallengeSection({
   return (
     <section
       id="industry-challenges"
-      className="relative bg-black"
+      className="relative bg-white"
       aria-labelledby="industry-challenges-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-14 text-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
@@ -30,7 +30,7 @@ export default function IndustryChallengeSection({
 
         <motion.h2
           id="industry-challenges-heading"
-          className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight text-balance text-[#F5F5F2] sm:text-4xl"
+          className="mx-auto mt-3 max-w-3xl font-heading text-3xl font-extrabold leading-tight text-balance text-black sm:text-4xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -55,17 +55,17 @@ export default function IndustryChallengeSection({
               key={item.title}
               className="
                 group relative h-full overflow-hidden rounded-xl
-                border border-white/[0.08]
-                border-l-2 border-l-white/20
-                bg-[#080808]
+                border border-black/10
+                border-l-2 border-l-black/20
+                bg-white
                 p-5 sm:p-6
                 transition-all duration-200
                 hover:-translate-y-0.5
                 hover:border-primary-red/70
-                hover:bg-[#180f13]
+                hover:bg-[#fff5f5]
                 hover:shadow-[0_0_28px_rgba(231,0,11,0.10)]
                 active:border-primary-red/70
-                active:bg-[#180f13]
+                active:bg-[#fff5f5]
                 active:shadow-[0_0_28px_rgba(231,0,11,0.10)]
                 focus-within:border-primary-red/70
               "
@@ -99,11 +99,11 @@ export default function IndustryChallengeSection({
                 </span>
 
                 <div className="min-w-0">
-                  <h3 className="font-heading text-lg font-bold leading-snug text-[#F5F5F2]">
+                  <h3 className="font-heading text-lg font-bold leading-snug 	text-black">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 font-body text-sm leading-relaxed text-[#8E8E8E]">
+                  <p className="mt-2 font-body text-sm leading-relaxed text-black/70">
                     {item.body}
                   </p>
                 </div>

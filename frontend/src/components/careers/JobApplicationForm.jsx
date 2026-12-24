@@ -20,9 +20,9 @@ const EXPERIENCE_OPTIONS = [
 ]
 
 const fieldClass =
-  'mt-1.5 w-full max-lg:min-h-[44px] rounded-md border border-white/20 bg-black px-3 py-2.5 font-body text-sm text-white outline-none placeholder:text-white/35 focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
+  'mt-1.5 w-full max-lg:min-h-[44px] rounded-md border border-black/20 bg-white px-3 py-2.5 font-body text-sm text-black outline-none placeholder:text-black/55 focus:border-primary-red focus:ring-2 focus:ring-primary-red/30'
 
-const labelClass = 'font-heading text-xs font-bold tracking-wide text-white uppercase'
+const labelClass = 'font-heading text-xs font-bold tracking-wide text-black uppercase'
 
 export default function JobApplicationForm({ job }) {
   const formId = useId()
@@ -178,14 +178,14 @@ export default function JobApplicationForm({ job }) {
         tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="rounded-md border border-white/15 bg-black p-6 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red sm:p-8"
+        className="rounded-md border border-black/15 bg-white p-6 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red sm:p-8"
       >
-        <p className="font-body text-base leading-[1.6] text-white">{SUCCESS_MESSAGE}</p>
-        <p className="mt-4 font-body text-sm text-white/70">
+        <p className="font-body text-base leading-[1.6] text-black">{SUCCESS_MESSAGE}</p>
+        <p className="mt-4 font-body text-sm text-black/70">
           Applying for:{' '}
-          <span className="font-semibold text-white">{job.title}</span>
+          <span className="font-semibold text-black">{job.title}</span>
         </p>
-        <p className="mt-4 font-body text-sm text-white/55">
+        <p className="mt-4 font-body text-sm text-black/70">
           Email{' '}
           <a
             href={mailtoHref}
@@ -202,12 +202,12 @@ export default function JobApplicationForm({ job }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5" aria-labelledby={`${formId}-heading`}>
       <div>
-        <h2 id={`${formId}-heading`} className="font-heading text-2xl font-extrabold tracking-tight text-white">
+        <h2 id={`${formId}-heading`} className="font-heading text-2xl font-extrabold tracking-tight text-black">
           Apply for this Role
         </h2>
-        <p className="mt-2 font-body text-sm text-white/70">
+        <p className="mt-2 font-body text-sm text-black/70">
           Applying for:{' '}
-          <span className="font-semibold text-white">{job.title}</span>
+          <span className="font-semibold text-black">{job.title}</span>
         </p>
         <input type="hidden" name="jobTitle" value={job.title} readOnly />
       </div>
@@ -355,9 +355,9 @@ export default function JobApplicationForm({ job }) {
         ) : null}
       </div>
 
-      <div className="rounded-md border border-white/20 bg-black p-4">
+      <div className="rounded-md border border-black/20 bg-white p-4">
         <p className={labelClass}>Resume Submission</p>
-        <p className="mt-2 font-body text-sm leading-relaxed text-white/70">
+        <p className="mt-2 font-body text-sm leading-relaxed text-black/70">
           After submitting this form, please email your resume to{' '}
           <a
             href={mailtoHref}
@@ -373,7 +373,7 @@ export default function JobApplicationForm({ job }) {
       <div>
         <label htmlFor={ids.cover} className={labelClass}>
           Cover Note{' '}
-          <span className="font-body font-normal normal-case text-white/45">(optional)</span>
+          <span className="font-body font-normal normal-case text-black/60">(optional)</span>
         </label>
         <textarea
           id={ids.cover}
@@ -391,13 +391,13 @@ export default function JobApplicationForm({ job }) {
             {errors.coverNote}
           </p>
         ) : null}
-        <p className="mt-1 text-right font-body text-xs text-white/40">
+        <p className="mt-1 text-right font-body text-xs text-black/60">
           {form.coverNote.length}/1000
         </p>
       </div>
 
       <div>
-        <label className="flex items-start gap-3 font-body text-sm leading-[1.55] text-white/80">
+        <label className="flex items-start gap-3 font-body text-sm leading-[1.55] text-black/80">
           <input
             ref={consentRef}
             id={ids.consent}
@@ -435,11 +435,11 @@ export default function JobApplicationForm({ job }) {
           type="submit"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:brightness-110 active:scale-[0.98] active:brightness-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 	focus-visible:outline-primary-red"
         >
           {isSubmitting ? 'Submitting...' : 'Submit Application'}
         </button>
-        <p className="font-body text-sm text-white/55">
+        <p className="font-body text-sm text-black/70">
           Email your resume to{' '}
           <a
             href={mailtoHref}

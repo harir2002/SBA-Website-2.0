@@ -53,11 +53,11 @@ export default function IndustryPage() {
 
   if (!industry) {
     return (
-      <div className="min-h-screen bg-black text-white">
+      <div className="min-h-screen bg-white text-black">
         <Header />
         <main className="mx-auto max-w-[960px] px-5 py-28 text-center sm:px-6 lg:px-10">
           <h1 className="font-heading text-3xl font-extrabold">Industry not found</h1>
-          <p className="mt-3 font-body text-white/60">
+          <p className="mt-3 font-body text-black/60">
             That industry page does not exist yet.
           </p>
           <Link
@@ -73,7 +73,7 @@ export default function IndustryPage() {
   }
 
   return (
-    <div className="industry-detail-page relative min-h-screen bg-black text-white">
+    <div className="industry-detail-page relative min-h-screen bg-white text-black">
       <Header />
 
       <main>

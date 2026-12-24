@@ -113,11 +113,11 @@ export default function InsightDetailPage() {
       : item.closingCta
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
+    <div className="relative min-h-screen bg-white text-black">
       <Header />
       <main>
         <article>
-          <header className="page-hero bg-black pb-12 text-white sm:pb-14">
+          <header className="page-hero bg-white pb-12 text-black sm:pb-14">
             <div className="mx-auto max-w-[720px] px-5 sm:px-6">
               <p className="font-heading text-xs font-bold tracking-[0.22em] text-primary-red uppercase">
                 {typeLabel(item.type)}
@@ -125,10 +125,10 @@ export default function InsightDetailPage() {
               <h1 className="mt-4 font-heading text-[1.85rem] font-extrabold leading-[1.15] tracking-tight sm:text-4xl">
                 {item.title}
               </h1>
-              <p className="mt-4 font-body text-base leading-[1.6] text-white/55 sm:text-lg">
+              <p className="mt-4 font-body text-base leading-[1.6] text-black/70 sm:text-lg">
                 {item.dek}
               </p>
-              <p className="mt-5 font-body text-sm text-white/55">{metadata}</p>
+              <p className="mt-5 font-body text-sm text-black/70">{metadata}</p>
             </div>
             <div className="mx-auto mt-10 max-w-[720px] overflow-hidden px-5 sm:px-6">
               <img
@@ -155,21 +155,21 @@ export default function InsightDetailPage() {
                     {showHeading ? (
                       <h2
                         id={headingId}
-                        className="font-heading text-xl font-extrabold tracking-tight text-white sm:text-2xl"
+                        className="font-heading text-xl font-extrabold tracking-tight text-black sm:text-2xl"
                       >
                         {section.heading}
                       </h2>
                     ) : null}
                     {section.body ? (
                       <p
-                        className={`font-body text-base leading-[1.6] text-white/80 ${showHeading ? 'mt-4' : ''}`}
+                        className={`font-body text-base leading-[1.6] text-black/80 ${showHeading ? 'mt-4' : ''}`}
                       >
                         {section.body}
                       </p>
                     ) : null}
                     {section.bullets?.length ? (
                       <ul
-                        className={`list-disc space-y-2.5 pl-5 font-body text-base leading-[1.6] text-white/80 ${showHeading || section.body ? 'mt-4' : ''}`}
+                        className={`list-disc space-y-2.5 pl-5 font-body text-base leading-[1.6] text-black/80 ${showHeading || section.body ? 'mt-4' : ''}`}
                       >
                         {section.bullets.map((b) => (
                           <li key={b}>{b}</li>
@@ -182,18 +182,18 @@ export default function InsightDetailPage() {
             </div>
 
             {/* Closing CTA */}
-            <aside className="mt-16 bg-black px-6 py-10 text-center sm:px-10">
+            <aside className="mt-16 border border-black/10 bg-[#f7f7f7] px-6 py-10 text-center sm:px-10">
               {ctaCopy ? (
-                <p className="font-body text-base leading-[1.6] text-white">{ctaCopy}</p>
+                <p className="font-body text-base leading-[1.6] text-black/80">{ctaCopy}</p>
               ) : (
-                <h2 className="font-heading text-2xl font-extrabold tracking-tight text-white">
+                <h2 className="font-heading text-2xl font-extrabold tracking-tight text-black">
                   {ctaLabel}
                 </h2>
               )}
               <button
                 type="button"
                 onClick={goContact}
-                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase shadow-[0_0_0_rgba(231,0,11,0)] transition-all duration-200 hover:bg-[#ff1a24] hover:shadow-[0_0_24px_rgba(231,0,11,0.3)] active:scale-[0.98] active:bg-[#b90009] active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-primary-red px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase shadow-[0_0_0_rgba(231,0,11,0)] transition-all duration-200 hover:bg-[#ff1a24] hover:shadow-[0_0_24px_rgba(231,0,11,0.3)] active:scale-[0.98] active:bg-[#b90009] active:shadow-[0_0_18px_rgba(231,0,11,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 {item.type === 'case-study' ? 'Talk to an expert' : 'Get in touch'}
               </button>
@@ -203,7 +203,7 @@ export default function InsightDetailPage() {
               <section className="mt-16" aria-labelledby="related-heading">
                 <h2
                   id="related-heading"
-                  className="font-heading text-xl font-extrabold tracking-tight text-white"
+                  className="font-heading text-xl font-extrabold tracking-tight text-black"
                 >
                   Related content
                 </h2>

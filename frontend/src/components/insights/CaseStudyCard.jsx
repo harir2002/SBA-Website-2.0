@@ -5,7 +5,7 @@ function TagGroup({ label, tags }) {
 
   return (
     <div className="min-w-0">
-      <p className="font-heading text-[10px] font-bold tracking-[0.16em] text-white/40 uppercase">
+      <p className="font-heading text-[10px] font-bold tracking-[0.16em] text-black/60 uppercase">
         {label}
       </p>
 
@@ -13,7 +13,7 @@ function TagGroup({ label, tags }) {
         {tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-sm border border-white/15 bg-white/[0.04] px-2.5 py-1 font-body text-[11px] leading-4 text-white/70"
+            className="rounded-sm border border-black/15 bg-[#f5f5f5] px-2.5 py-1 font-body text-[11px] leading-4 text-black/70"
           >
             {tag}
           </span>
@@ -30,11 +30,11 @@ export default function CaseStudyCard({ item }) {
     <Link
       to={href}
       aria-label={`Read case study: ${item.title}`}
-      className="group block rounded-sm border border-white/15 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-red active:border-primary-red active:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)]"
+      className="group block rounded-sm border border-black/15 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-red active:border-primary-red active:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)]"
     >
-      <article className="grid overflow-hidden rounded-sm border border-white/15 bg-[#0B0B0C] transition-all duration-200 group-hover:border-primary-red group-hover:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)] group-active:border-primary-red group-active:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)] active:border-primary-red active:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
+      <article className="grid overflow-hidden rounded-sm border border-black/15 bg-white transition-all duration-200 group-hover:border-primary-red group-hover:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)] group-active:border-primary-red group-active:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)] active:border-primary-red active:shadow-[0_0_0_1px_rgba(231,0,11,0.6),0_0_35px_rgba(231,0,11,0.35)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)]">
         {/* Case study image */}
-        <div className="relative block aspect-[16/10] overflow-hidden bg-black lg:aspect-auto lg:min-h-[240px]">
+        <div className="relative block aspect-[16/10] overflow-hidden bg-[#f5f5f5] lg:aspect-auto lg:min-h-[240px]">
           <img
             className="insight-card__image h-full transition-transform duration-500 group-hover:scale-[1.03]"
             src={item.thumbnailImage}
@@ -44,10 +44,10 @@ export default function CaseStudyCard({ item }) {
         </div>
 
         {/* Case study content */}
-        <div className="flex flex-col justify-center bg-transparent p-6 transition-colors duration-200 group-active:bg-[#241014] sm:p-8 lg:p-10">
+        <div className="flex flex-col justify-center bg-transparent p-6 transition-colors duration-200 group-hover:bg-[#fff5f5] group-active:bg-[#fff5f5] sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-center gap-2">
             {item.industry ? (
-              <span className="border border-white/20 px-2 py-0.5 font-heading text-[10px] font-bold tracking-[0.16em] text-white/80 uppercase">
+              <span className="border border-black/20 px-2 py-0.5 font-heading text-[10px] font-bold tracking-[0.16em] text-black/80 uppercase">
                 {item.industry}
               </span>
             ) : null}
@@ -58,21 +58,21 @@ export default function CaseStudyCard({ item }) {
           </div>
 
           {item.client ? (
-            <p className="mt-3 font-heading text-xs font-bold tracking-wide text-white/45 uppercase">
+            <p className="mt-3 font-heading text-xs font-bold tracking-wide text-black/60 uppercase">
               {item.client}
             </p>
           ) : null}
 
-          <h3 className="mt-2 font-heading text-xl font-extrabold tracking-tight text-white transition-colors group-hover:text-primary-red sm:text-2xl">
+          <h3 className="mt-2 font-heading text-xl font-extrabold tracking-tight text-black transition-colors group-hover:text-primary-red sm:text-2xl">
             {item.title}
           </h3>
 
-          <p className="mt-3 font-body text-sm leading-[1.6] text-white/55 sm:text-base">
+          <p className="mt-3 font-body text-sm leading-[1.6] text-black/70 sm:text-base">
             {item.dek}
           </p>
 
           {item.capability ? (
-            <p className="mt-4 font-body text-xs text-white/45">
+            <p className="mt-4 font-body text-xs text-black/60">
               {item.capability}
             </p>
           ) : null}

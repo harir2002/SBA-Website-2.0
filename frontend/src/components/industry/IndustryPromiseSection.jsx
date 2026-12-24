@@ -38,14 +38,14 @@ function PromiseLayersRail({ layers = [], accent = '#E7000B', reduceMotion }) {
             <motion.li key={layer} className="relative list-none">
               <button
                 type="button"
-                className="group relative flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition-[border-color,background-color,box-shadow,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group relative flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition-[border-color,background-color,box-shadow,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
                 style={{
-                  borderColor: isActive ? `${accent}99` : 'rgba(255,255,255,0.12)',
+                  borderColor: isActive ? `${accent}99` : 'rgba(0,0,0,0.12)',
                   background: isActive
-                    ? `linear-gradient(105deg, ${accent}22 0%, rgba(255,255,255,0.06) 42%, rgba(255,255,255,0.03) 100%)`
-                    : 'rgba(255,255,255,0.035)',
+                    ? `linear-gradient(105deg, ${accent}22 0%, 	rgba(255,245,245,0.95) 42%, rgba(255,255,255,1) 100%)`
+                    : '#ffffff',
                   boxShadow: isActive
-                    ? `0 0 0 1px ${accent}33, 0 12px 36px rgba(0,0,0,0.35), 0 0 28px ${accent}22`
+                    ? `0 0 0 1px ${accent}33, 0 12px 36px rgba(0,0,0,0.08), 0 0 28px ${accent}22`
                     : 'none',
                   transform: isActive ? 'translateX(6px)' : 'translateX(0)',
                 }}
@@ -56,7 +56,7 @@ function PromiseLayersRail({ layers = [], accent = '#E7000B', reduceMotion }) {
                 <span
                   className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-heading text-xs font-extrabold text-white transition-transform duration-300"
                   style={{
-                    backgroundColor: isActive ? accent : 'rgba(255,255,255,0.12)',
+                    backgroundColor: isActive ? accent : '#525252',
                     transform: isActive ? 'scale(1.08)' : 'scale(1)',
                     boxShadow: isActive ? `0 0 0 4px ${accent}33` : 'none',
                   }}
@@ -68,7 +68,7 @@ function PromiseLayersRail({ layers = [], accent = '#E7000B', reduceMotion }) {
                 <span className="min-w-0 flex-1">
                   <span
                     className="block font-heading text-sm font-bold leading-snug sm:text-base"
-                    style={{ color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.72)' }}
+                    style={{ color: isActive ? '#000000' : 'rgba(0,0,0,0.75)' }}
                   >
                     {layer}
                   </span>
@@ -103,7 +103,7 @@ export default function IndustryPromiseSection({ promise, accent = '#E7000B' }) 
   return (
     <section
       id="sba-promise"
-      className="relative overflow-hidden bg-black"
+      className="relative overflow-hidden bg-white"
       aria-labelledby="industry-promise-heading"
       style={{ scrollMarginTop: '100px' }}
     >
@@ -112,7 +112,7 @@ export default function IndustryPromiseSection({ promise, accent = '#E7000B' }) 
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 70% 55% at 18% 40%, rgba(255,255,255,0.04) 0%, transparent 55%), radial-gradient(ellipse 50% 45% at 82% 55%, rgba(231,0,11,0.12) 0%, transparent 60%)',
+            'radial-gradient(ellipse 70% 55% at 18% 40%, rgba(255,255,255,0.04) 0%, transparent 55%), radial-gradient(ellipse 50% 45% at 82% 55%, rgba(231,0,11,0.05) 0%, transparent 60%)',
         }}
       />
 
@@ -120,7 +120,7 @@ export default function IndustryPromiseSection({ promise, accent = '#E7000B' }) 
         <div className="mx-auto max-w-xl lg:mx-0 lg:max-w-none">
           <motion.h2
             id="industry-promise-heading"
-            className="font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-white sm:text-4xl"
+            className="font-heading text-3xl font-extrabold leading-tight tracking-[-0.01em] text-balance text-black sm:text-4xl"
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -146,7 +146,7 @@ export default function IndustryPromiseSection({ promise, accent = '#E7000B' }) 
             {paragraphs.map((p) => (
               <motion.p
                 key={p.slice(0, 28)}
-                className="font-body text-sm font-medium leading-relaxed text-white/80 sm:text-base"
+                className="font-body text-sm font-medium leading-relaxed text-black/70 sm:text-base"
                 initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true }}

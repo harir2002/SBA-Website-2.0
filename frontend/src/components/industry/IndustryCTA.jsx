@@ -40,7 +40,7 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
   return (
     <section
       id="talk-to-an-expert"
-      className="relative overflow-hidden bg-black"
+      className="relative overflow-hidden bg-white"
       aria-labelledby="industry-cta-heading"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -48,7 +48,7 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 55% 45% at 50% 35%, rgba(231,0,11,0.1) 0%, transparent 58%), radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 50%)',
+              'radial-gradient(ellipse 55% 45% at 50% 35%, rgba(231,0,11,0.05) 0%, transparent 58%), radial-gradient(ellipse 70% 50% at 50% 100%, rgba(0,0,0,0.02) 0%, transparent 50%)',
           }}
         />
         <IndustryCtaCentreMotion idPrefix="detail-cta-centre" />
@@ -56,10 +56,10 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 58% 52% at 50% 45%, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.42) 48%, transparent 75%)',
+              'radial-gradient(ellipse 58% 52% at 50% 45%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.42) 48%, transparent 75%)',
           }}
         />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/15 to-transparent" />
       </div>
 
       <div
@@ -81,7 +81,7 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
 
         <motion.h2
           id="industry-cta-heading"
-          className="mt-5 font-heading text-[2rem] font-extrabold leading-[1.15] tracking-[-0.01em] text-white sm:text-5xl"
+          className="mt-5 font-heading text-[2rem] font-extrabold leading-[1.15] tracking-[-0.01em] text-black sm:text-5xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -100,7 +100,7 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
         />
 
         <motion.p
-          className="mx-auto mt-6 max-w-xl font-body text-sm font-medium leading-relaxed text-white/75 sm:text-base"
+          className="mx-auto mt-6 max-w-xl font-body text-sm font-medium leading-relaxed text-black/75 sm:text-base"
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -119,13 +119,13 @@ export default function IndustryCTA({ cta = SHARED_INDUSTRY_CTA, variant = 'defa
           <CtaControl
             href={cta.primaryCta.href}
             label={cta.primaryCta.label}
-            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-all duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[1.02] active:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center justify-center rounded-md bg-primary-red px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-all duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-[1.02] active:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
           />
           {cta.secondaryCta ? (
             <CtaControl
               href={cta.secondaryCta.href}
               label={cta.secondaryCta.label}
-              className="inline-flex items-center justify-center rounded-md border border-white/25 px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-white uppercase transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center rounded-md border border-black/25 px-7 py-3.5 font-heading text-sm font-extrabold tracking-wide text-black uppercase transition-colors hover:border-primary-red hover:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
             />
           ) : null}
         </motion.div>

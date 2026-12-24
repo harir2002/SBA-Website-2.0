@@ -10,13 +10,13 @@ export default function IndustryWhySBA({ whySba }) {
   return (
     <section
       id="why-sba"
-      className="relative bg-black"
+      className="relative bg-white"
       aria-labelledby="industry-why-heading"
     >
       <div className="mx-auto max-w-[960px] px-5 py-14 text-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <motion.h2
           id="industry-why-heading"
-          className="font-heading text-3xl font-extrabold leading-tight text-[#F5F5F2] sm:text-4xl"
+          className="font-heading text-3xl font-extrabold leading-tight text-black sm:text-4xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -38,7 +38,7 @@ export default function IndustryWhySBA({ whySba }) {
           {paragraphs.map((p) => (
             <motion.p
               key={p.slice(0, 28)}
-              className="font-body text-sm leading-relaxed text-[#8E8E8E] sm:text-base"
+              className="font-body text-sm leading-relaxed text-black/70 sm:text-base"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -51,7 +51,7 @@ export default function IndustryWhySBA({ whySba }) {
 
         {whySba.proofStrip && (
           <motion.p
-            className="mt-10 font-heading text-xs font-semibold tracking-[0.12em] text-white/50 uppercase sm:text-sm"
+            className="mt-10 font-heading text-xs font-semibold tracking-[0.12em] text-black/65 uppercase sm:text-sm"
             initial={reduceMotion ? false : { opacity: 0 }}
             whileInView={reduceMotion ? undefined : { opacity: 1 }}
             viewport={{ once: true }}

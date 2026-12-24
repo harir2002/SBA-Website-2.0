@@ -11,13 +11,13 @@ export default function IndustryUseCaseGrid({ useCases }) {
   return (
     <section
       id="use-cases"
-      className="relative bg-black"
+      className="relative bg-white"
       aria-labelledby="industry-usecases-heading"
     >
       <div className="mx-auto max-w-[1280px] px-5 py-14 text-center sm:px-6 sm:py-16 lg:px-10 lg:py-20">
         <motion.h2
           id="industry-usecases-heading"
-          className="mx-auto max-w-3xl font-heading text-3xl font-extrabold leading-tight text-balance text-[#F5F5F2] sm:text-4xl"
+          className="mx-auto max-w-3xl font-heading text-3xl font-extrabold leading-tight text-balance text-black sm:text-4xl"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -32,14 +32,14 @@ export default function IndustryUseCaseGrid({ useCases }) {
     {useCases.items.map((item, i) => (
       <motion.li
         key={item.title}
-        className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 transition-all duration-200 hover:border-primary-red/50 hover:bg-[#241014] hover:shadow-[0_12px_36px_rgba(231,0,11,0.12)] active:border-primary-red/70 active:bg-[#241014] active:shadow-[0_12px_36px_rgba(231,0,11,0.12)]"
+        className="rounded-xl border border-black/10 bg-white p-6 transition-all duration-200 hover:border-primary-red/50 hover:bg-[#fff5f5] hover:shadow-[0_12px_36px_rgba(231,0,11,0.12)] active:border-primary-red/70 active:bg-[#fff5f5] active:shadow-[0_12px_36px_rgba(231,0,11,0.12)]"
         whileHover={reduceMotion ? undefined : { y: -4 }}
         whileTap={
           reduceMotion
             ? undefined
             : {
                 borderColor: 'rgba(231, 0, 11, 0.7)',
-                backgroundColor: '#241014',
+                backgroundColor: '#fff5f5',
                 boxShadow: '0 12px 36px rgba(231, 0, 11, 0.12)',
                 scale: 0.99,
               }
@@ -53,10 +53,10 @@ export default function IndustryUseCaseGrid({ useCases }) {
           className="block h-[2px] w-8 bg-primary-red"
           aria-hidden="true"
         />
-        <h3 className="mt-4 font-heading text-lg font-bold text-[#F5F5F2]">
+        <h3 className="mt-4 font-heading text-lg font-bold text-black">
           {item.title}
         </h3>
-        <p className="mt-2 font-body text-sm leading-relaxed text-[#8E8E8E]">
+        <p className="mt-2 font-body text-sm leading-relaxed text-black/70">
           {item.body}
         </p>
       </motion.li>
@@ -68,7 +68,7 @@ export default function IndustryUseCaseGrid({ useCases }) {
             {useCases.items.map((item, i) => (
               <motion.li
                 key={typeof item === 'string' ? item : item.title}
-                className="flex gap-4 border-b border-white/10 pb-4"
+                className="flex gap-4 border-b border-black/10 pb-4"
                 initial={reduceMotion ? false : { opacity: 0, x: -10 }}
                 whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -78,7 +78,7 @@ export default function IndustryUseCaseGrid({ useCases }) {
                   className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary-red"
                   aria-hidden="true"
                 />
-                <p className="font-body text-sm leading-relaxed text-[#8E8E8E] sm:text-base">
+                <p className="font-body text-sm leading-relaxed text-black/70 sm:text-base">
                   {typeof item === 'string' ? item : item.title}
                 </p>
               </motion.li>

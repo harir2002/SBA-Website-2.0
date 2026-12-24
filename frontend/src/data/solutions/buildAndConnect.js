@@ -4,7 +4,7 @@
  * Matches shared solution-page format (compact hero + footer form CTA).
  */
 
-import heroImage from '../../assets/images/solutions/build-and-connect-hero.webp'
+import heroImage from '../../assets/images/solutions/build-and-connect-hero-white.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const BUILD_CONNECT_ACCENT = SOLUTION_ACCENT

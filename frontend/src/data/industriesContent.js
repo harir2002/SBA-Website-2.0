@@ -62,7 +62,7 @@ export const INDUSTRY_OVERVIEW = {
       body:
         'Secure, resilient technology foundations for high-volume transactions, regulated data, and always-on financial operations.',
       cta: 'Explore BFSI',
-      ...industryCardImage('bfsi-hero', 'BFSI technology and financial operations'),
+      ...industryCardImage('bfsi-hero-white', 'BFSI technology and financial operations'),
     },
     {
       slug: 'it-ites',
@@ -70,7 +70,7 @@ export const INDUSTRY_OVERVIEW = {
       body:
         'Modern cloud, data, DevOps, and managed operations for businesses that need speed without instability.',
       cta: 'Explore IT/ITES',
-      ...industryCardImage('it-ites-hero', 'IT and IT-enabled services technology'),
+      ...industryCardImage('it-ites-hero-white', 'IT and IT-enabled services technology'),
     },
     {
       slug: 'manufacturing',
@@ -79,7 +79,7 @@ export const INDUSTRY_OVERVIEW = {
         'Connected, protected, and observable technology environments for production, ERP, supply chains, and distributed sites.',
       cta: 'Explore Manufacturing',
       ...industryCardImage(
-        'manufacturing-hero',
+        'manufacturing-hero-white',
         'Manufacturing technology and connected operations',
       ),
     },
@@ -90,7 +90,7 @@ export const INDUSTRY_OVERVIEW = {
         'Modern infrastructure, practical AI, secure operations, and technology continuity for complex operating environments.',
       cta: 'Explore Diversified Enterprises',
       ...industryCardImage(
-        'diversified-enterprises-hero',
+        'diversified-enterprises-hero-white',
         'Diversified enterprise technology operations',
       ),
     },
@@ -163,7 +163,7 @@ export const INDUSTRY_PAGES = {
       primaryCta: { label: "Let's Connect", href: '#contact' },
       visualKey: 'bfsi',
       ...industryHeroPng(
-        'bfsi-hero',
+        'bfsi-hero-white',
         'Secure digital banking and financial operations',
       ),
     },
@@ -269,7 +269,7 @@ export const INDUSTRY_PAGES = {
       visualKey: 'manufacturing',
       fullHeight: true,
       ...industryHeroPng(
-        'manufacturing-hero',
+        'manufacturing-hero-white',
         'Connected smart manufacturing and industrial operations',
       ),
     },
@@ -416,7 +416,7 @@ export const INDUSTRY_PAGES = {
       visualKey: 'it-ites',
       fullHeight: true,
       ...industryHeroPng(
-        'it-ites-hero',
+        'it-ites-hero-white',
         'Enterprise cloud and managed digital operations',
       ),
     },
@@ -563,7 +563,7 @@ export const INDUSTRY_PAGES = {
       visualKey: 'diversified',
       fullHeight: true,
       ...industryHeroPng(
-        'diversified-enterprises-hero',
+        'diversified-enterprises-hero-white',
         'Integrated enterprise operations and connected business systems',
       ),
     },

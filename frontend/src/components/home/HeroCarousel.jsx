@@ -177,7 +177,7 @@ export default function HeroCarousel({
     <section
       ref={sectionRef}
       id={sectionId}
-      className={`${isFullBleed ? 'hero-fullbleed' : 'hero-cap'} relative w-full overflow-hidden bg-black ${className}`.trim()}
+      className={`${isFullBleed ? 'hero-fullbleed' : 'hero-cap'} relative w-full overflow-hidden bg-white ${className}`.trim()}
       aria-label={ariaLabel}
     >
       <style>{`

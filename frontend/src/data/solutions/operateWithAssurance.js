@@ -4,7 +4,7 @@
  * Matches shared solution-page format (compact hero + footer form CTA).
  */
 
-import heroImage from '../../assets/images/solutions/operate-with-assurance-hero.webp'
+import heroImage from '../../assets/images/solutions/operate-with-assurance-hero-white.webp'
 import { SOLUTION_ACCENT } from './modernizeTheCore'
 
 export const OPERATE_ACCENT = SOLUTION_ACCENT

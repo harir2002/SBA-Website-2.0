@@ -17,7 +17,7 @@ import ScrollReveal, { ScrollStagger } from '../components/home/ScrollReveal'
 import LifeAtSbaCarousel from '../components/careers/LifeAtSbaCarousel'
 import usePageMeta from '../hooks/usePageMeta'
 import { getPublicJobs } from '../services/api'
-import careersHero from '../assets/images/careers/careers-hero.webp'
+import careersHero from '../assets/images/careers/careers-hero-white.webp'
 import {
   DEPARTMENT_FILTERS,
   EXPERIENCE_FILTERS,
@@ -508,11 +508,11 @@ export default function CareersPage() {
             </p>
             <h1
               id="careers-hero-heading"
-              className="mt-4 max-w-[18ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]"
+              className="mt-4 max-w-[18ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl lg:text-[3.2rem]"
             >
               Build the systems enterprises depend on.
             </h1>
-            <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-white/55 sm:text-lg">
+            <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-black/80 sm:text-lg">
               Join a team engineering the modernization, security, data, and AI foundations that keep enterprises moving forward.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -531,7 +531,7 @@ export default function CareersPage() {
               <button
                 type="button"
                 onClick={() => scrollToSection('life-at-sba')}
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/50 bg-transparent px-6 py-3 font-heading text-sm font-bold tracking-wide text-white uppercase transition-all duration-200 hover:border-primary-red hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-black/40 bg-white px-6 py-3 font-heading text-sm font-bold tracking-wide text-black uppercase transition-all duration-200 hover:border-primary-red hover:text-primary-red active:border-primary-red active:text-primary-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-red"
               >
                 Learn about life at SBA
               </button>

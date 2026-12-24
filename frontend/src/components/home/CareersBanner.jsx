@@ -57,11 +57,10 @@ export default function CareersBanner() {
           z-index: -1;
           background: linear-gradient(
             90deg,
-            rgba(255, 255, 255, 1) 0%,
-            rgba(255, 255, 255, 0.95) 30%,
-            rgba(255, 255, 255, 0.65) 48%,
-            rgba(255, 255, 255, 0.15) 70%,
-            transparent 100%
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.80) 25%,
+            rgba(255, 255, 255, 0.40) 42%,
+            transparent 62%
           );
         }
 
@@ -98,12 +97,12 @@ export default function CareersBanner() {
           .join-team-overlay {
             background: linear-gradient(
               90deg,
-              rgba(255, 255, 255, 0.98) 0%,
-              rgba(255, 255, 255, 0.90) 58%,
-              rgba(255, 255, 255, 0.65) 100%
-            );
+              rgba(255, 255, 255, 0.92) 0%,
+              rgba(255, 255, 255, 0.75) 30%,
+              rgba(255, 255, 255, 0.35) 58%,
+              transparent 85%
+             );
           }
-
           .join-team-content {
             max-width: 100%;
             padding: 64px 24px;

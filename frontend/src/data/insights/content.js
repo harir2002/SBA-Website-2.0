@@ -3,8 +3,8 @@
  * CMS-ready records for /insights, /case-studies, /insights/:slug
  */
 
-import identityArchitectureVisual from '../../assets/images/insights/insights-hero.webp'
-import architectureVisualGeneric from '../../assets/images/insights/case-studies-hero.webp'
+import identityArchitectureVisual from '../../assets/images/insights/insights-hero-white.webp'
+import architectureVisualGeneric from '../../assets/images/insights/case-studies-hero-white.webp'
 
 function section(heading, body, bullets) {
   return { heading, body: body || null, bullets: bullets || null }
@@ -12,34 +12,34 @@ function section(heading, body, bullets) {
 
 const INSIGHT_VISUALS = {
   'air-gapped-openshift-for-ai': {
-    thumbnailImage: '/images/insights/accelerating-ai-data-transformation.webp',
+    thumbnailImage: '/images/insights/accelerating-ai-data-transformation-white.webp',
     thumbnailAlt:
       'Abstract air-gapped platform architecture for GPU-powered AI inside a secure data center',
-    heroImage: '/images/insights/accelerating-ai-data-transformation.webp',
+    heroImage: '/images/insights/accelerating-ai-data-transformation-white.webp',
     heroAlt:
       'Abstract isolated container and GPU compute architecture representing air-gapped OpenShift for AI',
   },
   'one-pane-of-glass-unified-observability': {
-    thumbnailImage: '/images/insights/cloud-infrastructure.webp',
+    thumbnailImage: '/images/insights/cloud-infrastructure-white.webp',
     thumbnailAlt:
       'Abstract hybrid observability architecture across platforms and virtual machines',
-    heroImage: '/images/insights/cloud-infrastructure.webp',
+    heroImage: '/images/insights/cloud-infrastructure-white.webp',
     heroAlt:
       'Abstract unified telemetry and monitoring topology across OpenShift and virtual machines',
   },
   'detect-early-recover-clean': {
-    thumbnailImage: '/images/insights/strengthening-security-resilience.webp',
+    thumbnailImage: '/images/insights/strengthening-security-resilience-white.webp',
     thumbnailAlt:
       'Abstract multi-cloud data protection and threat-detection architecture',
-    heroImage: '/images/insights/strengthening-security-resilience.webp',
+    heroImage: '/images/insights/strengthening-security-resilience-white.webp',
     heroAlt:
       'Abstract air-gapped recovery and multi-cloud data-protection architecture',
   },
   'one-platform-three-workloads': {
-    thumbnailImage: '/images/insights/modernizing-enterprise-infrastructure.webp',
+    thumbnailImage: '/images/insights/modernizing-enterprise-infrastructure-white.webp',
     thumbnailAlt:
       'Abstract hyperconverged infrastructure architecture for phased modernization',
-    heroImage: '/images/insights/modernizing-enterprise-infrastructure.webp',
+    heroImage: '/images/insights/modernizing-enterprise-infrastructure-white.webp',
     heroAlt:
       'Abstract modular HCI clusters representing consolidated enterprise workloads',
   },
@@ -52,18 +52,18 @@ const INSIGHT_VISUALS = {
       'Abstract SSO and identity-bridge architecture for a mixed on-roll and contract workforce',
   },
   'why-every-enterprise-deploying-ai-needs-a-red-team': {
-    thumbnailImage: '/images/insights/ai-automation.webp',
+    thumbnailImage: '/images/insights/ai-automation-white.webp',
     thumbnailAlt:
       'Abstract governed AI security-testing architecture',
-    heroImage: '/images/insights/ai-automation.webp',
+    heroImage: '/images/insights/ai-automation-white.webp',
     heroAlt:
       'Abstract enterprise AI red-team architecture showing controlled attack-path analysis',
   },
   'shadow-ai-invisible-risk': {
-    thumbnailImage: '/images/insights/data-analytics.webp',
+    thumbnailImage: '/images/insights/data-analytics-white.webp',
     thumbnailAlt:
       'Abstract architecture separating sanctioned and ungoverned AI data pathways',
-    heroImage: '/images/insights/data-analytics.webp',
+    heroImage: '/images/insights/data-analytics-white.webp',
     heroAlt:
       'Abstract enterprise data-boundary architecture representing Shadow AI governance',
   },

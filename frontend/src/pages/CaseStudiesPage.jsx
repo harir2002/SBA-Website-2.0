@@ -8,7 +8,7 @@ import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import ScrollReveal from '../components/home/ScrollReveal'
 import CaseStudyCard from '../components/insights/CaseStudyCard'
-import caseStudiesHero from '../assets/images/insights/case-studies-hero.webp'
+import caseStudiesHero from '../assets/images/insights/case-studies-hero-white.webp'
 import FilterChip from '../components/insights/FilterChip'
 import usePageMeta from '../hooks/usePageMeta'
 import { INDUSTRY_SECTORS } from '../data/industriesContent'
@@ -69,11 +69,11 @@ export default function CaseStudiesPage() {
             </p>
             <h1
               id="case-studies-hero-heading"
-              className="mt-4 max-w-[18ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]"
+              className="mt-4 max-w-[18ch] font-heading text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-black sm:text-5xl lg:text-[3.2rem]"
             >
               Real engagements. Proven patterns.
             </h1>
-            <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-white/55 sm:text-lg">
+            <p className="mt-5 max-w-xl font-body text-base leading-[1.6] text-black/75 sm:text-lg">
               How SBA designs and delivers governed platforms across BFSI, IT/ITES, manufacturing, and diversified enterprises - from air-gapped AI to unified observability.
             </p>
           </div>

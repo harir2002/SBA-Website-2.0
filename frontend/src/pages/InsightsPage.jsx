@@ -8,7 +8,7 @@ import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import { ScrollStagger } from '../components/home/ScrollReveal'
 import { InsightCard } from '../components/insights/InsightCard'
-import insightsHero from '../assets/images/insights/insights-hero.webp'
+import insightsHero from '../assets/images/insights/insights-hero-white.webp'
 import FilterChip from '../components/insights/FilterChip'
 import usePageMeta from '../hooks/usePageMeta'
 import {

@@ -2,6 +2,7 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const { run } = require('../config/database');
+const { sendContactEmail } = require('../services/emailService');
 
 const router = express.Router();
 
@@ -119,6 +120,27 @@ router.post('/', contactLimiter, async (req, res, next) => {
       message,
       source
     ]);
+
+        // Send email notification after successful database storage
+    try {
+      const emailResult = await sendContactEmail({
+        name,
+        email,
+        phoneCode,
+        phone,
+        company,
+        message,
+        source
+      });
+
+      if (emailResult.sent) {
+        console.log('Contact enquiry email accepted by SMTP.');
+      }
+    } catch {
+      console.error(
+        'Email notification failed. Enquiry saved successfully.'
+      );
+    }
 
     return res.status(201).json({
       success: true,

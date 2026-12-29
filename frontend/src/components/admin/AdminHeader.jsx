@@ -38,7 +38,7 @@ export default function AdminHeader({
 
   return (
     <header
-      className="site-header is-scrolled"
+      className="site-header is-scrolled bg-black! text-white!"
       onKeyDown={(event) => {
         if (event.key === 'Escape') setOpen(false)
       }}
@@ -114,7 +114,7 @@ export default function AdminHeader({
       {admin && open && (
         <nav
           id="admin-mobile-navigation"
-          className="site-header__mobile max-h-[calc(100dvh-72px)] overflow-y-auto px-4 pb-6 pt-4 xl:hidden"
+          className="site-header__mobile bg-black! text-white! max-h-[calc(100dvh-72px)] overflow-y-auto px-4 pb-6 pt-4 xl:hidden"
           aria-label="Mobile admin navigation"
         >
           <div className="flex flex-col gap-2">

@@ -141,10 +141,10 @@ export default function ContactEnquiryForm() {
             Our team will review your message and get back to you shortly. Prefer
             email? Reach us at{' '}
             <a
-              href="mailto:hr@sbainfo.in"
+              href="mailto:hari.r@sbainfo.in"
               className="font-semibold text-primary-red underline-offset-2 transition-all duration-200 hover:underline active:underline focus-visible:underline"
             >
-              hr@sbainfo.in
+              hari.r@sbainfo.in
             </a>
             .
           </p>

@@ -229,9 +229,6 @@ export default function Footer({ hideContactForm = false }) {
             ))}
           </div>
 
-
-
-
           <ul className="flex items-center gap-3" aria-label="Social media">
             {SOCIAL.map(({ label, href, Icon }) => (
               <li key={label}>

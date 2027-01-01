@@ -25,18 +25,14 @@ function Portrait({ name, photo, isPressed }) {
       style={{ aspectRatio: '4 / 5', height: 'auto' }}
     >
       {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={`absolute inset-0 h-full w-full object-cover object-top transition-[filter] duration-150 ${
-          isPressed
-            ? 'grayscale-0'
-            : 'grayscale [@media(hover:hover)]:group-hover:grayscale-0'
-        }`}
-          onError={() => setFailed(true)}
-        />
+       <img
+        src={src}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-top grayscale-0"
+         onError={() => setFailed(true)}
+      />
       ) : (
         <>
           <div

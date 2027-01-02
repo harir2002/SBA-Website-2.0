@@ -229,9 +229,6 @@ export default function Footer({ hideContactForm = false }) {
             ))}
           </div>
 
-
-
-
           <ul className="flex items-center gap-3" aria-label="Social media">
             {SOCIAL.map(({ label, href, Icon }) => (
               <li key={label}>
@@ -251,7 +248,7 @@ export default function Footer({ hideContactForm = false }) {
 
         <div className="py-8">
           <p className="text-center font-body text-[13px] text-black/60 sm:text-sm">
-            © 1996 - 2026, SBA Info Solutions. All rights reserved.
+            © 1996 - {new Date().getFullYear()}, SBA Info Solutions. All rights reserved.
           </p>
         </div>
       </motion.div>
